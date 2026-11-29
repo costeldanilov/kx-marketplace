@@ -35,3 +35,7 @@ Une à trois leçons, applicables par quelqu'un d'autre dans sa propre forge.
 ## Pour aller plus loin
 
 Liens vers les fichiers du dépôt, et vers le travail d'autres développeurs (cité, jamais repris).
+
+---
+
+[← Tous les épisodes](../README.md) · [← Épisode précédent](AAAA-MM-JJ-titre-court.md) · Épisode suivant : à venir
