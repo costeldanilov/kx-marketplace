@@ -158,7 +158,7 @@ La couleur est libre. Conseil : gris pour Backlog et Refinement, bleu pour Ready
 
 **Descriptions de Sensitive**
 
-- Champ : `Le ticket touche une zone sensible (sensitive-zones.yml) : sécurité, auth, réglages de l'usine. Fixé par un humain avant Ready, puis figé : repasser à No exige un nouveau Ready.`
+- Champ : `Le ticket touche une zone sensible (sensitive-zones.yml) : sécurité, auth, réglages de l'atelier. Fixé par un humain avant Ready, puis figé : repasser à No exige un nouveau Ready.`
 - Yes : `Zone sensible touchée : relecture de sécurité et poids minimum M.`
 - No : `Aucune zone sensible. La PR échoue si elle en touche une.`
 
@@ -166,7 +166,7 @@ Pourquoi : la description rappelle la règle à celui qui choisit la valeur.
 
 **Afficher Sensitive.** Un Issue field ne s'affiche dans l'issue que s'il est **épinglé** : roue dentée de **Fields**, dans la barre latérale de l'issue, puis cocher **Sensitive**. Sans cela, l'issue montre « No fields added », même si une valeur existe. Une valeur posée par l'API peut demander de recharger la page. Le champ se modifie dans les réglages du propriétaire (lien *project owner's settings* dans les réglages du champ).
 
-Les champs `Estimate`, `Start date` et `Target date` du modèle sont sans effet sur l'usine. Vous pouvez les garder.
+Les champs `Estimate`, `Start date` et `Target date` du modèle sont sans effet sur l'atelier. Vous pouvez les garder.
 
 Les critères d'acceptation et les décisions restent dans le corps de l'issue, par le formulaire d'issue (§7).
 
@@ -179,7 +179,7 @@ Les critères d'acceptation et les décisions restent dans le corps de l'issue, 
 | Item added to project | **On** : Status = Backlog | Tout ticket entre par le début du cycle |
 | Auto-add to project | **On** : dépôt `kx-marketplace`, filtre `is:issue` | Chaque nouvelle issue arrive dans le tableau. Le modèle ne le fournit pas actif : il est à créer |
 | Auto-add sub-issues to project | On | Les sous-issues suivent leur ticket |
-| Pull request linked to issue | **On** : Status = **In review** | Une PR liée ouverte, c'est l'état `review`. Attention : les PR de l'usine portent `Refs #<n>`, qui ne crée pas de lien. Ce workflow ne se déclenche donc pas pour elles : l'expert passe lui-même le ticket à In review (spécification §2.13, `change.open`). Sans expert, faites-le à la main |
+| Pull request linked to issue | **On** : Status = **In review** | Une PR liée ouverte, c'est l'état `review`. Attention : les PR de l'atelier portent `Refs #<n>`, qui ne crée pas de lien. Ce workflow ne se déclenche donc pas pour elles : l'expert passe lui-même le ticket à In review (spécification §2.13, `change.open`). Sans expert, faites-le à la main |
 | Item closed | **Off** | Il traite aussi une fermeture « not planned » comme une livraison, alors que Done exige une release faite |
 | Pull request merged | **Off** | Une fusion mène à Test, pas à Done. Actif, il passerait le ticket à Done à la fusion (R2) |
 | Auto-close issue | **On** | Le passage humain à Done ferme l'issue « completed » : un seul geste |

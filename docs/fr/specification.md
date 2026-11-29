@@ -37,13 +37,12 @@
 
 Vocabulaire :
 
-- **ASF** — Autonomous Software Factory. L'objectif visé : un ticket va de la spécification à la production par le travail des agents, sous supervision humaine.
 - « Autonome » qualifie le travail, pas la décision. Les agents enchaînent les étapes sans aide ; l'humain garde l'approbation, la fusion, la release et le deploy (§1.4).
 - **OKF** — Open Knowledge Format, le format du bundle de connaissances (§2.0).
 
-### 1.1 bis Ligne directrice : trois façons de travailler, une seule boîte à outils (D122, D125)
+### 1.1 bis Ligne directrice : trois façons de travailler, une seule caisse à outils (D122, D125)
 
-Le développeur choisit son mode pour chaque ticket. L'usine n'est pas imposée : c'est une trousse à outils, et l'on prend ceux que le chantier demande. Un besoin simple ne justifie pas le coût de cinq agents ; un développeur peut aussi préférer coder lui-même, dans son IDE, avec l'assistant de son choix.
+Le développeur choisit son mode pour chaque ticket. L'atelier n'impose rien : c'est une caisse à outils, et l'on prend ceux que le chantier demande. Un besoin simple ne justifie pas le coût de cinq agents ; un développeur peut aussi préférer coder lui-même, dans son IDE, avec l'assistant de son choix.
 
 | | Manuel | Pilote | Délégué à Neo |
 |---|---|---|---|
@@ -55,10 +54,10 @@ Le développeur choisit son mode pour chaque ticket. L'usine n'est pas imposée 
 
 Conséquences :
 
-- **Une seule boîte à outils.** Une skill sert au développeur et à Neo. Aucun geste n'existe en double.
+- **Une seule caisse à outils.** Une skill sert au développeur et à Neo. Aucun geste n'existe en double.
 - **Chaque skill fonctionne en session et sans interaction** (`claude -p`). En mode sans interaction, une question à l'humain devient un arrêt avec un message clair.
 - **Les contrôles ne dépendent ni de la façon de travailler ni du mode.** Garde-fous, relectures de la pipeline et approbation humaine s'appliquent de la même façon. Ce sont les règles de l'équipe, pas celles des agents : en travail manuel, les artefacts attendus pour la classe du ticket (§3.6) sont écrits par le développeur.
-- **L'humain garde la main sur l'usine.** Il choisit, par ticket, sa façon de travailler et le mode, active ou non chaque agent (les agents relèvent d'une extension, `kx-guild`), choisit les modèles par rôle selon le coût et le besoin (§8.3), et fixe le budget par ticket. Il peut revenir au travail manuel à tout moment, y compris en cours de ticket.
+- **L'humain garde la main sur l'atelier.** Il choisit, par ticket, sa façon de travailler et le mode, active ou non chaque agent (les agents relèvent d'une extension, `kx-guild`), choisit les modèles par rôle selon le coût et le besoin (§8.3), et fixe le budget par ticket. Il peut revenir au travail manuel à tout moment, y compris en cours de ticket.
 - **Déléguer à Neo demande de la visibilité** : une vue de l'état des tickets délégués, et un signal à chaque point de validation.
 - **Le mode est tracé** : la PR dit si l'auteur est un humain ou Neo, et qui a délégué.
 - **Façon de travailler et mode ne se confondent pas (D125).** Manuel, pilote et délégué à Neo disent qui code. Le **mode** est uniquement la valeur de la skill `mode` de `kx-core` (`debug`, `confirm`, `auto`, `agent`, D56, D97) : le développeur travaille en `debug`, `confirm` ou `auto` ; Neo et les agents de la CI travaillent en `agent`. « Tour de contrôle » n'est plus un nom de mode : l'expression désigne le choix de déléguer l'implémentation à Neo. Le `manifest.yml` enregistre, pour chaque étape, le mode, qui l'a choisi et, s'il y a lieu, qui a délégué à Neo.
@@ -467,7 +466,7 @@ zones:
     paths: ["src/**/auth/**", "src/**/session/**"]
     checks: [kx/security]
   - id: factory
-    title: Réglages de l'usine
+    title: Réglages de l'atelier
     paths: [".knowledge/factory/**", ".knowledge/lessons/**", ".knowledge/review/**", ".knowledge/conventions/**", ".azure-pipelines/**", ".azuredevops/**", ".github/copilot-instructions.md", ".github/instructions/**", ".github/workflows/**", ".github/CODEOWNERS", ".github/ISSUE_TEMPLATE/**", ".claude/settings.json", ".mcp.json", ".knowledge/decisions/**", ".coderabbit.yaml", "**/NuGet.Config", "**/nuget.config"]
     checks: [kx/owner-review]
 ```
@@ -640,7 +639,7 @@ Sécurité :
 
 ### 2.12 Kits de stack (D99)
 
-Un **kit** donne à un dépôt d'une stack donnée de quoi bien démarrer avec l'usine : les commandes, les prérequis du poste, les règles de relecture et les gabarits propres à cette stack. Il s'installe après `kx-factory`. Il ne contient aucune décision métier ni aucun nom de projet.
+Un **kit** donne à un dépôt d'une stack donnée de quoi bien démarrer avec l'atelier : les commandes, les prérequis du poste, les règles de relecture et les gabarits propres à cette stack. Il s'installe après `kx-factory`. Il ne contient aucune décision métier ni aucun nom de projet.
 
 **Forme : un plugin par kit**, `kx-kit-<stack>`. Un kit en étend un autre : un **tronc** (`netfx`) et ses **déclinaisons** (`netfx-nuget`, `netfx-microservice`).
 
@@ -677,7 +676,7 @@ plugins/kx-kit-<stack>/
 - **Règles de relecture** : elles s'ajoutent aux règles de base et à celles du dépôt ; elles entrent dans le guide des bots relecteurs (§2.11).
 - **Un kit vide est permis** (aucun gabarit) tant que ses gabarits n'ont pas été éprouvés. Un gabarit n'entre dans un kit qu'après avoir servi sur un dépôt pilote.
 - **Evals** : `init` et `update` de chaque kit tournent sur un dépôt d'essai de la stack ; `doctor` y vérifie les prérequis.
-- **Diffusion** : ouverts, sous la licence du dépôt public. Ils montrent l'usine sur une stack réelle et attirent des contributions.
+- **Diffusion** : ouverts, sous la licence du dépôt public. Ils montrent l'atelier sur une stack réelle et attirent des contributions.
 
 **Points propres au tronc `netfx`**
 
@@ -772,7 +771,7 @@ Sur GitHub, l'auteur d'une PR ne peut pas l'approuver lui-même. La dérogation 
 - Droits : contenu en écriture (pousser des branches), PR en écriture, issues en écriture, métadonnées en lecture. Rien sur l'administration ni sur les rulesets.
 - Jamais dans `CODEOWNERS`, jamais dans la liste de contournement. Son approbation ne peut donc pas satisfaire la revue des propriétaires de code, même si elle comptait dans le nombre d'approbations (**[NV]** ci-dessus).
 - **Fusion.** Avec le contenu en écriture, l'App peut fusionner une PR dont les contrôles et les approbations sont satisfaits. Les réglages ci-dessus ne tiennent donc pas, à eux seuls, l'interdit « aucun agent ne fusionne ». Piste : un ruleset séparé sur la branche par défaut, « Restrict updates », contournable par les seuls rôles humains. **[NV]** Ce ruleset bloque la fusion par l'App sans lever, pour les humains, les autres règles. Aucune App d'agents n'est installée avant que ce point soit vérifié par un essai.
-- **Accès au Project.** Les endpoints REST des Projects d'un **compte personnel** n'acceptent ni les jetons d'installation d'une GitHub App, ni les jetons d'utilisateur d'une App, ni les jetons fins ; ceux d'un Project d'**organisation** les acceptent, avec la permission « Projects » de l'organisation (A65). L'usine utilise donc un Project d'organisation dès qu'une App d'agents existe (D104, à décider). En dérogation solo, l'expert agit avec le jeton du développeur.
+- **Accès au Project.** Les endpoints REST des Projects d'un **compte personnel** n'acceptent ni les jetons d'installation d'une GitHub App, ni les jetons d'utilisateur d'une App, ni les jetons fins ; ceux d'un Project d'**organisation** les acceptent, avec la permission « Projects » de l'organisation (A65). L'atelier utilise donc un Project d'organisation dès qu'une App d'agents existe (D104, à décider). En dérogation solo, l'expert agit avec le jeton du développeur.
 - Branches sous le préfixe du profil, `repository.agent_branch_prefix` (`agents/` dans l'exemple du §2.3). Piste : un ruleset « Restrict creations » sur toutes les branches sauf `<préfixe>**` (`agents/**` dans l'exemple), contournable par les rôles humains. Le motif est tiré du profil, jamais écrit en dur ; `doctor` signale un ruleset dont le motif ne correspond pas au préfixe. **[NV]** Une GitHub App est-elle soumise à un ruleset dont la liste de contournement ne contient que des rôles.
 
 #### Correspondance du contrat (§2.10)
@@ -856,8 +855,8 @@ Workflows :
 
 Conclusions :
 
-- Le workflow natif ne convient pas à une skill à points de contrôle humains. Il convient aux étapes entièrement automatiques entre deux points de contrôle : relecture en éventail, boucle « corriger jusqu'à ce que le contrôle passe ». Il relève de `kx-guild`, pas de la boîte à outils.
-- Le workflow est propre à Claude Code. La boîte à outils portable n'en dépend pas.
+- Le workflow natif ne convient pas à une skill à points de contrôle humains. Il convient aux étapes entièrement automatiques entre deux points de contrôle : relecture en éventail, boucle « corriger jusqu'à ce que le contrôle passe ». Il relève de `kx-guild`, pas de la caisse à outils.
+- Le workflow est propre à Claude Code. La caisse à outils portable n'en dépend pas.
 - **D34 (décidé)** — une seule clé hors standard est autorisée dans une skill portable : `disable-model-invocation: true`, sur `release` et `deploy`. Dans Claude Code, ces skills ne partent que sur demande humaine. Toute autre extension est interdite dans les skills portables.
   - un script d'export retire la clé pour claude.ai et l'API ; `validate` vérifie qu'aucune autre clé hors standard n'est présente ;
   - la sûreté réelle reste côté serveur (pipeline, environnements, D62) : sans la clé, aucune release ni déploiement ne se fait pour autant par un agent ;
@@ -1808,7 +1807,7 @@ Règles d'écriture :
 | Branche protégée | `PreToolUse` (`Bash`) | Refuse `git push` vers une branche protégée du profil, et `git push --force` | Bloque |
 | Tag | `PreToolUse` (`Bash`) | Refuse `git tag` et `git push --tags` | Bloque |
 | Appel direct à la forge | `PreToolUse` (`Bash`) | Pour un agent : refuse `az`, `gh`, `curl` vers la forge. Le contrat d'expert est le seul chemin | Bloque pour `agents`, avertit sinon |
-| Fichiers de l'usine | `PreToolUse` (`Edit`, `Write`) | Pour un agent : refuse l'écriture dans `factory/`, `review/`, les pipelines | Bloque pour `agents` |
+| Fichiers de l'atelier | `PreToolUse` (`Edit`, `Write`) | Pour un agent : refuse l'écriture dans `factory/`, `review/`, les pipelines | Bloque pour `agents` |
 | Critères d'acceptation | `PreToolUse` (contrat d'expert) | Refuse un `ticket.apply` qui touche `acceptance_criteria` quand l'identité est `agents` | Bloque |
 | Secrets | `PreToolUse` (`Edit`, `Write`) | Cherche un motif de secret connu dans le texte écrit | Avertit |
 | Scénarios figés | `PreToolUse` (`Edit`, `Write`) | Écriture dans les fichiers `.feature` d'un ticket déjà `ready` (D92) | Bloque pour `agents`, avertit sinon |
@@ -2090,7 +2089,7 @@ costeldanilov/kx-marketplace   (public, marketplace « kymexia », D101, D102)
 ├── .claude-plugin/marketplace.json
 ├── plugins/
 │   ├── kx-core/              socle : bundle, profil, verrou, skills transverses
-│   ├── kx-factory/           boîte à outils du cycle ticket → release → deploy
+│   ├── kx-factory/           caisse à outils du cycle ticket → release → deploy
 │   ├── kx-github/            expert GitHub (§2.13)
 │   ├── kx-compliance/        moteur de conformité : audit, Bastion, dossier de preuves
 │   ├── kx-iso27001/          référentiel ISO/IEC 27001:2022
@@ -2121,7 +2120,7 @@ Architecture décidée (D10, D18, D19, D20, D32) :
 | Plugin | Dépend de | Diffusion | Rôle |
 |---|---|---|---|
 | `kx-core` | rien | Ouvert | Lot zéro. Pose les bases du dépôt et du développement des skills et agents partagés par tous les plugins. |
-| `kx-factory` | `kx-core` | Ouvert | La boîte à outils. Modélise les gestes du cycle complet ticket → release → deploy. Agnostique de la stack, de la forge et du tracker. |
+| `kx-factory` | `kx-core` | Ouvert | La caisse à outils. Modélise les gestes du cycle complet ticket → release → deploy. Agnostique de la stack, de la forge et du tracker. |
 | Référentiels `kx-iso27001`, `kx-gdpr`, `kx-nis2`, `kx-dora` | `kx-compliance` | Payants, fermés, vendus à part | Données d'un texte : exigences, liens vers les contrôles, conditions d'application (spécification de `kx-compliance`). |
 | `kx-compliance` | `kx-core` | Payant, fermé | Moteur de conformité. Skill `audit` (préparation de release, audit périodique). Agent branché sur la pipeline de release : il bloque le deploy si l'audit trouve des non-conformités. |
 | `kx-github` | `kx-core` | Ouvert | Expert GitHub (§2.13, D100). |
@@ -2557,7 +2556,7 @@ Règles :
 | Plugin | Rôle | Diffusion |
 |---|---|---|
 | `kx-core` | Socle partagé, bundle, profil, skills transverses | Ouvert |
-| `kx-factory` | Boîte à outils du cycle ticket → release → deploy | Ouvert |
+| `kx-factory` | Caisse à outils du cycle ticket → release → deploy | Ouvert |
 | `kx-github` | Expert GitHub (§2.13) | Ouvert, premier expert réel |
 | `kx-azure-devops` | Expert Azure DevOps | Payant, fermé (D100) |
 | `kx-compliance` | Moteur de conformité : audit, Bastion, dossier de preuves | Payant, fermé |

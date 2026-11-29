@@ -1,10 +1,10 @@
-# kx — usine logicielle agentique pour Claude Code
+# kx — atelier logiciel agentique pour Claude Code
 
 > Les agents exécutent. L'humain décide.
 
 `kx` est une marketplace de plugins Claude Code. Elle outille le cycle de vie d'un ticket, de sa création jusqu'à la release et au déploiement, avec des agents, des portes déterministes et une approbation humaine à chaque étape qui compte.
 
-*English summary: `kx` is a Claude Code plugin marketplace for an agentic software factory. Agents do the work; humans approve every merge, release and deployment.*
+*English summary: `kx` is a Claude Code plugin marketplace for an agentic software workshop: a craftsman's toolbox. Agents do the work; humans approve every merge, release and deployment.*
 
 ## Découvrir en 10 minutes
 
