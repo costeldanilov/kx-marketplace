@@ -41,11 +41,11 @@ Vocabulaire :
 - « Autonome » qualifie le travail, pas la décision. Les agents enchaînent les étapes sans aide ; l'humain garde l'approbation, la fusion, la release et le deploy (§1.4).
 - **OKF** — Open Knowledge Format, le format du bundle de connaissances (§2.0).
 
-### 1.1 bis Ligne directrice : trois modes, une seule boîte à outils (D122)
+### 1.1 bis Ligne directrice : trois façons de travailler, une seule boîte à outils (D122, D125)
 
 Le développeur choisit son mode pour chaque ticket. L'usine n'est pas imposée : c'est une trousse à outils, et l'on prend ceux que le chantier demande. Un besoin simple ne justifie pas le coût de cinq agents ; un développeur peut aussi préférer coder lui-même, dans son IDE, avec l'assistant de son choix.
 
-| | Mode manuel | Mode pilote | Mode tour de contrôle |
+| | Manuel | Pilote | Délégué à Neo |
 |---|---|---|---|
 | Qui code | Le développeur, dans son IDE, avec ou sans assistant (GitHub Copilot ou autre) | Le développeur, dans sa session Claude Code | Neo, sur délégation |
 | Rôle du développeur | Il fait tout ; il prend une skill à la carte s'il le souhaite | Il fait le travail avec les skills | Il suit, et intervient aux validations |
@@ -57,10 +57,11 @@ Conséquences :
 
 - **Une seule boîte à outils.** Une skill sert au développeur et à Neo. Aucun geste n'existe en double.
 - **Chaque skill fonctionne en session et sans interaction** (`claude -p`). En mode sans interaction, une question à l'humain devient un arrêt avec un message clair.
-- **Les contrôles ne dépendent pas du mode.** Garde-fous, relectures de la pipeline et approbation humaine s'appliquent de la même façon. Ce sont les règles de l'équipe, pas celles des agents : en mode manuel, les artefacts attendus pour la classe du ticket (§3.6) sont écrits par le développeur.
-- **L'humain garde la main sur l'usine.** Il choisit le mode par ticket, active ou non chaque agent (les agents relèvent d'une extension, `kx-guild`), choisit les modèles par rôle selon le coût et le besoin (§8.3), et fixe le budget par ticket. Il peut revenir au mode manuel à tout moment, y compris en cours de ticket.
-- **La tour de contrôle a besoin de visibilité** : une vue de l'état des tickets délégués, et un signal à chaque point de validation.
+- **Les contrôles ne dépendent ni de la façon de travailler ni du mode.** Garde-fous, relectures de la pipeline et approbation humaine s'appliquent de la même façon. Ce sont les règles de l'équipe, pas celles des agents : en travail manuel, les artefacts attendus pour la classe du ticket (§3.6) sont écrits par le développeur.
+- **L'humain garde la main sur l'usine.** Il choisit, par ticket, sa façon de travailler et le mode, active ou non chaque agent (les agents relèvent d'une extension, `kx-guild`), choisit les modèles par rôle selon le coût et le besoin (§8.3), et fixe le budget par ticket. Il peut revenir au travail manuel à tout moment, y compris en cours de ticket.
+- **Déléguer à Neo demande de la visibilité** : une vue de l'état des tickets délégués, et un signal à chaque point de validation.
 - **Le mode est tracé** : la PR dit si l'auteur est un humain ou Neo, et qui a délégué.
+- **Façon de travailler et mode ne se confondent pas (D125).** Manuel, pilote et délégué à Neo disent qui code. Le **mode** est uniquement la valeur de la skill `mode` de `kx-core` (`debug`, `confirm`, `auto`, `agent`, D56, D97) : le développeur travaille en `debug`, `confirm` ou `auto` ; Neo et les agents de la CI travaillent en `agent`. « Tour de contrôle » n'est plus un nom de mode : l'expression désigne le choix de déléguer l'implémentation à Neo. Le `manifest.yml` enregistre, pour chaque étape, le mode, qui l'a choisi et, s'il y a lieu, qui a délégué à Neo.
 
 ### 1.2 Problème traité
 
@@ -432,7 +433,7 @@ Le plugin ne suppose aucun nom d'état. Il travaille avec des **rôles** ; le pr
 
 Règles communes à tous les experts :
 
-1. Un agent n'écrit jamais les critères d'acceptation. En mode pilote, le développeur les écrit sous sa propre identité.
+1. Un agent n'écrit jamais les critères d'acceptation. En pilote, le développeur les écrit sous sa propre identité.
 2. Un agent ne fait jamais entrer un ticket dans `ready`, `test` ou `done`.
 3. Le changement des critères par un humain après `ready` reste possible. Le garde-fou `criteria-locked` (§6) le détecte.
 4. `sensitive` est figé à `ready` comme les critères. Passer de `true` à `false`, ou effacer la valeur, demande un nouveau passage par `ready` ; `criteria-locked` le détecte. Passer de `false` à `true` reste libre : cela renforce les contrôles (poids minimum, relecture de sécurité, plan exigé).
@@ -1211,7 +1212,7 @@ Porte du plan (D75) :
 | le ticket est `sensitive`, `iso27001` ou `gdpr` ; une zone sensible est prévue ; une décision d'architecture est proposée ; une dépendance nouvelle est ajoutée ; la taille prévue dépasse un seuil du profil | le développeur ou Neo continue ; le plan est joint à la PR |
 
 - En session, la validation est une confirmation, notée dans le dossier du ticket (qui, quand, empreinte du plan).
-- En mode tour de contrôle, Neo ouvre une **PR brouillon** qui ne contient que `design.md` et `plan.md`, et s'arrête. Le développeur valide depuis la forge, y compris depuis son téléphone. Neo reprend sur la même branche.
+- Quand Neo est délégué, il ouvre une **PR brouillon** qui ne contient que `design.md` et `plan.md`, et s'arrête. Le développeur valide depuis la forge, y compris depuis son téléphone. Neo reprend sur la même branche.
 - **Qui tranche** : le développeur qui porte le ticket valide le plan et répond aux décisions candidates. Au besoin, il demande l'avis du lead dev sur la PR brouillon du plan (relecteur demandé) ; le lead dev conseille, le développeur décide (D107).
 - Toute relecture part du plan : `review-pr` le montre en premier ; Sherlock compare le différentiel au plan et signale ce qui en sort.
 
@@ -1247,7 +1248,7 @@ Sinon, c'est une **décision locale** : elle reste dans `design.md`, avec sa rai
 - `x-kx-status: proposed` ; `x-kx-origin` : le ticket et la décision `DEC-n` ;
 - `generated` nomme l'outil et le modèle ; aucune relecture humaine n'est inscrite par l'agent.
 
-**Décision de l'humain.** Elle se prend à la porte du plan (PR brouillon du plan en tour de contrôle, confirmation en session), ou au plus tard dans la relecture de la PR. Pour chaque candidat, trois réponses :
+**Décision de l'humain.** Elle se prend à la porte du plan (PR brouillon du plan quand Neo est délégué, confirmation en session), ou au plus tard dans la relecture de la PR. Pour chaque candidat, trois réponses :
 
 | Réponse | Effet |
 |---|---|
@@ -1297,7 +1298,7 @@ Règles :
 
 - **Déclencheur** : commencer un ticket en `ready`.
 - **Entrées** : identifiant du ticket.
-- **Étapes** : lit le ticket ; vérifie les préconditions ; pose le verrou du ticket ; crée la branche (mode pilote : dans le checkout du développeur ; mode agent : dans un worktree hors du dépôt, spécification de `kx-guild`) ; crée le dossier du ticket ; y enregistre la révision et l'empreinte des critères ; passe le ticket en `doing`.
+- **Étapes** : lit le ticket ; vérifie les préconditions ; pose le verrou du ticket ; crée la branche (pilote : dans le checkout du développeur ; mode agent : dans un worktree hors du dépôt, spécification de `kx-guild`) ; crée le dossier du ticket ; y enregistre la révision et l'empreinte des critères ; passe le ticket en `doing`.
 - **Sorties** : branche `<préfixe>/<id>-<sujet>` ; dossier du ticket ; ticket en `doing`.
 - **Opérations** : `ticket.get`, `ticket.apply`.
 - **Contrôles** : état `ready` ; champs obligatoires présents ; branche créée depuis la branche par défaut à jour ; si le ticket a une branche `spec/<id>`, elle est fusionnée au SHA noté à `ready`, et seulement à ce SHA (D120) ; préfixe d'agent si l'identité est membre de `agents`.
@@ -1312,7 +1313,7 @@ Règles :
 - **Opérations** : `ticket.get`, `change.open`, `change.files`, `ticket.apply`.
 - **Contrôles** :
   - la description liste chaque critère `AC-n` avec la preuve apportée ;
-  - elle déclare le mode (pilote ou tour de contrôle), qui a délégué, le modèle et la version du plugin ;
+  - elle déclare la façon de travailler (pilote ou délégué à Neo), le mode, qui a délégué, le modèle et la version du plugin ;
   - avertissement, sans blocage, si les garde-fous `pr-size` ou `sensitive` vont échouer.
 - **Erreurs** : contrôle local en échec (`stopped`) ; critères modifiés depuis `start` (`stopped`, renvoi au garde-fou `criteria-locked`).
 
