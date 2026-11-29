@@ -37,6 +37,7 @@ Le fil conducteur ne change pas : **le développeur est le pilote ; l'IA est son
 2. Remplir l'en-tête, écrire, relier chaque affirmation à sa preuve.
 3. Ouvrir une PR `journal/titre-court` ; l'épisode reste en `statut: brouillon` tant qu'il n'est pas relu.
 4. Passer `statut: publie` et fusionner : l'épisode est publié.
+5. Mettre à jour la navigation : la ligne du tableau ci-dessous, le lien « Dernier épisode » du [README du dépôt](../../README.md), et le lien « Épisode suivant » au bas de l'épisode précédent.
 
 ## Les épisodes
 

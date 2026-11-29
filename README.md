@@ -48,6 +48,8 @@ Lisez [CONTRIBUTING.md](CONTRIBUTING.md). Chaque commit porte une ligne `Signed-
 
 Le [journal de bord](docs/journal/README.md) de la construction de kx : agents, contexte, harnais, sécurité, ce qui a marché et ce qui n'a pas marché, avec une preuve dans ce dépôt pour chaque affirmation.
 
+Dernier épisode : [Épisode 1. La genèse : retour au jeu, avec l'IA en copilote](docs/journal/2026/2026-11-29-la-genese.md).
+
 ## Dans la communauté
 
 D'autres développeurs partagent en open source leur travail sur Claude Code. Nous vous invitons à aller le découvrir, par exemple :
