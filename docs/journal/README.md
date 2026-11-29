@@ -42,5 +42,4 @@ Le fil conducteur ne change pas : **le développeur est le pilote ; l'IA est son
 
 | Date | Titre | Format | Thèmes | Statut |
 | --- | --- | --- | --- | --- |
-
-Aucun épisode publié pour l'instant.
+| 2026-11-29 | [Épisode 1. La genèse : retour au jeu, avec l'IA en copilote](2026/2026-11-29-la-genese.md) | Récit | `parcours` | Publié |
