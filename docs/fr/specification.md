@@ -2099,8 +2099,8 @@ costeldanilov/kx-marketplace   (public, marketplace « kymexia », D101, D102)
 │   ├── kx-guild/             Neo, Sherlock, Watson, Galileo
 │   ├── kx-observability/     Sentinel (hors v1)
 │   └── kx-kit-<stack>/       kits de stack (§2.12)
-│   (kx-azure-devops, kx-compliance, les référentiels, kx-guild et kx-observability vivent
-│    dans un dépôt privé séparé ; ils sont listés ici pour l'ensemble des plugins)
+│   (kx-azure-devops, kx-compliance, les référentiels, kx-guild et kx-observability ne sont
+│    pas dans ce dépôt ; ils sont listés ici pour l'ensemble des plugins)
 ├── templates/                gabarits de pipeline à installer dans le dépôt de gabarits (§6.2)
 ├── docs/specification.md
 ├── docs/guide-bonnes-pratiques.md   guide Claude Code, publié avec le dépôt (D98)
@@ -2159,9 +2159,9 @@ Points ouverts sur cette architecture :
 - `kx-core` est à la fois outil d'auteur et socle à l'exécution (tableau ci-dessus). Tout utilisateur l'installe.
 - Experts : le contrat d'abord, puis GitHub, validé sur le dépôt du marketplace (D100). Pas d'expert sans dépôt réel pour le valider.
 - D2 (processus Azure Boards) relève de l'expert Azure DevOps. D3 est remplacé par le contrat d'expert (D30).
-- **Partie fermée (D85, D88)** : `kx-compliance` et ses référentiels, `kx-guild` et `kx-observability` sont payants et ne sont pas open source. Ils vivent dans le marketplace privé et ne passent jamais par le dépôt public (§8.5).
+- **Partie fermée (D85, D88)** : `kx-compliance` et ses référentiels, `kx-guild` et `kx-observability` sont payants et ne sont pas open source. Ils ne passent jamais par le dépôt public (§8.5).
 - Conséquences :
-  - chacun dépend d'un plugin ouvert (`kx-core` ou `kx-factory`) publié dans l'autre marketplace : le marketplace privé déclare le marketplace public dans `allowCrossMarketplaceDependenciesOn` (§8.5). **[NV]** à confirmer par un essai ;
+  - chacun dépend d'un plugin ouvert (`kx-core` ou `kx-factory`) publié dans ce marketplace (§8.5) ;
   - la partie ouverte fonctionne seule : les gabarits ouverts n'appellent Bastion et le dossier de preuves que si `kx-compliance` est installé ; les jobs et scripts propres à Bastion et au dossier de preuves sont fournis par `kx-compliance`, pas par `kx-factory` ;
   - la documentation publique peut citer les plugins fermés, sans en publier le contenu.
 
@@ -2271,7 +2271,6 @@ Organisation décidée : deux dépôts, deux marketplaces.
 | Dépôt | Visibilité | Contenu | Public |
 |---|---|---|---|
 | `costeldanilov/kx-marketplace`, marketplace `kymexia` (D102) | Public, créé le 2026-11-27 | `kx-core`, `kx-factory`, `kx-github`, kits de stack | Tous |
-| Dépôt des plugins payants | Privé, hôte **[À DÉCIDER]** | `kx-azure-devops`, `kx-compliance` et référentiels, `kx-guild`, `kx-observability` | Clients |
 
 Le dépôt public est la source de vérité de la partie ouverte (D101).
 
@@ -2290,7 +2289,6 @@ Retour des utilisateurs (`feedback`) :
 Plugins payants :
 
 - livraison par une source `archive` avec `headersHelper` : la commande présente la clé de licence du client. Le contrôle d'accès est côté serveur de téléchargement ;
-- le marketplace privé déclare le marketplace public dans `allowCrossMarketplaceDependenciesOn` ;
 - **[À DÉCIDER]** serveur de téléchargement et gestion des licences.
 
 ---
