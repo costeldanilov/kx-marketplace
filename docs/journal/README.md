@@ -1,14 +1,14 @@
 # Le carnet de l'artisan
 
-> Le journal de bord d'un développeur qui construit son usine logicielle avec des agents IA, et qui garde la main.
+> Le journal de bord d'un développeur qui construit son atelier logiciel avec des agents IA, et qui reste le pilote.
 
-*English summary: a practitioner's logbook on building an agentic software factory with Claude Code: agents, context engineering, the harness, security and ISO 27001, what worked and what did not. Posts are written in French with a short English summary. Every claim points to evidence in this forge.*
+*English summary: a practitioner's logbook on building an agentic software workshop with Claude Code: agents, context engineering, the harness, security and ISO 27001, what worked and what did not. Posts are written in French with a short English summary. Every claim points to evidence in this forge.*
 
 ## Pourquoi ce carnet
 
 Les articles sur l'IA ne manquent pas. Ce carnet raconte autre chose : le travail réel, dans une vraie forge, avec ses réussites, ses échecs et ce qu'on a changé ensuite. Partager son propre travail, c'est la meilleure façon de transmettre un savoir-faire.
 
-Le fil conducteur ne change pas : **le développeur reste au centre, en maître d'œuvre ; l'IA travaille à ses côtés, en copilote.**
+Le fil conducteur ne change pas : **le développeur est le pilote ; l'IA est son copilote.**
 
 ## Les règles du carnet
 
@@ -25,7 +25,7 @@ Le fil conducteur ne change pas : **le développeur reste au centre, en maître 
 | Note de chantier | Ce qui a marché, ce qui a cassé, ce qu'on a changé | Chaque semaine, court |
 | Article | Une pratique expliquée avec ses preuves | Une à deux fois par mois |
 | Note de veille | Une nouveauté, et ce qu'elle a changé concrètement dans la forge | Quand elle le mérite |
-| Récit | Le parcours et les convictions derrière l'usine | Rarement |
+| Récit | Le parcours et les convictions derrière l'atelier | Rarement |
 
 ## Les thèmes
 
