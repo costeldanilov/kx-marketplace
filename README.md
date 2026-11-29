@@ -44,6 +44,10 @@ Le plugin ne contient rien de propre à un projet. Tout le contexte du dépôt c
 
 Lisez [CONTRIBUTING.md](CONTRIBUTING.md). Chaque commit porte une ligne `Signed-off-by` (DCO).
 
+## Le carnet de l'artisan
+
+Le [journal de bord](docs/journal/README.md) de la construction de kx : agents, contexte, harnais, sécurité, ce qui a marché et ce qui n'a pas marché, avec une preuve dans ce dépôt pour chaque affirmation.
+
 ## Dans la communauté
 
 D'autres développeurs partagent en open source leur travail sur Claude Code. Nous vous invitons à aller le découvrir, par exemple :

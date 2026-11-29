@@ -1,0 +1,46 @@
+# Le carnet de l'artisan
+
+> Le journal de bord d'un développeur qui construit son usine logicielle avec des agents IA, et qui garde la main.
+
+*English summary: a practitioner's logbook on building an agentic software factory with Claude Code: agents, context engineering, the harness, security and ISO 27001, what worked and what did not. Posts are written in French with a short English summary. Every claim points to evidence in this forge.*
+
+## Pourquoi ce carnet
+
+Les articles sur l'IA ne manquent pas. Ce carnet raconte autre chose : le travail réel, dans une vraie forge, avec ses réussites, ses échecs et ce qu'on a changé ensuite. Partager son propre travail, c'est la meilleure façon de transmettre un savoir-faire.
+
+Le fil conducteur ne change pas : **le développeur reste au centre, en maître d'œuvre ; l'IA travaille à ses côtés, en copilote.**
+
+## Les règles du carnet
+
+1. **Une preuve pour chaque affirmation.** Un billet renvoie à quelque chose de vérifiable dans la forge : une PR, un commit, un hook, une décision `Dnn` de la [spécification](../fr/specification.md), une mesure. Un article lu ailleurs ne suffit pas.
+2. **Ce qui n'a pas marché aussi.** Un échec raconté, avec ce qu'on a changé après, vaut plus qu'une réussite sans contexte.
+3. **Le travail des autres est cité, jamais repris.** On renvoie vers leur dépôt ou leur page, on ne copie ni texte ni citation.
+4. **Rien de confidentiel.** Aucun client, aucun employeur, aucun dépôt privé, aucun secret, aucune donnée de production.
+5. **L'humain publie.** Chaque billet passe par une PR que l'auteur approuve lui-même : fusionner, c'est publier. C'est la règle de kx appliquée au carnet.
+
+## Les formats
+
+| Format | Ce qu'il contient | Rythme visé |
+| --- | --- | --- |
+| Note de chantier | Ce qui a marché, ce qui a cassé, ce qu'on a changé | Chaque semaine, court |
+| Article | Une pratique expliquée avec ses preuves | Une à deux fois par mois |
+| Note de veille | Une nouveauté, et ce qu'elle a changé concrètement dans la forge | Quand elle le mérite |
+| Récit | Le parcours et les convictions derrière l'usine | Rarement |
+
+## Les thèmes
+
+`agents` · `context-engineering` · `harnais` · `securite-iso27001` · `claude-code` · `retours-d-experience` · `veille` · `parcours`
+
+## Écrire un billet
+
+1. Copier [`_modele.md`](_modele.md) dans `AAAA/AAAA-MM-JJ-titre-court.md`.
+2. Remplir l'en-tête, écrire, relier chaque affirmation à sa preuve.
+3. Ouvrir une PR `journal/titre-court` ; le billet reste en `statut: brouillon` tant qu'il n'est pas relu.
+4. Passer `statut: publie` et fusionner : le billet est publié.
+
+## Les billets
+
+| Date | Titre | Format | Thèmes | Statut |
+| --- | --- | --- | --- | --- |
+
+Aucun billet publié pour l'instant.
