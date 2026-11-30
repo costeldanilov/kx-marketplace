@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Les titres des sections ci-dessous sont lus par l'expert `kx-github` (spécification §2.13). Ne les renommez pas.
+        Les titres des sections ci-dessous sont lus par l'expert `kx-github`. Ne les renommez pas.
         Une faille de sécurité ne s'ouvre pas ici : utilisez le signalement privé (voir `SECURITY.md`).
 
   - type: textarea

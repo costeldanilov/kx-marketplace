@@ -68,6 +68,6 @@ claude plugin install kx-factory@kymexia
 
 ## Pour aller plus loin
 
-- [Spécification des plugins ouverts](../fr/specification.md)
+- [Le plan : les plugins ouverts et l'ordre de réalisation](../fr/plan.md)
 - [Configurer un dépôt GitHub et son Project](../fr/configuration-depot-github.md)
 - [Le dépôt du marketplace](https://github.com/costeldanilov/kx-marketplace)
