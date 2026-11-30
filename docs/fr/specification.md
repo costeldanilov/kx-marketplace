@@ -2,7 +2,7 @@
 
 > Version publique, extraite de la spécification de travail v1.4 du 2026-11-27.
 > Elle couvre les plugins ouverts : `kx-core`, `kx-factory`, `kx-github` et les kits de stack.
-> Les plugins commerciaux (`kx-azure-devops`, `kx-compliance` et ses référentiels, `kx-guild`, `kx-observability`) sont cités là où les plugins ouverts s'y raccordent, sans que leur conception soit publiée.
+> Les plugins non publiés (`kx-azure-devops`, `kx-compliance` et ses référentiels, `kx-guild`, `kx-observability`) sont cités là où les plugins ouverts s'y raccordent, sans que leur conception soit publiée.
 > Les références `Dnn` renvoient au journal des décisions, tenu à part. Les références `Ann` renvoient à l'annexe A.
 > Les points **[V]** sont vérifiés dans la documentation officielle ; les points **[NV]** ne le sont pas encore et se vérifient avant d'écrire le code qui en dépend.
 > Langue : cette version est en français. La version anglaise, qui fera foi, suivra (annexe E).
@@ -33,7 +33,7 @@
 
 ### 1.1 Objet
 
-`kx-factory` est un plugin Claude Code. Il encadre le cycle de vie d'un ticket, de la spécification à la release et au deploy. Il est agnostique de la stack, de la forge et du tracker (D18). GitHub est le premier expert réalisé, ouvert ; Azure DevOps suit, dans l'offre payante (D100). Des agents font le travail. Des humains décident aux points de contrôle.
+`kx-factory` est un plugin Claude Code. Il encadre le cycle de vie d'un ticket, de la spécification à la release et au deploy. Il est agnostique de la stack, de la forge et du tracker (D18). GitHub est le premier expert réalisé, ouvert ; Azure DevOps suit, hors de ce dépôt (D100). Des agents font le travail. Des humains décident aux points de contrôle.
 
 Vocabulaire :
 
@@ -104,7 +104,7 @@ Conséquences :
 - Il ne remplace pas la relecture humaine : il la prépare et la cible.
 - Il ne certifie rien. Il produit des preuves ; l'auditeur conclut.
 - Il ne surveille pas la production en continu. Les incidents partent d'une alerte.
-- En v1, l'expert ouvert prend en charge GitHub. Azure DevOps suit, dans l'offre payante (D100), puis GitLab (D109) ; Jira n'est pas planifié (§2.10).
+- En v1, l'expert ouvert prend en charge GitHub. Azure DevOps suit, hors de ce dépôt (D100), puis GitLab (D109) ; Jira n'est pas planifié (§2.10).
 - Il ne contient aucune donnée d'un projet ou d'une entreprise.
 
 
@@ -554,8 +554,8 @@ Experts prévus :
 |---|---|---|
 | `fixture` | Forge et tracker simulés dans des fichiers JSON locaux | v1 — sert aux evals, aux tests et aux démonstrations |
 | `github` | Forge et tracker | v1, ouvert — premier expert réel, sert au marketplace lui-même (D100, §2.13) |
-| `azure-devops` | Forge et tracker | Après `github`, dans l'offre payante (D100) |
-| `gitlab` | Forge et tracker | Après `azure-devops` (D109) ; diffusion, ouverte ou payante, à décider |
+| `azure-devops` | Forge et tracker | Après `github`, hors de ce dépôt (D100) |
+| `gitlab` | Forge et tracker | Après `azure-devops` (D109) ; diffusion à décider |
 | `jira` | Tracker seulement | Non planifié |
 
 Conformité d'un expert : il passe une suite de tests du contrat, la même pour tous. L'expert `fixture` est l'implémentation de référence.
@@ -686,7 +686,7 @@ plugins/kx-kit-<stack>/
 
 ### 2.13 Expert GitHub : forge et tracker (D100, D103)
 
-`kx-github` est le premier expert réel. Il est ouvert. Il sert d'abord au dépôt du marketplace lui-même (§8.8). L'expert Azure DevOps vient ensuite, dans l'offre payante (D100).
+`kx-github` est le premier expert réel. Il est ouvert. Il sert d'abord au dépôt du marketplace lui-même (§8.8). L'expert Azure DevOps vient ensuite, hors de ce dépôt (D100).
 
 Faits vérifiés (A60 à A64) :
 
@@ -1404,7 +1404,7 @@ Couches de règles de sécurité (D115) :
 | Bon sens | `kx-factory` | Règles de base ci-dessus, sans rien de propre à un langage ou à un framework | `KX-SEC-NNN` |
 | Stack | Kit de stack, par exemple `kx-kit-netfx` | La même intention, traduite pour la stack : API à éviter, réglage sûr par défaut, motif de code risqué. Une règle de kit peut préciser une règle de base, jamais l'affaiblir | `KX-SEC-<KIT>-NNN`, avec le lien vers la règle de base précisée |
 | Dépôt | `review/security/` du bundle | Règles propres au produit, écrites et relues par l'équipe | Libres, préfixe du profil |
-| Référentiels | `kx-compliance`, extension commerciale | Exigences de référentiels de sécurité et de conformité | Ceux du référentiel |
+| Référentiels | `kx-compliance`, extension non publiée | Exigences de référentiels de sécurité et de conformité | Ceux du référentiel |
 
 - `review` et `security-review` chargent les couches dans cet ordre ; un constat cite la règle la plus précise et sa règle de base.
 - Les règles sont des données, sans code ; un kit ou un dépôt ne peut pas en retirer une de la couche « bon sens », seulement la déclarer non applicable avec une raison, visible dans le constat.
@@ -1463,7 +1463,7 @@ Faits vérifiés (A44, A45, A46) :
 - **Avec `kx-compliance`** : Bastion lit les constats de `security-review` et ajoute les exigences des référentiels actifs (spécification de `kx-compliance`), la preuve et le contrôle avant deploy. La relecture de sécurité n'est pas faite deux fois.
 - **Faits vérifiés (A42)** :
   - **[V]** OWASP Top 10:2025 est la version en cours ; elle remplace celle de 2021. Elle compte deux nouvelles catégories : A03 (chaîne d'approvisionnement logicielle) et A10 (mauvaise gestion des conditions exceptionnelles).
-  - **[V]** Licence du projet OWASP Top 10 : CC BY-SA 4.0. Le plugin cite les identifiants et renvoie au site ; il ne recopie pas le texte (partage à l'identique, incompatible avec la vente d'un contenu fermé et mal adapté à Apache-2.0).
+  - **[V]** Licence du projet OWASP Top 10 : CC BY-SA 4.0. Le plugin cite les identifiants et renvoie au site ; il ne recopie pas le texte (partage à l'identique, incompatible avec un contenu fermé et mal adapté à Apache-2.0).
   - **[NV]** Intégrer un outil de détection de secrets reconnu (par exemple gitleaks) comme moteur optionnel du script `secrets` : licence et conditions à vérifier. Sans lui, une liste de motifs maison, plus courte.
 
 #### `review-pr` — relecture par le pair
@@ -1558,12 +1558,12 @@ Nom : `scribe` (D67, précédemment `plume`).
   - **[V]** Une copie officielle est gratuite depuis 2013, sur demande à l'ASD.
   - **[V]** Le droit d'auteur appartient entièrement à l'ASD. « ASD-STE100 » et « Simplified Technical English » sont des marques de l'ASD (marque de l'Union européenne n° 017966390).
   - **[V]** STE autorise les termes propres à une entreprise ou un projet, sous forme de noms et verbes techniques.
-- **Conséquences pour un plugin public ou vendu** :
+- **Conséquences pour un plugin public** :
   - le plugin n'embarque **ni le texte des règles ni le dictionnaire**. Gratuit ne veut pas dire libre de redistribution ;
   - la skill s'appuie sur ce que le modèle sait de la norme, sur des règles écrites par nous dans nos propres mots, et sur la liste de termes du dépôt ;
   - la documentation publique dit que la skill **vise** STE, sans prétendre à une conformité certifiée. L'usage des marques suit les règles de l'ASD ;
   - **[NV]** Conditions d'usage de la copie gratuite. Licence d'une bibliothèque open source du vocabulaire STE trouvée en ligne : AGPL, incompatible avec la licence Apache-2.0 du plugin. À ne pas intégrer.
-  - **[À DÉCIDER]** demander à l'ASD l'autorisation d'utiliser le dictionnaire dans un outil. À faire avant de vendre un contrôle « STE ».
+  - **[À DÉCIDER]** demander à l'ASD l'autorisation d'utiliser le dictionnaire dans un outil. À faire avant de proposer un contrôle « STE ».
 
 #### `mode` — degré d'autonomie des skills (D56)
 
@@ -1599,7 +1599,6 @@ Nom : `scribe` (D67, précédemment `plume`).
   - l'utilisateur est prévenu, avant l'envoi, que l'issue sera **publique** ;
   - la skill pose les labels `feedback` et `triage` ; la demande entre dans le flux comme un ticket `backlog`, que les mainteneurs trient ;
   - sans jeton ni connecteur : la skill ouvre une URL d'issue pré-remplie, ou rend le texte à copier.
-- **Clients des extensions payantes** : un canal de support séparé, réservé aux clients ; il n'est pas décrit dans ce document.
 
 #### `time-tracker` — relevé du temps passé (D58)
 
@@ -2021,7 +2020,6 @@ Règles :
 |---|---|---|
 | Jeton personnel du développeur (forge, tracker) | Magasin sécurisé du poste, par `userConfig` avec `sensitive: true` | Le développeur |
 | Clé Anthropic des pipelines | Coffre de secrets de l'organisation, lié à la pipeline, protégé par « Required template » | Les seuls jobs d'agents |
-| Clés de licence des plugins payants | Magasin sécurisé du poste ; commande `headersHelper` | Le client |
 
 - **Aucun secret dans le dépôt, le profil, le bundle, un commentaire, un journal ou une sortie d'agent.** Le hook de secrets (§5) et un contrôle de la pipeline le vérifient.
 - **[NV]** Magasin sécurisé utilisé pour une valeur `sensitive` sous Linux sans session graphique (WSL2, agent éphémère). À vérifier avant de recommander le jeton personnel dans ces contextes.
@@ -2121,12 +2119,12 @@ Architecture décidée (D10, D18, D19, D20, D32) :
 |---|---|---|---|
 | `kx-core` | rien | Ouvert | Lot zéro. Pose les bases du dépôt et du développement des skills et agents partagés par tous les plugins. |
 | `kx-factory` | `kx-core` | Ouvert | La caisse à outils. Modélise les gestes du cycle complet ticket → release → deploy. Agnostique de la stack, de la forge et du tracker. |
-| Référentiels `kx-iso27001`, `kx-gdpr`, `kx-nis2`, `kx-dora` | `kx-compliance` | Payants, fermés, vendus à part | Données d'un texte : exigences, liens vers les contrôles, conditions d'application (spécification de `kx-compliance`). |
-| `kx-compliance` | `kx-core` | Payant, fermé | Moteur de conformité. Skill `audit` (préparation de release, audit périodique). Agent branché sur la pipeline de release : il bloque le deploy si l'audit trouve des non-conformités. |
+| Référentiels `kx-iso27001`, `kx-gdpr`, `kx-nis2`, `kx-dora` | `kx-compliance` | Non publiés | Données d'un texte : exigences, liens vers les contrôles, conditions d'application (spécification de `kx-compliance`). |
+| `kx-compliance` | `kx-core` | Non publié | Moteur de conformité. Skill `audit` (préparation de release, audit périodique). Agent branché sur la pipeline de release : il bloque le deploy si l'audit trouve des non-conformités. |
 | `kx-github` | `kx-core` | Ouvert | Expert GitHub (§2.13, D100). |
-| `kx-azure-devops` | `kx-core` | Payant, fermé | Expert Azure DevOps (D100). |
-| `kx-guild` | `kx-factory` | Payant, fermé | Agents et workflow agentique (D20, D79). |
-| `kx-observability` | `kx-core` | Payant, fermé | Sentinel, hors v1. |
+| `kx-azure-devops` | `kx-core` | Non publié | Expert Azure DevOps (D100). |
+| `kx-guild` | `kx-factory` | Non publié | Agents et workflow agentique (D20, D79). |
+| `kx-observability` | `kx-core` | Non publié | Sentinel, hors v1. |
 | Kits `kx-kit-<stack>` | `kx-factory` ; une déclinaison dépend aussi de son tronc | Ouvert | Commandes, prérequis, règles et gabarits d'une stack (§2.12). |
 
 Besoins couverts par `kx-core` (exprimés le 2026-11-26 ; la conception reste à faire de zéro) :
@@ -2159,11 +2157,11 @@ Points ouverts sur cette architecture :
 - `kx-core` est à la fois outil d'auteur et socle à l'exécution (tableau ci-dessus). Tout utilisateur l'installe.
 - Experts : le contrat d'abord, puis GitHub, validé sur le dépôt du marketplace (D100). Pas d'expert sans dépôt réel pour le valider.
 - D2 (processus Azure Boards) relève de l'expert Azure DevOps. D3 est remplacé par le contrat d'expert (D30).
-- **Partie fermée (D85, D88)** : `kx-compliance` et ses référentiels, `kx-guild` et `kx-observability` sont payants et ne sont pas open source. Ils ne passent jamais par le dépôt public (§8.5).
+- **Partie non publiée (D85, D88)** : `kx-compliance` et ses référentiels, `kx-guild` et `kx-observability` ne sont pas publiés à ce stade. Ils ne passent pas par le dépôt public (§8.5).
 - Conséquences :
   - chacun dépend d'un plugin ouvert (`kx-core` ou `kx-factory`) publié dans ce marketplace (§8.5) ;
   - la partie ouverte fonctionne seule : les gabarits ouverts n'appellent Bastion et le dossier de preuves que si `kx-compliance` est installé ; les jobs et scripts propres à Bastion et au dossier de preuves sont fournis par `kx-compliance`, pas par `kx-factory` ;
-  - la documentation publique peut citer les plugins fermés, sans en publier le contenu.
+  - la documentation publique peut citer les plugins non publiés, sans en publier le contenu.
 
 ### 8.2 Evals dans la pipeline du marketplace
 
@@ -2207,10 +2205,10 @@ Règles de conception :
 Décisions :
 
 - `kx-core` et `kx-factory` sont publiés en open source.
-- Les plugins payants viennent ensuite : `kx-compliance` avec le référentiel `kx-iso27001`, puis `kx-guild`, puis les autres référentiels.
-- GitHub est la première forge prise en charge, par un expert ouvert. Azure DevOps suit, dans l'offre payante (D100).
+- Les extensions viennent ensuite : `kx-compliance` avec le référentiel `kx-iso27001`, puis `kx-guild`, puis les autres référentiels.
+- GitHub est la première forge prise en charge, par un expert ouvert. Azure DevOps suit, hors de ce dépôt (D100).
 - Les skills doivent être utilisables dans Claude Code, Codex, Antigravity CLI de Google, et d'autres outils.
-- Le marketplace est le premier produit de l'éditeur.
+- Le marketplace est la première publication de l'éditeur.
 
 Faits vérifiés (A15 ; les détails par outil viennent de sources secondaires) :
 
@@ -2252,7 +2250,7 @@ Limites à dire dans la documentation publique :
 Points ouverts :
 
 - Licence de la partie ouverte : Apache-2.0 (D27). Marque et nom protégés à part.
-- Ordre des experts : GitHub d'abord, ouvert ; Azure DevOps ensuite, payant (D100, remplace D28).
+- Ordre des experts : GitHub d'abord, ouvert ; Azure DevOps ensuite, hors de ce dépôt (D100, remplace D28).
 
 ### 8.5 Hébergement sur GitHub (D101, remplace le mécanisme de D65)
 
@@ -2277,19 +2275,13 @@ Le dépôt public est la source de vérité de la partie ouverte (D101).
 Règles du dépôt public :
 
 - il porte la licence Apache-2.0, `NOTICE`, `TRADEMARKS.md`, `SECURITY.md`, `CONTRIBUTING.md` (DCO), le `README` en deux langues ;
-- sa CI refuse tout dossier d'un plugin payant et tout fichier `.map` ou de secret ;
+- sa CI refuse tout dossier d'un plugin non publié et tout fichier `.map` ou de secret ;
 - un dossier `docs/` porte les guides et les articles d'évangélisation (D69). Règle : aucun nom, chiffre ni exemple tiré d'un employeur ou d'un client. Les exemples utilisent l'expert `fixture`.
 
 Retour des utilisateurs (`feedback`) :
 
 - **Public** : une issue sur le dépôt GitHub, créée sous l'identité GitHub de l'utilisateur, après sa validation ; un compte GitHub est requis (D110). Repli : une URL d'issue pré-remplie ;
-- **Clients des plugins payants** : un canal de support à part, **[À DÉCIDER]** ;
 - les failles de sécurité ne passent pas par une issue publique : `SECURITY.md` donne un canal privé.
-
-Plugins payants :
-
-- livraison par une source `archive` avec `headersHelper` : la commande présente la clé de licence du client. Le contrôle d'accès est côté serveur de téléchargement ;
-- **[À DÉCIDER]** serveur de téléchargement et gestion des licences.
 
 ---
 
@@ -2413,7 +2405,7 @@ Faits vérifiés (A56, A57, A58) :
 | `kx-compliance` | `kx-core` | `^1.0` |
 | Référentiels | `kx-compliance` | `^1.0` |
 
-Un plugin payant suit le plugin ouvert dont il dépend avec une plage étroite : une nouvelle mineure du plugin ouvert n'est prise qu'après essai.
+Une extension suit le plugin ouvert dont elle dépend avec une plage étroite : une nouvelle mineure du plugin ouvert n'est prise qu'après essai.
 
 **5. Migrations dans le dépôt cible.**
 
@@ -2556,11 +2548,11 @@ Règles :
 | `kx-core` | Socle partagé, bundle, profil, skills transverses | Ouvert |
 | `kx-factory` | Caisse à outils du cycle ticket → release → deploy | Ouvert |
 | `kx-github` | Expert GitHub (§2.13) | Ouvert, premier expert réel |
-| `kx-azure-devops` | Expert Azure DevOps | Payant, fermé (D100) |
-| `kx-compliance` | Moteur de conformité : audit, Bastion, dossier de preuves | Payant, fermé |
-| `kx-iso27001`, `kx-gdpr`, `kx-nis2`, `kx-dora` | Référentiels (spécification de `kx-compliance`) | Payants, fermés, vendus à part |
-| `kx-guild` | Neo, Sherlock, Watson, Galileo ; skills `mentor`, `workspace` ; script `outcomes` | Payant, fermé |
-| `kx-observability` | Sentinel, incidents | Payant, fermé, hors v1 |
+| `kx-azure-devops` | Expert Azure DevOps | Non publié (D100) |
+| `kx-compliance` | Moteur de conformité : audit, Bastion, dossier de preuves | Non publié |
+| `kx-iso27001`, `kx-gdpr`, `kx-nis2`, `kx-dora` | Référentiels (spécification de `kx-compliance`) | Non publiés |
+| `kx-guild` | Neo, Sherlock, Watson, Galileo ; skills `mentor`, `workspace` ; script `outcomes` | Non publié |
+| `kx-observability` | Sentinel, incidents | Non publié, hors v1 |
 | `kx-kit-netfx`, `kx-kit-netfx-nuget`, `kx-kit-netfx-microservice`, puis d'autres | Kits de stack (§2.12) | Ouvert |
 
 ### E.3 Skills

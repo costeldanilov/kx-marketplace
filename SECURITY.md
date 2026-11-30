@@ -21,4 +21,4 @@ Seule la dernière version mineure de chaque plugin reçoit des correctifs de s�
 ## Ce qui est hors du périmètre
 
 - Le comportement de Claude Code ou des modèles d'Anthropic : signalez-le à Anthropic.
-- Les plugins commerciaux, qui ont leur propre canal de support.
+- Les plugins qui ne sont pas dans ce dépôt.

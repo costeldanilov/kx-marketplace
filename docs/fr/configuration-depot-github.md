@@ -60,7 +60,7 @@ La dérogation sera aussi écrite dans le profil du dépôt (`.knowledge/factory
 | → Allowed merge methods | Merge | Même raison qu'au §1 |
 | Require status checks to pass | Coché | R3 : un contrôle en échec bloque la fusion |
 | → Require branches to be up to date before merging | Coché | `validate` porte sur le code qui sera vraiment fusionné. Après chaque fusion, les autres PR passent par **Update branch**, ce qui relance `validate` |
-| → Status checks | `validate`, source **GitHub Actions** | Le contrôle du marketplace : plugins valides, aucun plugin commercial, aucun secret. La source empêche un autre outil de publier un faux succès sous ce nom |
+| → Status checks | `validate`, source **GitHub Actions** | Le contrôle du marketplace : plugins valides, aucun plugin non publié, aucun secret. La source empêche un autre outil de publier un faux succès sous ce nom |
 | Automatically request Copilot code review | Coché, à chaque push | Une relecture par un second regard, même sans second humain (§0) |
 
 Pour ajouter le contrôle : *Add checks*, taper `validate`, puis choisir la source GitHub Actions. GitHub ne le propose qu'après une première exécution du workflow.
