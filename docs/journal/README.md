@@ -12,7 +12,7 @@ Le fil conducteur ne change pas : **le développeur est le pilote ; l'IA est son
 
 ## Les règles du carnet
 
-1. **Une preuve pour chaque affirmation.** Un épisode renvoie à quelque chose de vérifiable dans la forge : une PR, un commit, un hook, une décision `Dnn` de la [spécification](../fr/specification.md), une mesure. Un article lu ailleurs ne suffit pas.
+1. **Une preuve pour chaque affirmation.** Un épisode renvoie à quelque chose de vérifiable dans la forge : une PR, un commit, un hook, une spec d'épic ou une décision tracée dans le dépôt (voir [le plan](../fr/plan.md)), une mesure. Un article lu ailleurs ne suffit pas.
 2. **Ce qui n'a pas marché aussi.** Un échec raconté, avec ce qu'on a changé après, vaut plus qu'une réussite sans contexte.
 3. **Le travail des autres est cité, jamais repris.** On renvoie vers leur dépôt ou leur page, on ne copie ni texte ni citation.
 4. **Rien de confidentiel.** Aucun client, aucun employeur, aucun dépôt privé, aucun secret, aucune donnée de production.

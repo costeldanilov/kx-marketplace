@@ -1,6 +1,6 @@
 # Configurer un dépôt GitHub et son Project pour les plugins kx
 
-État : 2026-11-28. Réglages appliqués sur le dépôt de l'exemple, puis relus par l'API. Exemple réel : le dépôt du marketplace, https://github.com/costeldanilov/kx-marketplace. Il applique la **dérogation solo** (spécification §7.1) en attendant une identité dédiée aux agents ou un second relecteur humain.
+État : 2026-11-28. Réglages appliqués sur le dépôt de l'exemple, puis relus par l'API. Exemple réel : le dépôt du marketplace, https://github.com/costeldanilov/kx-marketplace. Il applique la **dérogation solo** en attendant une identité dédiée aux agents ou un second relecteur humain.
 
 Chaque réglage se fait dans l'interface de GitHub, par le propriétaire du dépôt. Aucun agent ne modifie ces réglages : ce sont eux qui protègent le dépôt contre les agents. Un agent peut les **lire** par l'API pour vérifier le guide.
 
@@ -36,7 +36,7 @@ La dérogation sera aussi écrite dans le profil du dépôt (`.knowledge/factory
 | Allow squash merging, Allow rebase merging | Décochés | Idem |
 | Allow auto-merge | **Décoché** | Une fusion automatique part dès que les contrôles passent, sans geste humain (R2) |
 | Automatically delete head branches | Coché | Les branches fusionnées disparaissent ; les branches restantes sont le travail en cours |
-| Issues | Coché | Les tickets sont des issues (spécification §2.13) |
+| Issues | Coché | Les tickets sont des issues, lues par l'expert `kx-github` |
 | Projects | Coché | Le Project porte les états des tickets (§6) |
 | Wikis | **Décoché** | La documentation vit dans `docs/`, où elle passe par R4. Un wiki se modifie sans PR, sans relecture et sans `validate` ; sur un dépôt public, par n'importe quel compte si son édition n'est pas restreinte |
 
@@ -69,7 +69,7 @@ Pour ajouter le contrôle : *Add checks*, taper `validate`, puis choisir la sour
 
 **Relecture Copilot manquante.** La demande automatique peut ne pas partir après un push. C'est arrivé sur l'exemple après une modification du ruleset. Avant de fusionner, vérifiez que la dernière relecture de Copilot porte sur le dernier commit. Sinon, demandez-la : **Reviewers → Copilot**.
 
-**Limite de `validate`.** Le workflow est déclenché par `pull_request` : il s'exécute dans la version de la branche de la PR. Une PR peut donc modifier ce workflow et publier un succès sous le même nom. Tant qu'aucune validation de confiance n'existe (spécification §2.13), lisez toujours les changements de `.github/workflows/` avant de fusionner.
+**Limite de `validate`.** Le workflow est déclenché par `pull_request` : il s'exécute dans la version de la branche de la PR. Une PR peut donc modifier ce workflow et publier un succès sous le même nom. Tant qu'aucune validation de confiance n'existe, lisez toujours les changements de `.github/workflows/` avant de fusionner.
 
 ## 3. Ruleset des tags
 
@@ -85,9 +85,9 @@ Pour ajouter le contrôle : *Add checks*, taper `validate`, puis choisir la sour
 | Restrict deletions | Coché | Un tag publié reste : les dépendances entre plugins s'y réfèrent |
 | Block force pushes | Coché | Idem |
 
-Les tags de version ont la forme `<plugin>--v<version>`. Ils servent à résoudre les dépendances entre plugins (D96).
+Les tags de version ont la forme `<plugin>--v<version>`. Ils servent à résoudre les dépendances entre plugins.
 
-**Limite pendant la dérogation.** Les agents agissent avec votre jeton, qui est administrateur : ce ruleset ne les arrête pas. L'interdit « aucun agent ne pose de tag » repose sur l'expert et sur votre discipline, jusqu'à ce qu'une identité d'agents existe (spécification §7.1).
+**Limite pendant la dérogation.** Les agents agissent avec votre jeton, qui est administrateur : ce ruleset ne les arrête pas. L'interdit « aucun agent ne pose de tag » repose sur l'expert et sur votre discipline, jusqu'à ce qu'une identité d'agents existe.
 
 ## 4. Sécurité
 
@@ -116,7 +116,7 @@ Les tags de version ont la forme `<plugin>--v<version>`. Ils servent à résoudr
 
 ## 6. Le GitHub Project : le tableau des tickets
 
-Le Project porte l'état des tickets. Les états reprennent les rôles de la spécification (§2.4), dans le même ordre.
+Le Project porte l'état des tickets. Les états reprennent les rôles du cycle du ticket, dans le même ordre.
 
 ### 6.1 Créer le Project
 
@@ -132,7 +132,7 @@ Le Project porte l'état des tickets. Les états reprennent les rôles de la sp�
 
 **⋯ → Settings → Fields → Status.** Le modèle Kanban crée Backlog, Ready, In progress, In review et Done. Ajoutez Refinement, Blocked, Test et Verified, puis mettez les options **dans cet ordre** :
 
-| Option | Rôle (spec §2.4) | Qui y met un ticket | Signification |
+| Option | Rôle | Qui y met un ticket | Signification |
 |---|---|---|---|
 | Backlog | `backlog` | Tous | Idée ou besoin, pas encore travaillé |
 | Refinement | `refinement` | Tous ; `ticket specify` y laisse le ticket | En cours de spécification avec l'agent |
@@ -144,7 +144,7 @@ Le Project porte l'état des tickets. Les états reprennent les rôles de la sp�
 | Verified | `verified` | Testeur ou agent | Chaque critère a un résultat |
 | Done | `done` | **Humain seulement** | Livré ; l'issue est fermée « completed » |
 
-Pourquoi cet ordre : c'est l'ordre du cycle. Les vues et les scripts lisent l'ordre des options. Pourquoi ces noms : ce sont les noms réels que le profil associe aux rôles (spécification §2.3).
+Pourquoi cet ordre : c'est l'ordre du cycle. Les vues et les scripts lisent l'ordre des options. Pourquoi ces noms : ce sont les noms réels que le profil du dépôt associe aux rôles.
 
 La couleur est libre. Conseil : gris pour Backlog et Refinement, bleu pour Ready à In review, orange pour Blocked, vert pour Test à Done.
 
@@ -152,9 +152,9 @@ La couleur est libre. Conseil : gris pour Backlog et Refinement, bleu pour Ready
 
 | Champ | Où | Options | À faire | Pourquoi |
 |---|---|---|---|---|
-| Priority | Champ du Project, créé par le modèle (P0 à P2) | P0, P1, P2, P3, P4 ; P0 est le plus urgent | Ajouter P3 et P4, dans cet ordre | Des codes plutôt que des mots : `critical` et `high` désignent déjà la gravité d'une faille (spécification §2.3). L'ordre des options dit quelle priorité est la plus haute |
-| Size | Champ du Project, créé par le modèle (XS à XL) | S, M, L, XL | Retirer XS | Il porte la classe du ticket, **calculée par le script `weigh`** (spécification §3.6), qui ne produit pas XS. Ce n'est pas une estimation. Le développeur ou le lead dev peut monter ou baisser la classe, avec une raison notée dans le dossier du ticket, jamais sous un plancher. La description d'un champ du modèle ne se modifie pas : la règle est donc écrite ici |
-| Sensitive | **Issue field**, choix simple, porté par l'issue | Yes, No | Créer le champ avec les descriptions ci-dessous, puis l'**épingler** | Il suit le ticket dans tout Project, et chaque changement est tracé avec son auteur et ses valeurs. `criteria-locked` le lit pour bloquer un passage de Yes à No après Ready (spécification §2.4, §2.13) |
+| Priority | Champ du Project, créé par le modèle (P0 à P2) | P0, P1, P2, P3, P4 ; P0 est le plus urgent | Ajouter P3 et P4, dans cet ordre | Des codes plutôt que des mots : `critical` et `high` désignent déjà la gravité d'une faille. L'ordre des options dit quelle priorité est la plus haute |
+| Size | Champ du Project, créé par le modèle (XS à XL) | S, M, L, XL | Retirer XS | Il porte la classe du ticket, **calculée par le script `weigh`**, qui ne produit pas XS. Ce n'est pas une estimation. Le développeur ou le lead dev peut monter ou baisser la classe, avec une raison notée dans le dossier du ticket, jamais sous un plancher. La description d'un champ du modèle ne se modifie pas : la règle est donc écrite ici |
+| Sensitive | **Issue field**, choix simple, porté par l'issue | Yes, No | Créer le champ avec les descriptions ci-dessous, puis l'**épingler** | Il suit le ticket dans tout Project, et chaque changement est tracé avec son auteur et ses valeurs. `criteria-locked` le lit pour bloquer un passage de Yes à No après Ready |
 
 **Descriptions de Sensitive**
 
@@ -179,7 +179,7 @@ Les critères d'acceptation et les décisions restent dans le corps de l'issue, 
 | Item added to project | **On** : Status = Backlog | Tout ticket entre par le début du cycle |
 | Auto-add to project | **On** : dépôt `kx-marketplace`, filtre `is:issue` | Chaque nouvelle issue arrive dans le tableau. Le modèle ne le fournit pas actif : il est à créer |
 | Auto-add sub-issues to project | On | Les sous-issues suivent leur ticket |
-| Pull request linked to issue | **On** : Status = **In review** | Une PR liée ouverte, c'est l'état `review`. Attention : les PR de l'atelier portent `Refs #<n>`, qui ne crée pas de lien. Ce workflow ne se déclenche donc pas pour elles : l'expert passe lui-même le ticket à In review (spécification §2.13, `change.open`). Sans expert, faites-le à la main |
+| Pull request linked to issue | **On** : Status = **In review** | Une PR liée ouverte, c'est l'état `review`. Attention : les PR de l'atelier portent `Refs #<n>`, qui ne crée pas de lien. Ce workflow ne se déclenche donc pas pour elles : l'expert passe lui-même le ticket à In review (`change.open`). Sans expert, faites-le à la main |
 | Item closed | **Off** | Il traite aussi une fermeture « not planned » comme une livraison, alors que Done exige une release faite |
 | Pull request merged | **Off** | Une fusion mène à Test, pas à Done. Actif, il passerait le ticket à Done à la fusion (R2) |
 | Auto-close issue | **On** | Le passage humain à Done ferme l'issue « completed » : un seul geste |
@@ -200,7 +200,7 @@ Les critères d'acceptation et les décisions restent dans le corps de l'issue, 
 
 ### 6.6 Limite à connaître
 
-GitHub ne permet pas d'interdire un changement de Status selon la personne. Le geste reste possible ; le contrôle se fait **après coup**. La chronologie de l'issue donne, pour chaque changement de Status ou de Sensitive, l'auteur, la date et les valeurs. L'expert `kx-github` refusera les transitions interdites à une identité d'agent ; un contrôle planifié lira la chronologie et signalera un passage à Ready, Test ou Done fait par un agent (spécification §2.13, D103). **Pendant la dérogation solo, ce contrôle est aveugle** : les agents agissent avec votre jeton, et la chronologie vous désigne comme auteur de chaque geste. La règle repose alors sur l'expert et sur votre discipline (spécification §7.1).
+GitHub ne permet pas d'interdire un changement de Status selon la personne. Le geste reste possible ; le contrôle se fait **après coup**. La chronologie de l'issue donne, pour chaque changement de Status ou de Sensitive, l'auteur, la date et les valeurs. L'expert `kx-github` refusera les transitions interdites à une identité d'agent ; un contrôle planifié lira la chronologie et signalera un passage à Ready, Test ou Done fait par un agent. **Pendant la dérogation solo, ce contrôle est aveugle** : les agents agissent avec votre jeton, et la chronologie vous désigne comme auteur de chaque geste. La règle repose alors sur l'expert et sur votre discipline.
 
 ## 7. Fichiers du dépôt
 
@@ -209,7 +209,7 @@ Ils complètent les réglages. Ils sont dans la zone `factory` : chaque modifica
 | Fichier | Contenu | Pourquoi |
 |---|---|---|
 | `.github/CODEOWNERS` | `* @<propriétaire>` : des humains seulement | Prêt pour la fin de la dérogation, quand la revue des propriétaires sera exigée. Jamais une identité d'agent : son approbation compterait (R1) |
-| `.github/ISSUE_TEMPLATE/story.yml` | Formulaire « Ticket » : *Need*, *Acceptance criteria* (`AC-1`, `AC-2`…, dans la langue de travail du profil, D105), *Decisions* | L'expert `kx-github` lit ces titres : ne les renommez pas. *Sensitive* n'y est pas : c'est un Issue field (§6.3). Une seule source par donnée |
+| `.github/ISSUE_TEMPLATE/story.yml` | Formulaire « Ticket » : *Need*, *Acceptance criteria* (`AC-1`, `AC-2`…, dans la langue de travail du profil), *Decisions* | L'expert `kx-github` lit ces titres : ne les renommez pas. *Sensitive* n'y est pas : c'est un Issue field (§6.3). Une seule source par donnée |
 | `.github/ISSUE_TEMPLATE/config.yml` | Issues vides désactivées ; lien vers le signalement privé | Chaque issue a la forme d'un ticket ; une faille ne passe pas par une issue publique |
 
 ## 8. Ordre conseillé

@@ -2,9 +2,7 @@
 
 Présentation de l'atelier logiciel agentique **kx** : un cycle de développement complet (AI SDLC), où des agents d'IA spécifient, codent, testent et relisent, et où des humains décident à chaque étape qui engage.
 
-**[Voir la présentation](https://claude.ai/artifact/B17VFZP4wZzMkkPs65kJGr)** · 31 diapositives · en français
-
-> La présentation vit sur claude.ai : elle évolue sans réexport. Si le lien ne s'ouvre pas pour vous, demandez l'accès à cdanilov@kymexia.fr.
+**La présentation, en français, est disponible sur demande** : écrivez à [cdanilov@kymexia.fr](mailto:cdanilov@kymexia.fr).
 
 ## Pour qui
 
@@ -68,6 +66,6 @@ claude plugin install kx-factory@kymexia
 
 ## Pour aller plus loin
 
-- [Spécification des plugins ouverts](../fr/specification.md)
+- [Le plan : les plugins ouverts et l'ordre de réalisation](../fr/plan.md)
 - [Configurer un dépôt GitHub et son Project](../fr/configuration-depot-github.md)
 - [Le dépôt du marketplace](https://github.com/costeldanilov/kx-marketplace)
