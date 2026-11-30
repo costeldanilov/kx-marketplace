@@ -2,9 +2,7 @@
 
 Présentation de l'atelier logiciel agentique **kx** : un cycle de développement complet (AI SDLC), où des agents d'IA spécifient, codent, testent et relisent, et où des humains décident à chaque étape qui engage.
 
-**[Voir la présentation](https://claude.ai/artifact/B17VFZP4wZzMkkPs65kJGr)** · 31 diapositives · en français
-
-> La présentation vit sur claude.ai : elle évolue sans réexport. Si le lien ne s'ouvre pas pour vous, demandez l'accès à cdanilov@kymexia.fr.
+**La présentation, en français, est disponible sur demande** : écrivez à [cdanilov@kymexia.fr](mailto:cdanilov@kymexia.fr).
 
 ## Pour qui
 
