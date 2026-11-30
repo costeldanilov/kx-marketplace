@@ -27,13 +27,13 @@ Un **marketplace** Claude Code est un catalogue de plugins qu'on ajoute une fois
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "15px", "lineColor": "#94a3b8", "primaryTextColor": "#0f172a"}, "flowchart": {"nodeSpacing": 28, "rankSpacing": 44, "curve": "basis", "padding": 14}}}%%
 flowchart TB
   kits["<b>Kits de stack</b><br/>.NET Framework…"]:::open
-  guild["<b>kx-guild</b><br/>les agents"]:::paid
+  guild["<b>kx-guild</b><br/>les agents"]:::ext
 
   github["<b>kx-github</b><br/>expert GitHub"]:::open
-  ado["<b>kx-azure-devops</b><br/>expert Azure DevOps"]:::paid
+  ado["<b>kx-azure-devops</b><br/>expert Azure DevOps"]:::ext
   factory["<b>kx-factory</b><br/>le flux du ticket"]:::open
-  compliance["<b>kx-compliance</b><br/>conformité et preuves"]:::paid
-  obs["<b>kx-observability</b><br/>la production"]:::paid
+  compliance["<b>kx-compliance</b><br/>conformité et preuves"]:::ext
+  obs["<b>kx-observability</b><br/>la production"]:::ext
 
   core["<b>kx-core</b><br/>le socle commun"]:::base
 
@@ -47,16 +47,16 @@ flowchart TB
 
   classDef base fill:#0f172a,stroke:#0f172a,color:#ffffff
   classDef open fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
-  classDef paid fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#0f172a
+  classDef ext fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#0f172a
 ```
 
-En bleu, les plugins ouverts, dans ce dépôt ; en orange, les extensions commerciales. Une flèche signifie « s'appuie sur ».
+En bleu, les plugins ouverts, dans ce dépôt ; en orange, les extensions non publiées à ce stade. Une flèche signifie « s'appuie sur ».
 
 - **`kx-core`, le socle.** Il lit la configuration du dépôt cible et son dossier de connaissances, et fournit les scripts de contrôle communs. Il ne contient rien de propre à un projet.
 - **`kx-factory`, le flux du ticket.** Les gestes du cycle complet, de la spécification à la livraison, avec des portes automatiques et une approbation toujours humaine.
 - **Les experts** traduisent les opérations communes (lire un ticket, ouvrir une PR) pour chaque forge : GitHub d'abord, puis Azure DevOps, puis GitLab. Le reste de l'atelier ne change pas d'une forge à l'autre.
 - **Les kits de stack** apportent les commandes, les règles de relecture et les modèles d'une technologie : .NET Framework d'abord.
-- **Les extensions commerciales** ajoutent les agents autonomes, la preuve de conformité et le suivi de la production. Elles ne sont pas dans ce dépôt.
+- **Les extensions** ajoutent les agents autonomes, la preuve de conformité et le suivi de la production. Elles ne sont pas dans ce dépôt.
 
 Pour commencer :
 

@@ -14,11 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Aucun plugin commercial dans le dépôt public
+      - name: Aucun plugin non publié dans le dépôt public
         run: |
           for p in kx-azure-devops kx-compliance kx-iso27001 kx-gdpr kx-nis2 kx-dora kx-guild kx-observability; do
             if [ -e "plugins/$p" ]; then
-              echo "::error::Le plugin commercial $p ne doit pas être dans ce dépôt."
+              echo "::error::Le plugin $p ne doit pas être dans ce dépôt."
               exit 1
             fi
           done
