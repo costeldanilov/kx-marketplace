@@ -1,0 +1,13 @@
+{
+  "name": "kx-lab",
+  "displayName": "kx lab",
+  "version": "0.1.0",
+  "description": "Le lab du carnet de l'artisan : des essais partagés avec Claude Code, un épisode à la fois.",
+  "author": {
+    "name": "KymexIA",
+    "email": "cdanilov@kymexia.fr"
+  },
+  "repository": "https://github.com/costeldanilov/kx-marketplace",
+  "license": "Apache-2.0",
+  "keywords": ["lab", "claude-code", "retours-d-experience"]
+}

@@ -1,8 +1,8 @@
 # Le carnet de l'artisan
 
-> Le journal de bord d'un développeur qui construit son atelier logiciel avec des agents IA, et qui reste le pilote.
+> Le journal de bord d'un développeur qui travaille avec des agents IA, et qui reste le pilote.
 
-*English summary: a practitioner's logbook on building an agentic software workshop with Claude Code: agents, context engineering, the harness, security and ISO 27001, what worked and what did not. Posts are written in French with a short English summary. Every claim points to evidence in this forge.*
+*English summary: a practitioner's logbook on working with AI agents and Claude Code: agents, context engineering, the harness, security and ISO 27001, what worked and what did not. Posts are written in French with a short English summary. Every claim points to evidence in this forge.*
 
 ## Pourquoi ce carnet
 
@@ -12,11 +12,11 @@ Le fil conducteur ne change pas : **le développeur est le pilote ; l'IA est son
 
 ## Les règles du carnet
 
-1. **Une preuve pour chaque affirmation.** Un épisode renvoie à quelque chose de vérifiable dans la forge : une PR, un commit, un hook, une spec d'épic ou une décision tracée dans le dépôt (voir [le plan](../fr/plan.md)), une mesure. Un article lu ailleurs ne suffit pas.
+1. **Une preuve pour chaque affirmation.** Un épisode renvoie à quelque chose de vérifiable dans la forge : une PR, un commit, un hook, une spec ou un fichier du [lab](../fr/lab.md), une mesure. Un article lu ailleurs ne suffit pas.
 2. **Ce qui n'a pas marché aussi.** Un échec raconté, avec ce qu'on a changé après, vaut plus qu'une réussite sans contexte.
 3. **Le travail des autres est cité, jamais repris.** On renvoie vers leur dépôt ou leur page, on ne copie ni texte ni citation.
 4. **Rien de confidentiel.** Aucun client, aucun employeur, aucun dépôt privé, aucun secret, aucune donnée de production.
-5. **L'humain publie.** Chaque épisode passe par une PR que l'auteur approuve lui-même : fusionner, c'est publier. C'est la règle de kx appliquée au carnet.
+5. **L'humain publie.** Chaque épisode passe par une PR que l'auteur approuve lui-même : fusionner, c'est publier. C'est la règle du lab appliquée au carnet.
 
 ## Les formats
 
