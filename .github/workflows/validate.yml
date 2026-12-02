@@ -16,8 +16,8 @@ jobs:
 
       - name: Le lab ne contient que le plugin kx-lab
         run: |
-          for d in plugins/*/; do
-            name=$(basename "$d")
+          # Lit les entrées suivies par git, dossiers cachés compris.
+          for name in $(git ls-files plugins | cut -d/ -f2 | sort -u); do
             if [ "$name" != "kx-lab" ]; then
               echo "::error::Le plugin $name ne doit pas être dans ce dépôt : seul kx-lab y est publié."
               exit 1
