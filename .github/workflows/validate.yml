@@ -16,13 +16,16 @@ jobs:
 
       - name: Le lab ne contient que le plugin kx-lab
         run: |
-          # Lit les entrées suivies par git, dossiers cachés compris.
-          for name in $(git ls-files plugins | cut -d/ -f2 | sort -u); do
+          # Lit chaque chemin suivi par git, séparé par NUL : dossiers
+          # cachés et noms avec espaces compris.
+          while IFS= read -r -d '' path; do
+            name="${path#plugins/}"
+            name="${name%%/*}"
             if [ "$name" != "kx-lab" ]; then
-              echo "::error::Le plugin $name ne doit pas être dans ce dépôt : seul kx-lab y est publié."
+              echo "::error::Le plugin « $name » ne doit pas être dans ce dépôt : seul kx-lab y est publié."
               exit 1
             fi
-          done
+          done < <(git ls-files -z plugins)
 
       - name: Aucune carte de sources ni fichier de secrets
         run: |
