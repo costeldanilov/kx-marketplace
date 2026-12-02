@@ -1,11 +1,10 @@
 name: Ticket
-description: Un besoin à spécifier, réaliser et livrer avec les plugins kx.
+description: Un essai à proposer ou un besoin pour le lab.
 title: "[Ticket] "
 body:
   - type: markdown
     attributes:
       value: |
-        Les titres des sections ci-dessous sont lus par l'expert `kx-github`. Ne les renommez pas.
         Une faille de sécurité ne s'ouvre pas ici : utilisez le signalement privé (voir `SECURITY.md`).
 
   - type: textarea

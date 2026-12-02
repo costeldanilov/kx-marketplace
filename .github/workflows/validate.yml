@@ -14,11 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Aucun plugin non publié dans le dépôt public
+      - name: Le lab ne contient que le plugin kx-lab
         run: |
-          for p in kx-azure-devops kx-compliance kx-iso27001 kx-gdpr kx-nis2 kx-dora kx-guild kx-observability; do
-            if [ -e "plugins/$p" ]; then
-              echo "::error::Le plugin $p ne doit pas être dans ce dépôt."
+          for d in plugins/*/; do
+            name=$(basename "$d")
+            if [ "$name" != "kx-lab" ]; then
+              echo "::error::Le plugin $name ne doit pas être dans ce dépôt : seul kx-lab y est publié."
               exit 1
             fi
           done
