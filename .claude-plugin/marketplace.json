@@ -1,6 +1,6 @@
 {
   "name": "kymexia",
-  "description": "Le lab du carnet de l'artisan : des essais partagés avec Claude Code. L'humain décide.",
+  "description": "Le lab du carnet de l'artisan : des essais partagés avec Claude Code. Les agents codent ; les humains les aident, et décident.",
   "owner": {
     "name": "KymexIA",
     "email": "cdanilov@kymexia.fr"

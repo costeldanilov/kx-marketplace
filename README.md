@@ -1,6 +1,6 @@
 # kx-lab — le lab du carnet de l'artisan
 
-> Les agents exécutent. L'humain décide.
+> Les agents codent ; les humains les aident, et décident.
 
 Ce dépôt est un lab. Il sert de support au [carnet de l'artisan](docs/journal/README.md) : j'y partage mon expérience du développement avec des agents d'IA et Claude Code, un épisode à la fois, avec ce qui a marché et ce qui n'a pas marché.
 
