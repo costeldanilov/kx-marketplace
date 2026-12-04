@@ -19,6 +19,12 @@ Ce que tu as compris de la fiche ne suffit pas. L'artisan doit valider le ticket
    - ce qui est dedans et ce qui est dehors de cette épic ;
    - comment on saura que l'épic est finie.
 
+   Selon le contexte du ticket, ne laisse pas pour la fin du projet :
+   - **les cas d'usage** : deux ou trois situations réelles, racontées du point de vue de l'utilisatrice ;
+   - **les mots du métier** : ce que veut dire chaque mot clé de la fiche (par exemple « historique ») ;
+   - **les données** : ce qu'on collecte, ce qu'on enregistre, ce qui est obligatoire ;
+   - **le RGPD**, dès qu'il y a des données personnelles : pourquoi on les garde, combien de temps, qui y accède, comment on les supprime.
+
    Règles du dialogue :
    - une seule question à la fois, et tu attends la réponse ;
    - chaque question vient avec ta réponse recommandée et sa raison ;
@@ -28,7 +34,9 @@ Ce que tu as compris de la fiche ne suffit pas. L'artisan doit valider le ticket
 4. Rédige l'épic avec les réponses de l'artisan :
    - un titre court ;
    - **Pourquoi et pour qui** ;
-   - **Ce que l'épic couvre** ;
+   - **Cas d'usage** ;
+   - **Ce que l'épic couvre**, avec les mots du métier définis ;
+   - **Données** et **RGPD**, s'il y a des données personnelles ;
    - **Ce qu'on ne fait pas** : jamais vide. Chaque point dit ce qui est exclu et, s'il y a lieu, quand il viendra. C'est la consigne de l'agent qui codera : il suit le chemin tracé, il ne cherche pas le sien ;
    - **Décisions prises** pendant le dialogue.
 5. Montre l'aperçu du ticket tel que l'artisan le lira sur GitHub :
