@@ -49,12 +49,16 @@ Ce que tu as compris de la fiche ne suffit pas. L'artisan doit valider le ticket
    - **Données et stockage**, et **RGPD** s'il y a des données personnelles ;
    - **Sécurité** : l'accès à l'application et la protection des données ;
    - **Maquettes** : le lien vers chaque écran et le design system retenu ;
+   - **Questions ouvertes**, en dernier : ce qui n'est pas tranché, les hypothèses non vérifiées, les précisions à demander plus tard. Rien de cela n'empêche de démarrer : on ne passe pas une semaine à tout spécifier.
    - **Ce qu'on ne fait pas** : jamais vide. Chaque point dit ce qui est exclu et, s'il y a lieu, quand il viendra. C'est la consigne de l'agent qui codera : il suit le chemin tracé, il ne cherche pas le sien ;
    - **Décisions prises** pendant le dialogue.
-6. Montre l'aperçu du ticket tel que l'artisan le lira sur GitHub :
+6. **Mesure le chantier** avant l'aperçu. Si l'épic est trop large pour avancer sans risque de refonte, dis-le et propose de la découper en lots. Chaque lot doit pouvoir être vérifié seul contre ses critères d'acceptation. L'artisan décide du découpage.
+7. Montre l'aperçu du ticket tel que l'artisan le lira sur GitHub :
    - le titre, puis le corps, rendus en markdown dans ta réponse : titres, listes, gras ;
    - jamais dans un bloc de code, jamais en markdown brut ;
    - jamais la commande `gh` : c'est un détail technique, pas ce que l'artisan valide.
-7. Laisse l'artisan corriger. Reprends l'aperçu jusqu'à ce qu'il soit d'accord.
-8. Attends un « oui » explicite. Sans lui, n'écris rien.
-9. Crée l'issue avec `gh`, puis donne son numéro et son lien.
+8. Laisse l'artisan corriger. Reprends l'aperçu jusqu'à ce qu'il soit d'accord.
+9. Attends un « oui » explicite. Sans lui, n'écris rien.
+10. Crée l'issue avec `gh`, puis donne son numéro et son lien.
+
+Le ticket est vivant : il pourra bouger et corriger sa trajectoire. Ce qui compte, c'est qu'il permette de démarrer sans se perdre.
