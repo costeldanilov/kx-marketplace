@@ -36,19 +36,25 @@ Ce que tu as compris de la fiche ne suffit pas. L'artisan doit valider le ticket
    - ne pose jamais une question dont la réponse est déjà dans la fiche ;
    - chaque réponse « plus tard » ou « pas dans cette épic » rejoint tout de suite la liste de ce qu'on ne fait pas, et tu la rappelles en une ligne ;
    - arrête-toi quand les points importants sont tranchés, ou quand l'artisan dit « assez ».
-4. Rédige l'épic avec les réponses de l'artisan :
+4. **Maquettes**, si l'épic touche des écrans. Propose-les avant de rédiger : une maquette approximative vaut mieux que des allers-retours avec l'utilisatrice ou le designer.
+   - Demande d'abord le design system adapté au contexte : couleurs, polices, thème moderne ou classique, et les couleurs de la marque si elle en a.
+   - Dessine au moins les écrans clés de l'épic, avec des données inventées : une page HTML statique par écran, dans le dossier `docs/maquettes/` du produit.
+   - Les données doivent s'y lire d'un coup d'œil : leur organisation compte plus que la décoration.
+   - L'artisan valide ou corrige chaque écran, comme le reste.
+5. Rédige l'épic avec les réponses de l'artisan :
    - un titre court ;
    - **Pourquoi et pour qui** ;
    - **Cas d'usage** ;
    - **Ce que l'épic couvre**, avec les mots du métier définis ;
    - **Données et stockage**, et **RGPD** s'il y a des données personnelles ;
    - **Sécurité** : l'accès à l'application et la protection des données ;
+   - **Maquettes** : le lien vers chaque écran et le design system retenu ;
    - **Ce qu'on ne fait pas** : jamais vide. Chaque point dit ce qui est exclu et, s'il y a lieu, quand il viendra. C'est la consigne de l'agent qui codera : il suit le chemin tracé, il ne cherche pas le sien ;
    - **Décisions prises** pendant le dialogue.
-5. Montre l'aperçu du ticket tel que l'artisan le lira sur GitHub :
+6. Montre l'aperçu du ticket tel que l'artisan le lira sur GitHub :
    - le titre, puis le corps, rendus en markdown dans ta réponse : titres, listes, gras ;
    - jamais dans un bloc de code, jamais en markdown brut ;
    - jamais la commande `gh` : c'est un détail technique, pas ce que l'artisan valide.
-6. Laisse l'artisan corriger. Reprends l'aperçu jusqu'à ce qu'il soit d'accord.
-7. Attends un « oui » explicite. Sans lui, n'écris rien.
-8. Crée l'issue avec `gh`, puis donne son numéro et son lien.
+7. Laisse l'artisan corriger. Reprends l'aperçu jusqu'à ce qu'il soit d'accord.
+8. Attends un « oui » explicite. Sans lui, n'écris rien.
+9. Crée l'issue avec `gh`, puis donne son numéro et son lien.
