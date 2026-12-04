@@ -23,12 +23,13 @@ Ce que tu as compris de la fiche ne suffit pas. L'artisan doit valider le ticket
    - une seule question à la fois, et tu attends la réponse ;
    - chaque question vient avec ta réponse recommandée et sa raison ;
    - ne pose jamais une question dont la réponse est déjà dans la fiche ;
+   - chaque réponse « plus tard » ou « pas dans cette épic » rejoint tout de suite la liste de ce qu'on ne fait pas, et tu la rappelles en une ligne ;
    - arrête-toi quand les points importants sont tranchés, ou quand l'artisan dit « assez ».
 4. Rédige l'épic avec les réponses de l'artisan :
    - un titre court ;
    - **Pourquoi et pour qui** ;
    - **Ce que l'épic couvre** ;
-   - **Ce qu'on ne fait pas** ;
+   - **Ce qu'on ne fait pas** : jamais vide. Chaque point dit ce qui est exclu et, s'il y a lieu, quand il viendra. C'est la consigne de l'agent qui codera : il suit le chemin tracé, il ne cherche pas le sien ;
    - **Décisions prises** pendant le dialogue.
 5. Montre l'aperçu du ticket tel que l'artisan le lira sur GitHub :
    - le titre, puis le corps, rendus en markdown dans ta réponse : titres, listes, gras ;
