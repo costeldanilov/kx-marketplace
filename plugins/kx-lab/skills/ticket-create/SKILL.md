@@ -14,6 +14,9 @@ Tu aides l'artisan à transformer une fiche produit en épic. L'artisan décide 
    - un titre court ;
    - le but, en deux ou trois phrases.
 3. Laisse l'artisan corriger. Reprends la proposition jusqu'à ce qu'il soit d'accord.
-4. Montre l'aperçu : la commande `gh issue create` exacte, avec le titre, le texte et l'étiquette `epic`.
+4. Montre l'aperçu du ticket tel que l'artisan le lira sur GitHub :
+   - le titre, puis le corps, rendus en markdown dans ta réponse : titres, listes, gras ;
+   - jamais dans un bloc de code, jamais en markdown brut ;
+   - jamais la commande `gh` : c'est un détail technique, pas ce que l'artisan valide.
 5. Attends un « oui » explicite. Sans lui, n'écris rien.
 6. Crée l'issue avec `gh`, puis donne son numéro et son lien.
