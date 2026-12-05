@@ -35,7 +35,7 @@ Les clientes ne touchent pas l'application. Elles ne prennent pas rendez-vous el
 
 - **Front** : Angular et TypeScript.
 - **Back** : .NET 10.
-- **Cible** : son téléphone, un Pixel 8a, et une tablette. L'application doit tourner de façon fluide sur les deux, avec des écrans adaptés à chacun. Ce besoin peut peser sur l'architecture et la pile, à trancher au plan d'implémentation.
+- **Cible** : son téléphone, un Pixel 8a, et sa tablette, une Pixel Tablet. L'application doit tourner de façon fluide sur les deux, avec des écrans adaptés à chacun. Ce besoin peut peser sur l'architecture et la pile, à trancher au plan d'implémentation.
 - **Pourquoi cette pile** : une seule pile simple, connue de l'artisan, pour tout le produit.
 
 ## Données et règles
@@ -55,7 +55,7 @@ Le découpage en user stories n'est pas écrit ici. C'est la skill `ticket` du l
 
 ## Questions ouvertes
 
-- **Quelle tablette, et comment l'application s'installe sur la tablette et sur le Pixel 8a** : application web installable ou application empaquetée, avec la même base Angular.
+- **Comment l'application s'installe sur la Pixel Tablet et sur le Pixel 8a** : application web installable ou application empaquetée, avec la même base Angular.
 - **L'agenda à synchroniser** : lequel, et comment on s'y connecte.
 - **Où tourne l'installation réelle**, et comment ses données sont sauvegardées.
 - **Gemini et le RGPD**, avant de construire le MCP.

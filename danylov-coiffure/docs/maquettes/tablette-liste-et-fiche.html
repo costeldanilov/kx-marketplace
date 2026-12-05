@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette tablette — Liste et fiche · D'AnyLovCoiffure</title>
+<style>
+  /* Même design system que les maquettes du téléphone.
+     Tablette en paysage (Pixel Tablet, environ 1280 × 800 points) :
+     la liste à gauche, la fiche ouverte à droite, sur un seul écran. */
+  :root {
+    --fond: #f7f9fc;
+    --carte: #ffffff;
+    --texte: #2e1f1a;
+    --texte-doux: #6b5a52;
+    --accent: #d81b72;
+    --accent-clair: #fbe3ef;
+    --bandeau: #4a9be3;
+    --jean: #3e5f8a;
+    --trait: #e2e8f0;
+    --rayon: 16px;
+    --police: "Montserrat", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --script: "Great Vibes", "Brush Script MT", cursive;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e4e0; font-family: var(--police); color: var(--texte); }
+  .ecran { width: 1280px; height: 800px; margin: 0 auto; background: var(--fond); display: grid;
+    grid-template-columns: 400px 1fr; grid-template-rows: 72px 1fr; overflow: hidden; }
+  .haut { grid-column: 1 / 3; background: var(--jean); color: #fff; display: flex; align-items: center; gap: 24px; padding: 0 28px; }
+  .marque { font-family: var(--script); color: var(--accent); font-size: 32px; text-shadow: 0 0 1px #fff, 0 0 6px rgba(255,255,255,.6); }
+  .haut .titre { letter-spacing: .2em; text-transform: uppercase; font-size: 16px; }
+  .haut .etat { margin-left: auto; color: #dbe6f3; font-size: 14px; }
+
+  .gauche { border-right: 1px solid var(--trait); overflow: hidden; display: flex; flex-direction: column; }
+  .recherche { margin: 18px 18px 10px; display: flex; gap: 10px; align-items: center; background: var(--carte);
+    border: 2px solid var(--trait); border-radius: 999px; padding: 12px 18px; font-size: 16px; color: var(--texte-doux); }
+  .lettre { margin: 10px 18px 6px; display: inline-block; font-size: 12px; letter-spacing: .25em; color: #fff;
+    background: var(--bandeau); padding: 3px 10px; font-weight: 700; align-self: flex-start; }
+  .ligne { margin: 0 12px 6px; padding: 10px 12px; border-radius: 12px; display: flex; gap: 12px; align-items: center; }
+  .ligne.choisie { background: var(--accent-clair); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-clair); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; flex: none; }
+  .ligne.choisie .avatar { background: var(--accent); color: #fff; }
+  .nom { font-weight: 650; font-size: 16px; }
+  .info { font-size: 13px; color: var(--texte-doux); }
+  .ajout { margin: auto 18px 18px; background: var(--accent); color: #fff; border-radius: 999px; text-align: center;
+    padding: 14px; font-weight: 650; font-size: 16px; }
+
+  .droite { overflow: hidden; padding: 24px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; }
+  .entete { grid-column: 1 / 3; display: flex; align-items: center; gap: 18px; }
+  .entete .avatar { width: 64px; height: 64px; font-size: 24px; }
+  .entete h1 { margin: 0; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; }
+  .entete p { margin: 2px 0 0; color: var(--texte-doux); }
+  .actions { margin-left: auto; display: flex; gap: 10px; }
+  .actions span { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 10px 16px; font-size: 14px; }
+  .actions span.principal { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 650; }
+  .bloc { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 16px 18px; }
+  .bloc h2 { display: inline-block; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #fff;
+    background: var(--bandeau); padding: 4px 10px; margin: 0 0 10px; }
+  .prochain { background: var(--accent-clair); border-color: transparent; }
+  .quand { font-size: 18px; font-weight: 650; color: var(--accent); }
+  .detail { font-size: 14px; color: var(--texte-doux); margin-top: 4px; line-height: 1.4; }
+  .duo { display: flex; justify-content: space-between; padding: 4px 0; font-size: 15px; }
+  .duo em { font-style: normal; color: var(--texte-doux); }
+  .historique { grid-column: 1 / 3; }
+  .fil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .visite { border-left: 3px solid var(--accent); padding-left: 12px; }
+  .date { font-weight: 650; }
+  .note { width: 1280px; margin: 12px auto 30px; font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="haut">
+    <div class="marque">D'AnyLovCoiffure</div>
+    <div class="titre">Mes clientes</div>
+    <div class="etat">42 fiches · dernière sauvegarde hier, 21 h 10</div>
+  </div>
+
+  <div class="gauche">
+    <div class="recherche">🔍 Nom ou numéro…</div>
+    <div class="lettre">A</div>
+    <div class="ligne"><div class="avatar">AB</div><div><div class="nom">Agnès Bertin</div><div class="info">06 39 98 00 21</div></div></div>
+    <div class="lettre">C</div>
+    <div class="ligne choisie"><div class="avatar">CM</div><div><div class="nom">Camille Martin</div><div class="info">06 39 98 00 12</div></div></div>
+    <div class="lettre">I</div>
+    <div class="ligne"><div class="avatar">IM</div><div><div class="nom">Inès Morel</div><div class="info">06 39 98 00 33</div></div></div>
+    <div class="lettre">L</div>
+    <div class="ligne"><div class="avatar">LR</div><div><div class="nom">Léa Roussel</div><div class="info">06 39 98 00 47</div></div></div>
+    <div class="ajout">＋ Créer une fiche</div>
+  </div>
+
+  <div class="droite">
+    <div class="entete">
+      <div class="avatar">CM</div>
+      <div><h1>Camille Martin</h1><p>06 39 98 00 12 · 12 rue des Tilleuls (inventée)</p></div>
+      <div class="actions"><span class="principal">＋ Rendez-vous</span><span>Appeler</span><span>Modifier</span></div>
+    </div>
+
+    <div class="bloc prochain">
+      <h2>Prochain rendez-vous</h2>
+      <div class="quand">Demain, 9 h</div>
+      <div>Couleur + coupe</div>
+      <div class="detail">Note de l'appel : veut un ton plus doux qu'en septembre.</div>
+    </div>
+
+    <div class="bloc">
+      <h2>À retenir</h2>
+      <div class="duo"><span>Couleur habituelle</span><em>7.3 + 9.31, 30 min</em></div>
+      <div class="duo"><span>Produits</span><em>shampoing doux, soin</em></div>
+      <div class="duo"><span>Cliente depuis</span><em>mars 2025</em></div>
+    </div>
+
+    <div class="bloc historique">
+      <h2>Historique · 12 derniers mois</h2>
+      <div class="fil">
+        <div class="visite"><div class="date">14 septembre</div><div>Couleur + coupe</div><div class="detail">Formule 7.3 + 9.31, pose 30 min. Un peu trop chaud au goût de la cliente.</div></div>
+        <div class="visite"><div class="date">22 juin</div><div>Coupe</div><div class="detail">Dégradé léger, 3 cm.</div></div>
+        <div class="visite"><div class="date">8 mars</div><div>Couleur</div><div class="detail">Formule 7.3, pose 35 min. Racines seulement.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">Maquette approximative, données inventées. Sur la tablette en paysage, la liste et la fiche tiennent sur un seul écran : on touche une cliente à gauche, sa fiche s'ouvre à droite. Sur le téléphone, ce sont deux écrans qui se suivent.</p>
+</body>
+</html>
