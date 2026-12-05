@@ -1,4 +1,4 @@
-# Fiche produit — Dany'love coiffure
+# Fiche produit — D'AnyLovCoiffure
 
 > L'application d'une coiffeuse à domicile, construite dans le lab, ticket par ticket.
 > Toutes les données du lab sont inventées.
