@@ -3,35 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maquette — Fiche cliente · Dany'love coiffure</title>
+<title>Maquette — Fiche cliente · D'AnyLovCoiffure</title>
 <style>
   /* Même design system que la liste des fiches. */
   :root {
-    --fond: #faf6f2;
+    /* Design system tiré de la carte des prestations de la marque :
+       fuchsia du logo, bleu ciel du bandeau, bleu jean du fond, texte brun foncé. */
+    --fond: #f7f9fc;
     --carte: #ffffff;
-    --texte: #2b2024;
-    --texte-doux: #6e5f64;
-    --accent: #b5476b;
-    --accent-clair: #f6e3ea;
-    --trait: #ece3dd;
+    --texte: #2e1f1a;
+    --texte-doux: #6b5a52;
+    --accent: #d81b72;        /* fuchsia du logo */
+    --accent-clair: #fbe3ef;
+    --bandeau: #4a9be3;       /* bleu ciel du bandeau « Prestations » */
+    --jean: #3e5f8a;          /* bleu jean du fond */
+    --trait: #e2e8f0;
     --rayon: 16px;
-    --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --police: "Montserrat", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --script: "Great Vibes", "Brush Script MT", cursive;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: #e9e4e0; font-family: var(--police); color: var(--texte); }
   .ecran { width: 412px; min-height: 915px; margin: 0 auto; background: var(--fond); padding-bottom: 24px; }
-  .haut { padding: 16px 20px 0; color: var(--accent); font-size: 16px; }
+  .haut { padding: 14px 20px; background: var(--jean); color: #fff; font-size: 16px; }
   .entete { display: flex; gap: 14px; align-items: center; padding: 14px 20px 6px; }
   .avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-clair); color: var(--accent);
     display: grid; place-items: center; font-weight: 700; font-size: 24px; flex: none; }
-  .entete h1 { font-size: 25px; margin: 0; }
+  .entete h1 { font-size: 21px; margin: 0; letter-spacing: .08em; text-transform: uppercase; }
   .entete p { margin: 2px 0 0; color: var(--texte-doux); font-size: 15px; }
   .actions { display: flex; gap: 8px; padding: 10px 20px 14px; }
   .actions span { flex: 1; text-align: center; background: var(--carte); border: 1px solid var(--trait); border-radius: 12px;
-    padding: 10px 4px; font-size: 14px; }
+    padding: 10px 4px; font-size: 14px; white-space: nowrap; }
   .actions span.principal { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 650; }
   .bloc { margin: 0 16px 12px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px 16px; }
-  .bloc h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--texte-doux); margin: 0 0 8px; }
+  .bloc h2 { display: inline-block; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #fff; background: var(--bandeau); padding: 4px 10px; margin: 0 0 10px; }
   .ligne { display: flex; justify-content: space-between; font-size: 16px; padding: 4px 0; }
   .ligne em { font-style: normal; color: var(--texte-doux); }
   .prochain { background: var(--accent-clair); border-color: transparent; }
