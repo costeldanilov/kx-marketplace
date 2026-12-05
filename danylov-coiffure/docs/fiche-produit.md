@@ -13,7 +13,7 @@ Aujourd'hui, ses informations vivent à plusieurs endroits : l'agenda du télép
 
 ## Pour qui
 
-Une seule utilisatrice : la coiffeuse. Elle s'en sert sur son téléphone, entre deux rendez-vous ou au moment où une cliente appelle.
+Une seule utilisatrice : la coiffeuse. Elle s'en sert sur son téléphone, entre deux rendez-vous ou au moment où une cliente appelle, et sur une tablette, pour le confort de travail.
 
 Les clientes ne touchent pas l'application. Elles ne prennent pas rendez-vous elles-mêmes et n'ont pas de compte.
 
@@ -35,7 +35,7 @@ Les clientes ne touchent pas l'application. Elles ne prennent pas rendez-vous el
 
 - **Front** : Angular et TypeScript.
 - **Back** : .NET 10.
-- **Cible** : son téléphone, un Pixel 8a. L'application doit y tourner de façon fluide.
+- **Cible** : son téléphone, un Pixel 8a, et une tablette. L'application doit tourner de façon fluide sur les deux, avec des écrans adaptés à chacun. Ce besoin peut peser sur l'architecture et la pile, à trancher au plan d'implémentation.
 - **Pourquoi cette pile** : une seule pile simple, connue de l'artisan, pour tout le produit.
 
 ## Données et règles
@@ -55,7 +55,7 @@ Le découpage en user stories n'est pas écrit ici. C'est la skill `ticket` du l
 
 ## Questions ouvertes
 
-- **Comment elle s'installe sur le Pixel 8a** : application web installable ou application empaquetée, avec la même base Angular.
+- **Quelle tablette, et comment l'application s'installe sur la tablette et sur le Pixel 8a** : application web installable ou application empaquetée, avec la même base Angular.
 - **L'agenda à synchroniser** : lequel, et comment on s'y connecte.
 - **Où tourne l'installation réelle**, et comment ses données sont sauvegardées.
 - **Gemini et le RGPD**, avant de construire le MCP.
