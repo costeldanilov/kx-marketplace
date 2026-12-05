@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — Fiche cliente · D'AnyLovCoiffure</title>
+<style>
+  /* Même design system que la liste des fiches. */
+  :root {
+    /* Design system tiré de la carte des prestations de la marque :
+       fuchsia du logo, bleu ciel du bandeau, bleu jean du fond, texte brun foncé. */
+    --fond: #f7f9fc;
+    --carte: #ffffff;
+    --texte: #2e1f1a;
+    --texte-doux: #6b5a52;
+    --accent: #d81b72;        /* fuchsia du logo */
+    --accent-clair: #fbe3ef;
+    --bandeau: #4a9be3;       /* bleu ciel du bandeau « Prestations » */
+    --jean: #3e5f8a;          /* bleu jean du fond */
+    --trait: #e2e8f0;
+    --rayon: 16px;
+    --police: "Montserrat", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --script: "Great Vibes", "Brush Script MT", cursive;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e4e0; font-family: var(--police); color: var(--texte); }
+  .ecran { width: 412px; min-height: 915px; margin: 0 auto; background: var(--fond); padding-bottom: 24px; }
+  .haut { padding: 14px 20px; background: var(--jean); color: #fff; font-size: 16px; }
+  .entete { display: flex; gap: 14px; align-items: center; padding: 14px 20px 6px; }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-clair); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; flex: none; }
+  .entete h1 { font-size: 21px; margin: 0; letter-spacing: .08em; text-transform: uppercase; }
+  .entete p { margin: 2px 0 0; color: var(--texte-doux); font-size: 15px; }
+  .actions { display: flex; gap: 8px; padding: 10px 20px 14px; }
+  .actions span { flex: 1; text-align: center; background: var(--carte); border: 1px solid var(--trait); border-radius: 12px;
+    padding: 10px 4px; font-size: 14px; white-space: nowrap; }
+  .actions span.principal { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 650; }
+  .bloc { margin: 0 16px 12px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px 16px; }
+  .bloc h2 { display: inline-block; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #fff; background: var(--bandeau); padding: 4px 10px; margin: 0 0 10px; }
+  .ligne { display: flex; justify-content: space-between; font-size: 16px; padding: 4px 0; }
+  .ligne em { font-style: normal; color: var(--texte-doux); }
+  .prochain { background: var(--accent-clair); border-color: transparent; }
+  .prochain .quand { font-size: 18px; font-weight: 650; color: var(--accent); }
+  .fil { position: relative; padding-left: 22px; }
+  .fil::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--trait); }
+  .visite { position: relative; margin-bottom: 14px; }
+  .visite::before { content: ""; position: absolute; left: -21px; top: 5px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--carte); }
+  .date { font-weight: 650; font-size: 16px; }
+  .presta { font-size: 15px; margin-top: 2px; }
+  .detail { font-size: 14px; color: var(--texte-doux); margin-top: 4px; line-height: 1.4; }
+  .tag { display: inline-block; font-size: 12px; background: #f3efe9; border-radius: 999px; padding: 2px 8px; margin: 4px 4px 0 0; }
+  .note { width: 412px; margin: 12px auto 30px; font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="haut">‹ Mes clientes</div>
+
+  <div class="entete">
+    <div class="avatar">CM</div>
+    <div>
+      <h1>Camille Martin</h1>
+      <p>06 39 98 00 12</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <span class="principal">＋ Rendez-vous</span>
+    <span>Appeler</span>
+    <span>Modifier</span>
+  </div>
+
+  <div class="bloc prochain">
+    <h2>Prochain rendez-vous</h2>
+    <div class="quand">Demain, 9 h</div>
+    <div class="presta">Couleur + coupe</div>
+    <div class="detail">Note de l'appel : veut un ton plus doux qu'en septembre.</div>
+  </div>
+
+  <div class="bloc">
+    <h2>À retenir</h2>
+    <div class="ligne"><span>Couleur habituelle</span><em>7.3 + 9.31, 30 min</em></div>
+    <div class="ligne"><span>Produits</span><em>shampoing doux, soin</em></div>
+    <div class="ligne"><span>Cliente depuis</span><em>mars 2025</em></div>
+  </div>
+
+  <div class="bloc">
+    <h2>Historique · 12 derniers mois</h2>
+    <div class="fil">
+      <div class="visite">
+        <div class="date">14 septembre</div>
+        <div class="presta">Couleur + coupe</div>
+        <div class="detail">Formule 7.3 + 9.31, pose 30 min. Un peu trop chaud au goût de la cliente.</div>
+        <span class="tag">coloration</span><span class="tag">soin</span>
+      </div>
+      <div class="visite">
+        <div class="date">22 juin</div>
+        <div class="presta">Coupe</div>
+        <div class="detail">Dégradé léger, 3 cm.</div>
+      </div>
+      <div class="visite">
+        <div class="date">8 mars</div>
+        <div class="presta">Couleur</div>
+        <div class="detail">Formule 7.3, pose 35 min. Racines seulement.</div>
+        <span class="tag">coloration</span>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">Maquette approximative, données inventées. Le détail d'une fiche : qui elle est, le prochain rendez-vous, ce qu'il faut retenir, puis le fil de l'historique, du plus récent au plus ancien.</p>
+</body>
+</html>
