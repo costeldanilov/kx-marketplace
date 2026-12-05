@@ -9,7 +9,7 @@ Ma femme est coiffeuse à domicile. Quand une cliente l'appelle, elle veut retro
 
 Avant un rendez-vous, elle veut relire l'historique des douze derniers mois, les couleurs et les procédures, pour préparer la visite et savoir quoi proposer.
 
-Aujourd'hui, tout est éparpillé : l'agenda du téléphone, les contacts, l'historique dans les SMS, les fiches dans un fichier Excel, et les produits dans sa tête. Elle me demande une application depuis trois ans.
+Aujourd'hui, ses informations vivent à plusieurs endroits : l'agenda du téléphone, les contacts, l'historique dans les SMS, un fichier Excel, et des fiches papier où elle aime prendre ses notes au stylo. Elle me demande une application depuis trois ans.
 
 ## Pour qui
 
@@ -22,7 +22,7 @@ Les clientes ne touchent pas l'application. Elles ne prennent pas rendez-vous el
 - **Retrouver une cliente tout de suite**, quand elle appelle : sa fiche avec ses coordonnées.
 - **Voir ses derniers rendez-vous**, avec les prestations faites et les produits utilisés.
 - **Préparer une visite** : relire l'historique des douze derniers mois, les couleurs et les procédures, pour savoir quoi proposer.
-- **Tout réunir au même endroit**, à la place de l'agenda, des contacts, des SMS, du fichier Excel et de sa mémoire.
+- **Tout réunir au même endroit** : ce qui vit aujourd'hui dans l'agenda, les contacts, les SMS, le fichier Excel et les fiches papier.
 - **Après la première version — recevoir ce qu'elle partage** : depuis le téléphone, elle partage un SMS, un mail ou un document vers l'application, qui le range dans l'historique de la bonne cliente.
 - **Après la première version — répondre depuis Gemini** : un serveur MCP permet à la coiffeuse de parler à l'application depuis Gemini, son assistant sur le téléphone.
 
