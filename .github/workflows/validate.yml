@@ -39,16 +39,22 @@ jobs:
           changed="$RUNNER_TEMP/changed-files"
           git diff -z --name-only --diff-filter=d "$BASE" HEAD > "$changed"
           hits="$RUNNER_TEMP/reserved-hits"
+          blob="$RUNNER_TEMP/reserved-blob"
           fail=0
           while IFS= read -r -d '' path; do
-            [ -f "$path" ] || continue
-            # -a : un fichier vu comme binaire est lu aussi ; "./" : un fichier
-            # nommé « - » est lu comme un fichier, pas comme l'entrée. Seuls les numéros
+            # Le contenu versionné est lu, pas le disque : un lien symbolique
+            # est lu comme le texte de sa cible, même cassé, sans être suivi.
+            # Seul un sous-module (commit) n'a pas de contenu à lire.
+            # Affectation à part : un échec de git cat-file arrête le contrôle.
+            type=$(git cat-file -t "HEAD:$path")
+            [ "$type" = blob ] || continue
+            git cat-file blob "HEAD:$path" > "$blob"
+            # -a : un contenu vu comme binaire est lu aussi. Seuls les numéros
             # de ligne sortent, jamais le contenu.
             # 0 : trouvé, 1 : rien, autre : erreur. Une erreur fait échouer le
             # contrôle au lieu de le laisser passer.
             rc=0
-            grep -a -n -i -F -f "$terms" -- "./$path" > "$hits" || rc=$?
+            grep -a -n -i -F -f "$terms" -- "$blob" > "$hits" || rc=$?
             if [ "$rc" -gt 1 ]; then
               echo "::error file=$path::Le contrôle des termes réservés n'a pas pu lire ce fichier."
               fail=1
@@ -58,7 +64,7 @@ jobs:
               fail=1
             done
           done < "$changed"
-          rm -f "$terms" "$hits" "$changed"
+          rm -f "$terms" "$hits" "$changed" "$blob"
           exit $fail
 
       - name: Le lab ne contient que le plugin kx-lab
