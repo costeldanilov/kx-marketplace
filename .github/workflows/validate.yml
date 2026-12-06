@@ -12,7 +12,60 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # La liste des termes réservés à l'atelier privé est un secret : la
+      # versionner divulguerait ce qu'elle protège (#25). Le message d'échec
+      # donne le fichier et la ligne, jamais le terme.
+      - name: Aucun terme réservé à l'atelier privé
+        env:
+          RESERVED_TERMS: ${{ secrets.RESERVED_TERMS }}
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        # `shell: bash` ajoute pipefail au `bash -e` implicite.
+        shell: bash
+        run: |
+          terms="$RUNNER_TEMP/reserved-terms"
+          printf '%s\n' "$RESERVED_TERMS" | tr -d '\r' | sed '/^[[:space:]]*$/d' > "$terms"
+          if [ ! -s "$terms" ]; then
+            echo "::error::Le secret RESERVED_TERMS est absent ou vide : le contrôle ne peut pas tourner."
+            exit 1
+          fi
+          export LC_ALL=C.UTF-8   # casse ignorée aussi sur les lettres accentuées
+          # La liste des fichiers est écrite avant la boucle : si git diff
+          # échoue (base introuvable après un force-push…), `bash -e` arrête
+          # le contrôle au lieu de le laisser passer sans rien lire.
+          changed="$RUNNER_TEMP/changed-files"
+          git diff -z --name-only --diff-filter=d "$BASE" HEAD > "$changed"
+          hits="$RUNNER_TEMP/reserved-hits"
+          blob="$RUNNER_TEMP/reserved-blob"
+          fail=0
+          while IFS= read -r -d '' path; do
+            # Le contenu versionné est lu, pas le disque : un lien symbolique
+            # est lu comme le texte de sa cible, même cassé, sans être suivi.
+            # Seul un sous-module (commit) n'a pas de contenu à lire.
+            # Affectation à part : un échec de git cat-file arrête le contrôle.
+            type=$(git cat-file -t "HEAD:$path")
+            [ "$type" = blob ] || continue
+            git cat-file blob "HEAD:$path" > "$blob"
+            # -a : un contenu vu comme binaire est lu aussi. Seuls les numéros
+            # de ligne sortent, jamais le contenu.
+            # 0 : trouvé, 1 : rien, autre : erreur. Une erreur fait échouer le
+            # contrôle au lieu de le laisser passer.
+            rc=0
+            grep -a -n -i -F -f "$terms" -- "$blob" > "$hits" || rc=$?
+            if [ "$rc" -gt 1 ]; then
+              echo "::error file=$path::Le contrôle des termes réservés n'a pas pu lire ce fichier."
+              fail=1
+            fi
+            for line in $(cut -d: -f1 "$hits"); do
+              echo "::error file=$path,line=$line::Terme réservé à l'atelier privé."
+              fail=1
+            done
+          done < "$changed"
+          rm -f "$terms" "$hits" "$changed" "$blob"
+          exit $fail
 
       - name: Le lab ne contient que le plugin kx-lab
         run: |
@@ -35,7 +88,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
 
