@@ -30,10 +30,19 @@ jobs:
             echo "::error::Le secret RESERVED_TERMS est absent ou vide : le contrôle ne peut pas tourner."
             exit 1
           fi
+          export LC_ALL=C.UTF-8   # casse ignorée aussi sur les lettres accentuées
           fail=0
           while IFS= read -r -d '' path; do
             [ -f "$path" ] || continue
-            for line in $(grep -I -n -i -F -f "$terms" -- "$path" | cut -d: -f1); do
+            # 0 : trouvé, 1 : rien, autre : erreur. Une erreur fait échouer le
+            # contrôle au lieu de le laisser passer.
+            rc=0
+            lines=$(grep -I -n -i -F -f "$terms" -- "$path" | cut -d: -f1) || rc=$?
+            if [ "$rc" -gt 1 ]; then
+              echo "::error file=$path::Le contrôle des termes réservés n'a pas pu lire ce fichier."
+              fail=1
+            fi
+            for line in $lines; do
               echo "::error file=$path,line=$line::Terme réservé à l'atelier privé."
               fail=1
             done
