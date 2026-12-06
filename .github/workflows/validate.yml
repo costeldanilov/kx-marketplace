@@ -13,6 +13,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # La liste des termes réservés à l'atelier privé est un secret : la
+      # versionner divulguerait ce qu'elle protège (#25). Le message d'échec
+      # donne le fichier et la ligne, jamais le terme.
+      - name: Aucun terme réservé à l'atelier privé
+        env:
+          RESERVED_TERMS: ${{ secrets.RESERVED_TERMS }}
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          terms="$RUNNER_TEMP/reserved-terms"
+          printf '%s\n' "$RESERVED_TERMS" | tr -d '\r' | sed '/^[[:space:]]*$/d' > "$terms"
+          if [ ! -s "$terms" ]; then
+            echo "::error::Le secret RESERVED_TERMS est absent ou vide : le contrôle ne peut pas tourner."
+            exit 1
+          fi
+          fail=0
+          while IFS= read -r -d '' path; do
+            [ -f "$path" ] || continue
+            for line in $(grep -I -n -i -F -f "$terms" -- "$path" | cut -d: -f1); do
+              echo "::error file=$path,line=$line::Terme réservé à l'atelier privé."
+              fail=1
+            done
+          done < <(git diff -z --name-only --diff-filter=d "$BASE" HEAD)
+          rm -f "$terms"
+          exit $fail
 
       - name: Le lab ne contient que le plugin kx-lab
         run: |
