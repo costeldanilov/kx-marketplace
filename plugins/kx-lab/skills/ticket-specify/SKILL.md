@@ -19,7 +19,7 @@ Spécifier et découper restent deux gestes séparés : tu ne fais jamais les de
 ## Premier temps : de la fiche produit à l'épic
 
 1. Lis la fiche produit : collée dans la session, ou donnée par son chemin.
-2. Repère l'épic de la première version et annonce-la en une phrase. Si la fiche ne décrit qu'un seul geste, livrable et vérifiable d'un bloc, dis-le : une seule story suffit, sans épic. Avec l'accord de l'artisan, tu passes alors directement à la rédaction de cette story, comme au second temps.
+2. Repère l'épic de la première version et annonce-la en une phrase. Si la fiche ne décrit qu'un seul geste, livrable et vérifiable d'un bloc, dis-le : une seule story suffit, sans épic. Avec l'accord de l'artisan, tu gardes l'enquête, le dialogue et les maquettes (étapes 3 à 5), puis tu rédiges une story au lieu d'une épic : avec les sections d'une story (second temps, étape 5), sans lots et sans lien vers une épic parente. Étiquette : `story`.
 3. **Enquête avant de questionner**, comme un artisan qui étudie le métier de son client avant de lui proposer quoi que ce soit. Va plus loin que la fiche :
    - cherche dans les sources publiques ce qui éclaire le domaine : la présence en ligne de l'entreprise, ses documents publics, les usages du métier ;
    - vérifie à la source les noms, les marques et les faits que la fiche cite ;
