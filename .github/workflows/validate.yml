@@ -42,12 +42,13 @@ jobs:
           fail=0
           while IFS= read -r -d '' path; do
             [ -f "$path" ] || continue
-            # -a : un fichier vu comme binaire est lu aussi. Seuls les numéros
+            # -a : un fichier vu comme binaire est lu aussi ; "./" : un fichier
+            # nommé « - » est lu comme un fichier, pas comme l'entrée. Seuls les numéros
             # de ligne sortent, jamais le contenu.
             # 0 : trouvé, 1 : rien, autre : erreur. Une erreur fait échouer le
             # contrôle au lieu de le laisser passer.
             rc=0
-            grep -a -n -i -F -f "$terms" -- "$path" > "$hits" || rc=$?
+            grep -a -n -i -F -f "$terms" -- "./$path" > "$hits" || rc=$?
             if [ "$rc" -gt 1 ]; then
               echo "::error file=$path::Le contrôle des termes réservés n'a pas pu lire ce fichier."
               fail=1
