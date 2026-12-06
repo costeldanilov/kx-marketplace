@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — Liste des fiches · D'AnyLovCoiffure</title>
+<style>
+  /* Design system proposé : thème clair et moderne, accent chaud, lisible en grand.
+     À remplacer par les couleurs de la marque si elle en a. */
+  :root {
+    /* Design system tiré de la carte des prestations de la marque :
+       fuchsia du logo, bleu ciel du bandeau, bleu jean du fond, texte brun foncé. */
+    --fond: #f7f9fc;
+    --carte: #ffffff;
+    --texte: #2e1f1a;
+    --texte-doux: #6b5a52;
+    --accent: #d81b72;        /* fuchsia du logo */
+    --accent-clair: #fbe3ef;
+    --bandeau: #4a9be3;       /* bleu ciel du bandeau « Prestations » */
+    --jean: #3e5f8a;          /* bleu jean du fond */
+    --trait: #e2e8f0;
+    --rayon: 16px;
+    --police: "Montserrat", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --script: "Great Vibes", "Brush Script MT", cursive;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e4e0; font-family: var(--police); color: var(--texte); }
+  .ecran { width: 412px; min-height: 915px; margin: 0 auto; background: var(--fond); position: relative; }
+  .barre { padding: 18px 20px 16px; background: var(--jean); color: #fff; margin-bottom: 14px; }
+  .marque { font-family: var(--script); color: var(--accent); font-size: 30px; text-shadow: 0 0 1px #fff, 0 0 6px rgba(255,255,255,.6); margin-bottom: 4px; }
+  .barre h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .2em; text-transform: uppercase; }
+  .barre p { margin: 0; color: #dbe6f3; font-size: 14px; }
+  .recherche { margin: 8px 20px 16px; display: flex; align-items: center; gap: 10px;
+    background: var(--carte); border: 2px solid var(--trait); border-radius: 999px; padding: 14px 18px; font-size: 17px; color: var(--texte-doux); }
+  .recherche b { color: var(--accent); }
+  .groupe { margin: 6px 20px 8px; display: inline-block; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--texte); background: var(--bandeau); padding: 5px 12px; font-weight: 700; }
+  .fiche { margin: 0 16px 10px; background: var(--carte); border-radius: var(--rayon); padding: 14px 16px;
+    display: flex; gap: 14px; align-items: center; border: 1px solid var(--trait); }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-clair); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none; }
+  .nom { font-size: 18px; font-weight: 650; }
+  .info { font-size: 14px; color: var(--texte-doux); margin-top: 2px; }
+  .pastille { margin-left: auto; font-size: 13px; background: var(--accent-clair); color: var(--accent);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .ajout { position: absolute; right: 20px; bottom: 28px; background: var(--accent); color: #fff; border-radius: 999px;
+    padding: 16px 22px; font-size: 17px; font-weight: 650; box-shadow: 0 6px 18px rgba(216,27,114,.35); }
+  .note { width: 412px; margin: 12px auto 30px; font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="barre">
+    <div class="marque">D'AnyLovCoiffure</div>
+    <h1>Mes clientes</h1>
+    <p>42 fiches · dernière sauvegarde hier, 21 h 10</p>
+  </div>
+
+  <div class="recherche">🔍 <span>Nom ou numéro… <b>06 39</b></span></div>
+
+  <div class="groupe">Prochains rendez-vous</div>
+  <div class="fiche">
+    <div class="avatar">CM</div>
+    <div><div class="nom">Camille Martin</div><div class="info">06 39 98 00 12 · couleur + coupe</div></div>
+    <div class="pastille">demain 9 h</div>
+  </div>
+  <div class="fiche">
+    <div class="avatar">LR</div>
+    <div><div class="nom">Léa Roussel</div><div class="info">06 39 98 00 47 · brushing</div></div>
+    <div class="pastille">sam. 14 h</div>
+  </div>
+
+  <div class="groupe">Toutes les fiches</div>
+  <div class="fiche">
+    <div class="avatar">AB</div>
+    <div><div class="nom">Agnès Bertin</div><div class="info">Dernière visite : 12 octobre · balayage</div></div>
+  </div>
+  <div class="fiche">
+    <div class="avatar">IM</div>
+    <div><div class="nom">Inès Morel</div><div class="info">Dernière visite : 28 septembre · coupe</div></div>
+  </div>
+  <div class="fiche">
+    <div class="avatar">SP</div>
+    <div><div class="nom">Sophie Perrin</div><div class="info">Dernière visite : 3 août · couleur</div></div>
+  </div>
+
+  <div class="ajout">＋ Partager un contact</div>
+</div>
+<p class="note">Maquette approximative, données inventées. Écran clé de l'épic « Fiche cliente et historique » : retrouver une cliente par son nom ou son numéro. La fiche naît d'un contact partagé depuis le téléphone.</p>
+</body>
+</html>
