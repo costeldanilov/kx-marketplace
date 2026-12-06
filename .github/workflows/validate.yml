@@ -23,6 +23,8 @@ jobs:
         env:
           RESERVED_TERMS: ${{ secrets.RESERVED_TERMS }}
           BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        # `shell: bash` ajoute pipefail au `bash -e` implicite.
+        shell: bash
         run: |
           terms="$RUNNER_TEMP/reserved-terms"
           printf '%s\n' "$RESERVED_TERMS" | tr -d '\r' | sed '/^[[:space:]]*$/d' > "$terms"
@@ -31,23 +33,31 @@ jobs:
             exit 1
           fi
           export LC_ALL=C.UTF-8   # casse ignorée aussi sur les lettres accentuées
+          # La liste des fichiers est écrite avant la boucle : si git diff
+          # échoue (base introuvable après un force-push…), `bash -e` arrête
+          # le contrôle au lieu de le laisser passer sans rien lire.
+          changed="$RUNNER_TEMP/changed-files"
+          git diff -z --name-only --diff-filter=d "$BASE" HEAD > "$changed"
+          hits="$RUNNER_TEMP/reserved-hits"
           fail=0
           while IFS= read -r -d '' path; do
             [ -f "$path" ] || continue
+            # -a : un fichier vu comme binaire est lu aussi. Seuls les numéros
+            # de ligne sortent, jamais le contenu.
             # 0 : trouvé, 1 : rien, autre : erreur. Une erreur fait échouer le
             # contrôle au lieu de le laisser passer.
             rc=0
-            lines=$(grep -I -n -i -F -f "$terms" -- "$path" | cut -d: -f1) || rc=$?
+            grep -a -n -i -F -f "$terms" -- "$path" > "$hits" || rc=$?
             if [ "$rc" -gt 1 ]; then
               echo "::error file=$path::Le contrôle des termes réservés n'a pas pu lire ce fichier."
               fail=1
             fi
-            for line in $lines; do
+            for line in $(cut -d: -f1 "$hits"); do
               echo "::error file=$path,line=$line::Terme réservé à l'atelier privé."
               fail=1
             done
-          done < <(git diff -z --name-only --diff-filter=d "$BASE" HEAD)
-          rm -f "$terms"
+          done < "$changed"
+          rm -f "$terms" "$hits" "$changed"
           exit $fail
 
       - name: Le lab ne contient que le plugin kx-lab
