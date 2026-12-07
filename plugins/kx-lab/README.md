@@ -11,4 +11,8 @@ claude plugin install kx-lab@kymexia
 
 Il ne contient rien de propre à un projet ou à une entreprise.
 
-État : vide, version 0.1.0. Il se remplit épisode après épisode.
+État : version 0.1.0. Il se remplit épisode après épisode.
+
+## Ce qu'il contient
+
+- **`ticket-specify`** : spécifie un ticket GitHub avec l'artisan, en avocat du diable, puis le pousse dans les issues du dépôt. Essai 01, issue #23.
