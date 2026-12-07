@@ -1,37 +1,71 @@
-name: Ticket
-description: Un essai à proposer ou un besoin pour le lab.
-title: "[Ticket] "
+name: Story
+description: Une user story, avec les sections de la skill ticket-specify.
+labels: ["story"]
 body:
   - type: markdown
     attributes:
       value: |
         Une faille de sécurité ne s'ouvre pas ici : utilisez le signalement privé (voir `SECURITY.md`).
+        Données du lab inventées : aucune vraie cliente, aucun vrai numéro.
 
-  - type: textarea
-    id: need
+  - type: input
+    id: epic
     attributes:
-      label: Need
-      description: Le besoin, en quelques phrases. Qui en a besoin, et pourquoi.
-    validations:
-      required: true
-
-  - type: textarea
-    id: acceptance-criteria
-    attributes:
-      label: Acceptance criteria
-      description: |
-        Une phrase vérifiable par critère, numérotée `AC-1`, `AC-2`… Un critère = une vérification.
-        Les numéros ne changent plus après le passage à Ready.
-      placeholder: |
-        AC-1: ...
-        AC-2: ...
+      label: Épic parente
+      description: Le numéro de l'épic et le lot, s'il y en a un.
+      placeholder: "Épic : #17, lot 1"
     validations:
       required: false
 
   - type: textarea
-    id: decisions
+    id: pourquoi
     attributes:
-      label: Decisions
-      description: Les décisions prises pendant la spécification, avec leur raison.
+      label: Pourquoi et pour qui
+      description: Le besoin et la personne qui l'a, en deux phrases.
+    validations:
+      required: true
+
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: |
+        Ce qu'on doit pouvoir constater quand la story est finie. Chaque critère dit une seule chose
+        vérifiable, et comment on la vérifie : un test, une commande ou une observation.
+      placeholder: |
+        1. … *Vérifié par un test : …*
+        2. … *Vérifié par observation : …*
+    validations:
+      required: true
+
+  - type: textarea
+    id: hors-perimetre
+    attributes:
+      label: Ce qu'on ne fait pas
+      description: Jamais vide. Chaque point dit ce qui est exclu et, s'il y a lieu, quand il viendra.
+    validations:
+      required: true
+
+  - type: textarea
+    id: maquette
+    attributes:
+      label: Maquette
+      description: Si la story touche un écran, le lien vers l'écran de l'épic, ou un croquis en texte.
+    validations:
+      required: false
+
+  - type: textarea
+    id: droits
+    attributes:
+      label: Droits et rôles
+      description: Si la story touche une API, qui appelle, et ce qu'il a le droit de faire.
+    validations:
+      required: false
+
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions ouvertes
+      description: Ce qui n'est pas tranché. Rien de cela n'empêche de démarrer.
     validations:
       required: false
