@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Refuse un commit dont les changements indexés contiennent un secret.
+# Le hook se contourne par --no-verify : la CI (workflow validate) refait
+# le contrôle sur tout l'historique.
+# À activer une fois par clone : git config core.hooksPath .githooks
+# Voir docs/fr/preparer-son-environnement.md.
+
+set -euo pipefail
+
+# Installé par winget, gitleaks n'entre dans le PATH qu'au redémarrage du
+# terminal : on le cherche aussi dans le dossier des paquets winget.
+gitleaks_bin="$(command -v gitleaks || true)"
+if [ -z "$gitleaks_bin" ] && [ -n "${LOCALAPPDATA:-}" ]; then
+  for candidate in "$(cygpath -u "$LOCALAPPDATA" 2>/dev/null || echo "$LOCALAPPDATA")"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_*/gitleaks.exe; do
+    [ -x "$candidate" ] && gitleaks_bin="$candidate" && break
+  done
+fi
+
+# Sans l'outil, le commit est refusé : un garde-fou absent ne passe pas
+# pour un succès.
+if [ -z "$gitleaks_bin" ]; then
+  echo "pre-commit : gitleaks introuvable. Installez-le, puis recommencez :" >&2
+  echo "  Windows : winget install -e --id Gitleaks.Gitleaks" >&2
+  echo "  macOS   : brew install gitleaks" >&2
+  echo "Voir docs/fr/preparer-son-environnement.md." >&2
+  exit 1
+fi
+
+# --redact : un secret trouvé ne s'affiche pas en clair.
+exec "$gitleaks_bin" git --pre-commit --staged --redact --no-banner -v .

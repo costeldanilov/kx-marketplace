@@ -1,7 +1,7 @@
 {
   "name": "kx-lab",
-  "displayName": "kx lab",
-  "version": "0.1.0",
+  "displayName": "kx-lab",
+  "version": "0.2.0",
   "description": "Le lab du carnet de l'artisan : des essais partagés avec Claude Code, un épisode à la fois.",
   "author": {
     "name": "KymexIA",

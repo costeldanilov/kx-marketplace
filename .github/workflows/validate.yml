@@ -16,6 +16,26 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Le hook pre-commit se contourne par --no-verify : la CI refait le
+      # contrôle sur tout l'historique. Image officielle épinglée par son
+      # empreinte : l'étiquette se lit, l'empreinte fait foi. Pour monter de
+      # version, changer les deux ensemble. --redact : aucun secret en clair
+      # dans le journal.
+      # Le runner remplace HOME dans le conteneur : le safe.directory que
+      # l'image déclare n'est pas lu, et git refuse le dépôt monté. Gitleaks
+      # analyse alors 0 commit et sort en succès. D'où safe.directory par
+      # l'environnement, et rev-parse d'abord : si git ne lit pas le dépôt,
+      # l'étape échoue au lieu de passer.
+      - name: Aucun secret dans l'historique (gitleaks)
+        uses: docker://ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: /github/workspace
+        with:
+          entrypoint: /bin/sh
+          args: -c "git rev-parse --verify -q HEAD && exec gitleaks git --redact --no-banner -v ."
+
       # La liste des termes réservés à l'atelier privé est un secret : la
       # versionner divulguerait ce qu'elle protège (#25). Le message d'échec
       # donne le fichier et la ligne, jamais le terme.

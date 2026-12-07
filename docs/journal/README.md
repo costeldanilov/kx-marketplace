@@ -16,7 +16,7 @@ Le fil conducteur ne change pas : **le développeur est le pilote ; l'IA est son
 2. **Ce qui n'a pas marché aussi.** Un échec raconté, avec ce qu'on a changé après, vaut plus qu'une réussite sans contexte.
 3. **Le travail des autres est cité, jamais repris.** On renvoie vers leur dépôt ou leur page, on ne copie ni texte ni citation.
 4. **Rien de confidentiel.** Aucun client, aucun employeur, aucun dépôt privé, aucun secret, aucune donnée de production.
-5. **L'humain publie.** Chaque épisode passe par une PR que l'auteur approuve lui-même : fusionner, c'est publier. C'est la règle du lab appliquée au carnet.
+5. **L'humain publie.** Chaque épisode passe par une PR, qu'un humain approuve et fusionne : fusionner, c'est publier. C'est la règle du lab appliquée au carnet.
 
 ## Les formats
 
