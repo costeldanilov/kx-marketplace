@@ -1,0 +1,2 @@
+# Les hooks sont des scripts bash : avec des fins de ligne CRLF, bash échoue.
+.githooks/* text eol=lf
