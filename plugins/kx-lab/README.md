@@ -11,7 +11,7 @@ claude plugin install kx-lab@kx-marketplace
 
 Il ne contient rien de propre à un projet ou à une entreprise.
 
-État : version 0.1.0. Il se remplit épisode après épisode.
+État : version 0.2.0. Il se remplit épisode après épisode.
 
 ## Ce qu'il contient
 
