@@ -51,7 +51,7 @@ Les clientes ne touchent pas l'application. Elles ne prennent pas rendez-vous el
 
 **Le premier epic : la fiche cliente et son historique.** Tout le reste en dépend, et il se montre sans toucher à l'agenda.
 
-Le découpage en user stories n'est pas écrit ici. C'est la skill `ticket` du lab qui le produit, dans les issues de ce dépôt.
+Le découpage en user stories n'est pas écrit ici. C'est la skill `ticket-specify` du lab qui le produit, dans les issues de ce dépôt.
 
 ## Questions ouvertes
 
