@@ -71,9 +71,9 @@ Gardez-les courts : une règle que l'agent ne peut pas vérifier ou qui se contr
    - le serveur MCP `angular-cli`, déclaré dans `.mcp.json`.
 
    Acceptez-les.
-   *Vérification* : `/plugin` liste les sept plugins ; `/mcp` liste `angular-cli`.
+   *Vérification* : `/plugin` liste les sept plugins du lab ; `/mcp` liste `angular-cli`.
 5. Le plugin `kx-lab` vient du clone lui-même : rien à installer depuis GitHub.
    *Vérification* : `/kx-lab:ticket-specify` est proposé dans la session.
-   Pour essayer une skill en cours de modification, lancez `claude --plugin-dir plugins/kx-lab` : la copie de travail est lue telle quelle.
+   Après une modification d'une skill, `/reload-plugins` recharge les plugins sans quitter la session. `claude --plugin-dir plugins/kx-lab` lit aussi la copie de travail telle quelle.
 
 Chaque commit porte une ligne `Signed-off-by` (`git commit -s`) : voir [CONTRIBUTING.md](../../CONTRIBUTING.md).
