@@ -12,7 +12,7 @@ Merci de votre intérêt. Voici les règles.
 ## Rédaction
 
 - Français, phrases courtes.
-- Les critères d'acceptation sont écrits dans la langue de travail du profil du dépôt, en rédaction contrôlée (`ste-en` ou `ste-fr`).
+- Les critères d'acceptation sont en français. Chacun dit une seule chose vérifiable, et comment on la vérifie.
 - Un `SKILL.md` fait moins de 500 lignes. Sa `description` fait 1 024 caractères au plus.
 
 ## Signature des commits (DCO)
