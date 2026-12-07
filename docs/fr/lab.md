@@ -8,6 +8,8 @@ Un lab, et le support du [carnet de l'artisan](../journal/README.md). J'y partag
 
 Ce n'est pas un produit et ce n'est pas un atelier complet. On y trouve ce qu'un épisode raconte, et rien de plus.
 
+L'application fil rouge, D'AnyLovCoiffure, sert de terrain aux essais : les fiches clientes d'une coiffeuse à domicile, avec des données inventées. Voir sa [fiche produit](../../danylov-coiffure/docs/fiche-produit.md).
+
 ## La règle de base
 
 - Le développeur est le pilote ; l'IA est son copilote.
