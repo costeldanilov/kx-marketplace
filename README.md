@@ -8,6 +8,8 @@ Ce dépôt est un lab. Il sert de support au [carnet de l'artisan](docs/journal/
 
 **[Ce qu'est le lab](docs/fr/lab.md)**. Ce qu'on y partage, la règle de base, et comment on avance.
 
+**[Préparer son environnement](docs/fr/preparer-son-environnement.md)**. Le poste, le tracker GitHub, claude.ai, le CLAUDE.md et le dépôt local, pour travailler dans le lab avec les mêmes outils.
+
 > **État : 0.1.0.** Le plugin `kx-lab` est vide ; il se remplit au fil des épisodes.
 
 ## La règle de base
