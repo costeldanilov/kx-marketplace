@@ -22,7 +22,7 @@ Ce dépôt est un lab. Il sert de support au [carnet de l'artisan](docs/journal/
 
 ```bash
 claude plugin marketplace add costeldanilov/kx-marketplace
-claude plugin install kx-lab@kymexia
+claude plugin install kx-lab@kx-marketplace
 ```
 
 Le plugin ne contient rien de propre à un projet ou à une entreprise.

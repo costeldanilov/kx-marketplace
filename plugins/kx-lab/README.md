@@ -6,7 +6,7 @@ Installer :
 
 ```bash
 claude plugin marketplace add costeldanilov/kx-marketplace
-claude plugin install kx-lab@kymexia
+claude plugin install kx-lab@kx-marketplace
 ```
 
 Il ne contient rien de propre à un projet ou à une entreprise.
