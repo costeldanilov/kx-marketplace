@@ -67,10 +67,13 @@ Gardez-les courts : une règle que l'agent ne peut pas vérifier ou qui se contr
    *Vérification* : `git config core.hooksPath` affiche `.githooks`. La CI refait le contrôle sur tout l'historique, car le hook se contourne par `--no-verify`.
 4. Lancez `claude` à la racine du clone et faites confiance au dossier. Claude Code propose alors :
    - le marketplace officiel et les plugins déclarés dans `.claude/settings.json` : `superpowers`, `frontend-design`, `playwright`, `typescript-lsp`, `code-review` et `security-guidance` ;
+   - le marketplace `kx-marketplace`, qui est le clone lui-même, et son plugin `kx-lab` ;
    - le serveur MCP `angular-cli`, déclaré dans `.mcp.json`.
 
    Acceptez-les.
-   *Vérification* : `/plugin` liste les six plugins ; `/mcp` liste `angular-cli`.
-5. Pour essayer la skill du lab sans l'installer : `claude --plugin-dir plugins/kx-lab`, puis `/kx-lab:ticket-specify`.
+   *Vérification* : `/plugin` liste les sept plugins ; `/mcp` liste `angular-cli`.
+5. Le plugin `kx-lab` vient du clone lui-même : rien à installer depuis GitHub.
+   *Vérification* : `/kx-lab:ticket-specify` est proposé dans la session.
+   Pour essayer une skill en cours de modification, lancez `claude --plugin-dir plugins/kx-lab` : la copie de travail est lue telle quelle.
 
 Chaque commit porte une ligne `Signed-off-by` (`git commit -s`) : voir [CONTRIBUTING.md](../../CONTRIBUTING.md).

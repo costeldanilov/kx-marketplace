@@ -6,6 +6,12 @@
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
       }
+    },
+    "kx-marketplace": {
+      "source": {
+        "source": "directory",
+        "path": "./"
+      }
     }
   },
   "enabledPlugins": {
@@ -14,6 +20,7 @@
     "playwright@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "code-review@claude-plugins-official": true,
-    "security-guidance@claude-plugins-official": true
+    "security-guidance@claude-plugins-official": true,
+    "kx-lab@kx-marketplace": true
   }
 }
