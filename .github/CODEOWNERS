@@ -1,5 +1,6 @@
-# Propriétaires du code : des humains seulement, jamais l'identité des agents
-# (expert `kx-github`). Sans effet tant que « Require review from Code Owners »
-# est décoché pendant la dérogation solo ; prêt pour la fin de la dérogation.
+# Propriétaires du code : des humains seulement, jamais l'identité d'un agent.
+# « Require review from Code Owners » reste décoché tant que le lab n'a qu'un
+# mainteneur : GitHub refuse qu'on approuve sa propre PR. Voir la règle de
+# base dans docs/fr/lab.md.
 
 * @costeldanilov

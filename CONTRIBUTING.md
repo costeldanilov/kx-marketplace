@@ -27,4 +27,4 @@ git commit -s -m "Votre message"
 
 - Une PR traite un seul sujet.
 - La validation `claude plugin validate . --strict` passe.
-- Une personne autre que l'auteur approuve la PR. Aucun agent n'approuve ni ne fusionne.
+- Un humain relit, approuve et fusionne la PR (voir la [règle de base du lab](docs/fr/lab.md#la-règle-de-base)). Aucun agent n'approuve ni ne fusionne.

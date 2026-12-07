@@ -11,7 +11,7 @@ Ce n'est pas un produit et ce n'est pas un atelier complet. On y trouve ce qu'un
 ## La règle de base
 
 - Le développeur est le pilote ; l'IA est son copilote.
-- L'auteur, le relecteur et l'approbateur sont toujours distincts.
+- L'agent écrit ; un humain relit, approuve et fusionne. Tant que le lab n'a qu'un mainteneur, c'est lui qui approuve, y compris ce qu'il a écrit lui-même.
 - Seul un humain approuve, fusionne, livre et déploie. Aucun agent ne fusionne.
 
 ## Comment on avance

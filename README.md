@@ -14,7 +14,7 @@ Ce dépôt est un lab. Il sert de support au [carnet de l'artisan](docs/journal/
 
 ## La règle de base
 
-- L'auteur, le relecteur et l'approbateur sont toujours trois rôles distincts.
+- L'agent écrit ; un humain relit, approuve et fusionne. Tant que le lab n'a qu'un mainteneur, c'est lui qui approuve, y compris ce qu'il a écrit lui-même.
 - Seul un humain approuve une PR, fusionne, livre et déploie.
 - Aucun agent ne fusionne, ne pose de tag, ne déploie, ni n'écrit en production.
 
