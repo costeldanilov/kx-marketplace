@@ -23,5 +23,5 @@ Le dépôt public est le lab du carnet de l'artisan. Il ne publie qu'un plugin, 
 
 - Ce qui entre dans le lab sert un épisode du carnet ([docs/fr/lab.md](../fr/lab.md)).
 - Le marketplace ne liste que `kx-lab`, et le contrôle de la CI (« Le lab ne contient que le plugin kx-lab ») bloque toute autre publication.
-- Les termes propres à l'atelier privé ne doivent pas entrer dans le lab : voir l'ADR qui les bloque en CI.
+- Les termes propres à l'atelier privé ne doivent pas entrer dans le lab : voir l'[ADR 0002](0002-termes-reserves-en-ci.md).
 - L'application fil rouge, D'AnyLovCoiffure, vit dans le lab, parce qu'elle sert de terrain aux essais.
