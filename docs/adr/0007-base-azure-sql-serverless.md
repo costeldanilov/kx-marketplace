@@ -21,7 +21,7 @@ Le back (ADR 0006) a besoin d'une base. Les données sont relationnelles : une c
 
 ## Options écartées
 
-- **Cosmos DB (NoSQL)** : une fiche y serait un document. Mais la recherche sans accents et les requêtes d'historique y sont plus coûteuses à écrire.
+- **Cosmos DB (NoSQL)** : une fiche y serait un document. Mais les données sont relationnelles, et la recherche sans accents et les requêtes d'historique y sont plus coûteuses à écrire. Le coût ne le départage pas : Cosmos a lui aussi une offre gratuite à vie (1 000 RU/s et 25 Go, avec SLA), mais un seul compte gratuit par abonnement, pour deux installations.
 - **Azure Database for PostgreSQL, Flexible Server** : un moteur libre et portable, bien servi en .NET par Npgsql. Mais son plus petit serveur (B1ms) tourne en continu : environ 15 à 20 € par mois et par installation, contre 0 € ici. Son offre gratuite ne dure que 12 mois. Il ne se met pas en pause seul.
 - **Azure SQL Managed Instance** : plusieurs centaines d'euros par mois, hors de proportion pour une seule utilisatrice.
 
