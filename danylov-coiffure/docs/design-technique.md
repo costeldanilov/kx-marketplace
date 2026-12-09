@@ -23,44 +23,21 @@ Une seule utilisatrice, la coiffeuse, retrouve et tient à jour les fiches de se
 - RGPD : la coiffeuse est responsable du traitement ; l'entreprise de l'artisan, qui héberge, est sous-traitante (contrat de l'article 28 à signer entre eux). Hébergement en région UE.
 - Un humain livre : aucun déploiement automatique sans son geste.
 
-## Approches considérées
+## Décisions
 
-### Back
+Les options, leurs raisons et leurs conséquences sont dans les ADR ([index](../../docs/adr/README.md)). Ce document ne les répète pas.
 
-| Approche | Pour | Contre | Décision |
-|---|---|---|---|
-| Pas de back, échange par Google Drive | Rien à héberger, rien chez un tiers | Le futur MCP Gemini exige un serveur ; un serveur ne peut lire le Drive chiffré sans la clé | Écartée |
-| **Back .NET dans le tenant Azure de l'artisan, protégé par Entra ID** | Pile connue ; porte le futur MCP ; une seule source de vérité | Héberger et sécuriser ; rôle de sous-traitant | **Retenue par l'artisan** |
-
-### Base de données
-
-| Approche | Pour | Contre | Décision |
-|---|---|---|---|
-| **Azure SQL Database, serverless** | Données relationnelles (cliente, rendez-vous, prestations) ; contrôle du SQL ; pause automatique, coût minime | — | **Retenue** |
-| Cosmos DB (NoSQL) | Une fiche = un document | Recherche sans accents et requêtes d'historique plus coûteuses à écrire | Écartée |
-
-### Installation sur les appareils
-
-| Approche | Pour | Contre | Décision |
-|---|---|---|---|
-| **Application web installable (PWA)** | Angular seul ; mises à jour à chaque déploiement ; ni boutique ni APK | Pas d'AppFunctions Android pour Gemini | **Retenue**, après un essai jetable sur les deux appareils |
-| Application empaquetée (Capacitor) | Accès natif ; AppFunctions possibles plus tard | Projet Android, signature, APK à chaque version | Écartée pour la première version ; Capacitor peut empaqueter la même application plus tard |
-
-### Données sur l'appareil
-
-| Approche | Pour | Contre | Décision |
-|---|---|---|---|
-| Rien sur l'appareil | Rien à chiffrer ni à synchroniser | Inutilisable sans réseau | Écartée : l'exercice veut le hors ligne |
-| Copie locale en lecture seule | Plus simple | Perd la file d'attente et les conflits, cœur de l'exercice | Écartée |
-| **Hors ligne complet, dès le lot 1** | L'application marche pareil avec ou sans réseau | Une couche de synchronisation à construire | **Retenue par l'artisan** |
-
-### Compte de la coiffeuse
-
-| Approche | Décision |
-|---|---|
-| **Son compte Google, invitée (B2B) dans le tenant de l'artisan** | **Retenue** : aucun nouveau mot de passe ; l'empreinte marche déjà avec Google sur Android |
-| Un compte membre du tenant | Écartée : un mot de passe de plus, et elle deviendrait membre de l'entreprise |
-| Un tenant Entra External ID à part | Écartée : un second tenant à administrer pour une seule personne |
+| Sujet | Décision | ADR |
+|---|---|---|
+| Back | API .NET 10 dans le tenant Azure de l'artisan, protégée par Entra ID | [0006](../../docs/adr/0006-back-dotnet-azure.md) |
+| Base de données | Azure SQL Database serverless, sur l'offre gratuite | [0007](../../docs/adr/0007-base-azure-sql-serverless.md) |
+| Installation sur les appareils | PWA Angular, après un essai jetable | [0008](../../docs/adr/0008-pwa-angular.md) |
+| Données sur l'appareil | Hors ligne complet sur IndexedDB, la dernière modification gagne | [0009](../../docs/adr/0009-hors-ligne-complet.md) |
+| Chiffrement | HTTPS et TDE ; sur l'appareil, la protection d'Android | [0010](../../docs/adr/0010-chiffrement.md) |
+| Compte de la coiffeuse | Son compte Google, invitée dans le tenant | [0011](../../docs/adr/0011-compte-google-invitee.md) |
+| Ouverture hors ligne | Sans reconnexion ; pas d'usage réel avant le verrou | [0012](../../docs/adr/0012-ouvrir-hors-ligne.md) |
+| Verrou de l'application | Proposé, avant le lot 3 | [0013](../../docs/adr/0013-verrou-application.md) |
+| Données de santé | Proposé, avant le lot 2 | [0014](../../docs/adr/0014-donnees-de-sante.md) |
 
 ## Architecture
 
@@ -69,7 +46,7 @@ Une seule utilisatrice, la coiffeuse, retrouve et tient à jour les fiches de se
 ┌───────────────────────────────┐   HTTPS +    ┌──────────────────────┐    identité   ┌─────────────────────┐
 │ PWA Angular                   │   jeton      │ API ASP.NET Core     │    managée    │ Azure SQL Database  │
 │  écrans ── base locale ◄──┐   │   Entra ID   │ .NET 10              │ ────────────► │ serverless          │
-│  (IndexedDB, chiffrée)    │   │ ───────────► │ Azure Container Apps │               │ collation           │
+│  (IndexedDB)              │   │ ───────────► │ Azure Container Apps │               │ collation           │
 │        │                  │   │              │ (s'arrête au repos)  │               │ French_CI_AI        │
 │        ▼                  │   │              └──────────────────────┘               └─────────────────────┘
 │  file d'attente ─► synchro┘   │
@@ -89,8 +66,8 @@ Une seule utilisatrice, la coiffeuse, retrouve et tient à jour les fiches de se
 - La PWA obtient un jeton par MSAL Angular ; l'API le valide (Microsoft.Identity.Web).
 - **Seule la coiffeuse a accès** : l'application d'entreprise exige une attribution, et l'API exige le rôle `Coiffeuse`. Toute autre identité du tenant est refusée.
 - La session MSAL vit en mémoire ou dans le stockage de session, pas dans le stockage local.
-- **Ouvrir hors ligne** *(choix du concepteur)* : Entra ID ne peut rien vérifier sans réseau. Au lot 1, une fois que la coiffeuse s'est connectée sur un appareil, l'application s'ouvre sur la base locale sans redemander de connexion ; le jeton ne sert qu'à synchroniser. La protection repose alors sur le verrouillage de l'appareil.
-- **Verrou et reverrouillage** (épic #17) : au lot 3, « la protection ». La piste est un verrou local par l'empreinte ou le visage (WebAuthn, authentificateur de l'appareil), qui marche hors ligne, et un reverrouillage après quelques minutes sans usage.
+- **Ouvrir hors ligne** : sans redemander de connexion ; le jeton ne sert qu'à synchroniser. Voir l'[ADR 0012](../../docs/adr/0012-ouvrir-hors-ligne.md).
+- **Verrou et reverrouillage** (épic #17) : au lot 3, « la protection ». Voir l'[ADR 0013](../../docs/adr/0013-verrou-application.md), proposé.
 
 ## Données du lot 1
 
@@ -123,9 +100,11 @@ Les rendez-vous, prestations et produits viennent au lot 2.
 ## Chiffrement
 
 - **En transit** : HTTPS partout.
-- **Au repos, dans Azure** : chiffrement transparent d'Azure SQL (TDE), par défaut. Pas de chiffrement champ par champ (Always Encrypted) : il empêcherait les contrôles d'unicité et les recherches côté serveur.
-- **Sur l'appareil** : chaque fiche est chiffrée (AES-GCM, WebCrypto) avec une clé non exportable, rangée dans IndexedDB. Cela protège contre une copie des fichiers du navigateur, pas contre une personne qui ouvre l'application sur un appareil déverrouillé ; cette protection-là vient du verrouillage de l'appareil et de la session Entra ID.
-- **À la déconnexion** : la base locale et sa clé sont effacées. S'il reste des modifications non synchronisées, l'application le dit et propose de synchroniser d'abord.
+- **Dans Azure** : le chiffrement transparent d'Azure SQL (TDE), par défaut.
+- **Sur l'appareil** : pas de chiffrement propre à l'application au lot 1 ; Android protège la base locale.
+- **À la déconnexion** : la base locale est effacée. S'il reste des modifications non synchronisées, l'application le dit et propose de synchroniser d'abord.
+
+Le détail, et pourquoi le chiffrement local prévu d'abord a été écarté : [ADR 0010](../../docs/adr/0010-chiffrement.md).
 
 ## Contacts et appel
 
@@ -179,8 +158,8 @@ Un `CLAUDE.md` propre à l'application arrive avec le plan du lot 1 (story #24).
 
 ## Questions ouvertes
 
-- **Données de santé** : une allergie à une coloration est une donnée de santé (RGPD, article 9). Les notes arrivent au lot 2 ; il faudra décider avant si l'application les accepte, et avec quelles précautions.
+- **Données de santé** : [ADR 0014](../../docs/adr/0014-donnees-de-sante.md), proposé, à trancher avant le lot 2.
 - **Un contact a plusieurs numéros** (#20) : lequel garder.
-- **Le reverrouillage** : sa durée et son détail, au lot 3.
+- **Le reverrouillage** : [ADR 0013](../../docs/adr/0013-verrou-application.md), proposé, à trancher avant le lot 3.
 - **Le contrat de sous-traitance** entre la coiffeuse et l'entreprise de l'artisan : hors du code, mais avant l'usage réel.
 - **L'épic #17 et la fiche produit** contredisent ce document (pas de serveur, échange par Google Drive) : à mettre à jour.
