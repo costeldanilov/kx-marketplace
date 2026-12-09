@@ -63,6 +63,15 @@ body:
       required: false
 
   - type: textarea
+    id: adr
+    attributes:
+      label: Décisions d'architecture
+      description: Les ADR qui s'appliquent (docs/adr/), et ce que chacun impose à cette story, en une ligne.
+      placeholder: "- [0009](docs/adr/0009-hors-ligne-complet.md) : la fiche s'écrit d'abord dans la base locale."
+    validations:
+      required: false
+
+  - type: textarea
     id: questions
     attributes:
       label: Questions ouvertes
