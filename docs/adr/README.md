@@ -1,6 +1,6 @@
 # Les décisions d'architecture (ADR)
 
-Ce dossier consigne les décisions d'architecture du lab et de D'AnyLovCoiffure, une par fichier. C'est la source unique de ces décisions : l'agent qui code et les skills `specify` et `issue-*` les lisent avant d'agir.
+Ce dossier consigne les décisions d'architecture du lab et de D'AnyLovCoiffure, une par fichier. C'est la source unique de ces décisions : l'agent qui code et les skills `product-specify` et `issue-*` les lisent avant d'agir. Les décisions de produit, elles, vivent dans le journal des décisions à côté de la fiche produit : un ADR dit comment on construit, le journal produit dit ce que fait le produit.
 
 ## Les règles
 

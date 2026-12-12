@@ -15,12 +15,16 @@ Il ne contient rien de propre à un projet ou à une entreprise.
 
 ## Ce qu'il contient
 
-- **`specify`** : mène avec l'artisan, en avocat du diable, le travail de spécification d'un besoin jusqu'à une spec fonctionnelle écrite. Ne crée aucune issue.
-- **`issue-create`** : crée une issue GitHub, épic, story ou bug, à partir d'une source : une spec, un log d'incident, une note. Une issue par passage.
-- **`issue-update`** : revient sur une issue quand une information nouvelle arrive, ou révise ses critères après une découverte pendant le code.
-- **`issue-split`** : découpe une épic en stories du lot en cours, ou une story trop grosse ; l'artisan choisit de garder ou de fermer l'issue d'origine.
+Deux familles, comme dans la vraie vie : les fichiers du produit d'un côté, les issues de l'autre.
+
+- **`product-specify`** : tient avec l'artisan la fiche produit vue du ciel, son journal des décisions, le design system, les maquettes et les versions, par PR. Fait la revue d'une version livrée et dit l'impact d'un changement. Ne crée aucune issue, n'écrit aucun ADR.
+- **`issue-create`** : capture vite une story, un bug ou une idée, depuis une note, un log d'incident ou un message. Une capture minimale, jamais ready.
+- **`issue-refine`** : spécifie une issue en entier avant le code, en avocat du diable ; porte l'amendement léger de ses critères pendant le code ; fusionne deux doublons.
+- **`issue-split`** : crée les stories d'une version, une par tour, ou découpe une story trop grosse ; l'artisan choisit de garder ou de fermer l'issue d'origine.
 - **`issue-ready`** : contrôle qu'une story ou un bug est prêt pour le code, puis pose l'étiquette `ready` sur la seule décision de l'artisan.
 
-Ces skills viennent de `ticket-specify` (essai 01, issue #23), découpée selon les responsabilités : comprendre le besoin, créer, revenir, découper, décider que c'est prêt. On les enchaîne comme dans la vraie vie : `specify`, puis `issue-create`, `issue-split` et `issue-ready` pour un besoin nouveau ; `issue-create` seul pour un incident depuis un log. Leurs règles communes (le dialogue, les ADR, les données, les lots, les gabarits, l'aperçu) vivent une seule fois, dans `skills/specify/references/`.
+Ces skills viennent de `ticket-specify` (essai 01, issue #23), découpée selon les responsabilités. On les enchaîne : `product-specify`, `issue-split`, `issue-refine` et `issue-ready` pour un besoin nouveau ; `issue-create`, `issue-refine` et `issue-ready` pour un petit geste ou un incident. La fiche dit ce qui vaut pour tout le produit ; l'issue dit tout ce qu'il faut pour un geste, sans recopier la fiche. Le lab suit un flux kanban : pas d'épic, et une version (un milestone GitHub) est la prochaine chose que l'utilisatrice pourra utiliser.
 
-Les situations pour les essayer, dans quel ordre et comment y revenir : [cas d'usage de specify et des skills issue](../../docs/fr/cas-d-usage-specify-et-issues.md).
+Leurs règles communes (le dialogue, les journaux, les ADR, les données, les versions, les gabarits, l'aperçu) vivent une seule fois, dans `skills/product-specify/references/`.
+
+Les situations pour les essayer, dans quel ordre et comment y revenir : [cas d'usage de product-specify et des skills issue](../../docs/fr/cas-d-usage-product-et-issues.md).
