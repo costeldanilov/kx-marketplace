@@ -27,7 +27,7 @@ Le lab suit son travail dans les issues GitHub : une épic par besoin, découpé
 
 1. Connectez la GitHub CLI : `gh auth login`.
    *Vérification* : `gh auth status` affiche votre compte.
-2. Dans votre propre dépôt, créez les étiquettes `epic`, `story` et `bug` si elles manquent : `gh label create epic`, `gh label create story` et `gh label create bug`.
+2. Dans votre propre dépôt, créez les étiquettes `epic`, `story`, `bug` et `ready` si elles manquent : `gh label create epic`, `gh label create story`, `gh label create bug` et `gh label create ready`. L'étiquette `ready` ne se pose que sur décision de l'artisan.
    *Vérification* : `gh label list` les affiche.
 3. Le modèle d'issue **Story** (`.github/ISSUE_TEMPLATE/story.yml`) reprend les sections de la skill. Il est fourni par le dépôt.
    *Vérification* : **New issue** sur GitHub propose « Story ».
