@@ -13,7 +13,7 @@ Ce que tu as compris ne suffit pas. L'artisan doit valider la spec en connaissan
 
 ## Les règles communes
 
-Lis-les avant de commencer. `issue-create` suit les mêmes :
+Lis-les avant de commencer. Les skills `issue-*` suivent les mêmes :
 
 - [references/dialogue.md](references/dialogue.md) : le dialogue en avocat du diable ;
 - [references/adr.md](references/adr.md) : les décisions d'architecture du dépôt ;
@@ -73,6 +73,6 @@ Quand de nouvelles informations arrivent : un retour de l'utilisatrice, des maqu
 2. Dis à l'artisan ce que l'information change : ce qui manque, ce qui est flou, ce qui n'est plus vrai.
 3. Pose tes questions sur ces points seulement.
 4. Montre ce qui change, puis la spec retravaillée, et attends le « oui » avant d'écrire.
-5. Dis quelles issues sont touchées, et propose de les retravailler une à une avec `issue-create`. La spec change d'abord, les issues ensuite.
+5. Dis quelles issues sont touchées, et propose de les reprendre une à une avec `issue-update`. La spec change d'abord, les issues ensuite.
 
 La spec est vivante : elle pourra bouger et corriger sa trajectoire. Ce qui compte, c'est qu'elle permette de démarrer sans se perdre.

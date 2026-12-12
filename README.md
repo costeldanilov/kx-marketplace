@@ -12,7 +12,7 @@ Ce dépôt est un lab. Il sert de support au [carnet de l'artisan](docs/journal/
 
 **L'application fil rouge, D'AnyLovCoiffure**, sert de terrain aux essais : les fiches clientes d'une coiffeuse à domicile, avec des données inventées. Voir sa [fiche produit](danylov-coiffure/docs/fiche-produit.md).
 
-> **État : 0.3.0.** Le plugin `kx-lab` contient deux skills, `specify` et `issue-create` ; il se remplit au fil des épisodes.
+> **État : 0.3.0.** Le plugin `kx-lab` contient cinq skills : `specify`, `issue-create`, `issue-update`, `issue-split` et `issue-ready` ; il se remplit au fil des épisodes.
 
 ## La règle de base
 

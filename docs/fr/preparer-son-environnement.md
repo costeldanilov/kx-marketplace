@@ -23,7 +23,7 @@ Installez les outils suivants. Les commandes sont données pour Windows (`winget
 
 ## 2. Le tracker GitHub
 
-Le lab suit son travail dans les issues GitHub : une épic par besoin, découpée en stories. La skill `specify` écrit la spec avec vous, et `issue-create` en tire les issues.
+Le lab suit son travail dans les issues GitHub : une épic par besoin, découpée en stories. La skill `specify` écrit la spec avec vous ; les skills `issue-*` en tirent les issues, y reviennent, les découpent et les passent en ready.
 
 1. Connectez la GitHub CLI : `gh auth login`.
    *Vérification* : `gh auth status` affiche votre compte.
@@ -73,7 +73,7 @@ Gardez-les courts : une règle que l'agent ne peut pas vérifier ou qui se contr
    Acceptez-les.
    *Vérification* : `/plugin` liste les sept plugins du lab ; `/mcp` liste `angular-cli`.
 5. Le plugin `kx-lab` vient du clone lui-même : rien à installer depuis GitHub.
-   *Vérification* : `/kx-lab:specify` et `/kx-lab:issue-create` sont proposés dans la session.
+   *Vérification* : `/kx-lab:specify`, `/kx-lab:issue-create`, `/kx-lab:issue-update`, `/kx-lab:issue-split` et `/kx-lab:issue-ready` sont proposés dans la session.
    Après une modification d'une skill, `/reload-plugins` recharge les plugins sans quitter la session. `claude --plugin-dir plugins/kx-lab` lit aussi la copie de travail telle quelle.
 
 Chaque commit porte une ligne `Signed-off-by` (`git commit -s`) : voir [CONTRIBUTING.md](../../CONTRIBUTING.md).

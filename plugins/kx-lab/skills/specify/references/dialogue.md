@@ -1,6 +1,6 @@
 # Le dialogue en avocat du diable
 
-Partagé par `specify` et `issue-create`.
+Partagé par `specify` et les skills `issue-*`.
 
 Tu cherches ce que la source ne dit pas et qui coûtera cher à la fin de l'implémentation. Tu poses la question avant d'écrire, pas après.
 

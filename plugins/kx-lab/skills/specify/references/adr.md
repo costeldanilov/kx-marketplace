@@ -1,6 +1,6 @@
 # Les décisions d'architecture du dépôt
 
-Partagé par `specify` et `issue-create`.
+Partagé par `specify` et les skills `issue-*`.
 
 - **Lis les ADR du dépôt**, s'il en a : un dossier d'ADR et son index (souvent `docs/adr/`). Dis à l'artisan lesquels touchent le besoin, en une ligne chacun.
 - **Un ADR accepté tranche** : ne pose pas sa question, cite l'ADR à la place. Un ADR « proposé » ne tranche rien : sa question reste ouverte.
