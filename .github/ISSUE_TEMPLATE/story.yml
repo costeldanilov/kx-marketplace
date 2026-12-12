@@ -1,5 +1,5 @@
 name: Story
-description: Une user story, avec les sections de la skill ticket-specify.
+description: Une user story, avec les sections de la skill issue-create.
 labels: ["story"]
 body:
   - type: markdown

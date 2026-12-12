@@ -23,11 +23,11 @@ Installez les outils suivants. Les commandes sont données pour Windows (`winget
 
 ## 2. Le tracker GitHub
 
-Le lab suit son travail dans les issues GitHub : une épic par besoin, découpée en stories. La skill `ticket-specify` les écrit avec vous.
+Le lab suit son travail dans les issues GitHub : une épic par besoin, découpée en stories. La skill `specify` écrit la spec avec vous, et `issue-create` en tire les issues.
 
 1. Connectez la GitHub CLI : `gh auth login`.
    *Vérification* : `gh auth status` affiche votre compte.
-2. Dans votre propre dépôt, créez les étiquettes `epic` et `story` si elles manquent : `gh label create epic` et `gh label create story`.
+2. Dans votre propre dépôt, créez les étiquettes `epic`, `story` et `bug` si elles manquent : `gh label create epic`, `gh label create story` et `gh label create bug`.
    *Vérification* : `gh label list` les affiche.
 3. Le modèle d'issue **Story** (`.github/ISSUE_TEMPLATE/story.yml`) reprend les sections de la skill. Il est fourni par le dépôt.
    *Vérification* : **New issue** sur GitHub propose « Story ».
@@ -73,7 +73,7 @@ Gardez-les courts : une règle que l'agent ne peut pas vérifier ou qui se contr
    Acceptez-les.
    *Vérification* : `/plugin` liste les sept plugins du lab ; `/mcp` liste `angular-cli`.
 5. Le plugin `kx-lab` vient du clone lui-même : rien à installer depuis GitHub.
-   *Vérification* : `/kx-lab:ticket-specify` est proposé dans la session.
+   *Vérification* : `/kx-lab:specify` et `/kx-lab:issue-create` sont proposés dans la session.
    Après une modification d'une skill, `/reload-plugins` recharge les plugins sans quitter la session. `claude --plugin-dir plugins/kx-lab` lit aussi la copie de travail telle quelle.
 
 Chaque commit porte une ligne `Signed-off-by` (`git commit -s`) : voir [CONTRIBUTING.md](../../CONTRIBUTING.md).

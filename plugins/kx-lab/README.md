@@ -11,8 +11,11 @@ claude plugin install kx-lab@kx-marketplace
 
 Il ne contient rien de propre à un projet ou à une entreprise.
 
-État : version 0.2.0. Il se remplit épisode après épisode.
+État : version 0.3.0. Il se remplit épisode après épisode.
 
 ## Ce qu'il contient
 
-- **`ticket-specify`** : spécifie un ticket GitHub avec l'artisan, en avocat du diable, puis le pousse dans les issues du dépôt. Essai 01, issue #23.
+- **`specify`** : mène avec l'artisan, en avocat du diable, le travail de spécification d'un besoin jusqu'à une spec fonctionnelle écrite. Ne crée aucune issue.
+- **`issue-create`** : crée une issue GitHub à partir d'une source (une spec, un log d'incident, une note), ou retravaille une issue existante. Une issue par passage.
+
+Les deux skills viennent de `ticket-specify` (essai 01, issue #23), scindée en deux : comprendre le besoin d'un côté, écrire l'issue de l'autre. On peut enchaîner `specify` puis `issue-create`, ou créer une issue directement, par exemple depuis le log d'un incident.

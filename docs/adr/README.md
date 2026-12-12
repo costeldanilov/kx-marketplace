@@ -1,6 +1,6 @@
 # Les décisions d'architecture (ADR)
 
-Ce dossier consigne les décisions d'architecture du lab et de D'AnyLovCoiffure, une par fichier. C'est la source unique de ces décisions : l'agent qui code et la skill `ticket-specify` les lisent avant d'agir.
+Ce dossier consigne les décisions d'architecture du lab et de D'AnyLovCoiffure, une par fichier. C'est la source unique de ces décisions : l'agent qui code et les skills `specify` et `issue-create` les lisent avant d'agir.
 
 ## Les règles
 
