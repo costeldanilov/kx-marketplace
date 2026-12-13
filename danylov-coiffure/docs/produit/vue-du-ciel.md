@@ -4,11 +4,11 @@
 
 ## L'idée
 
-Ma femme est coiffeuse à domicile. Quand une cliente l'appelle, elle veut retrouver tout de suite sa fiche : ses coordonnées, ses derniers rendez-vous, les prestations faites et les produits utilisés.
+La coiffeuse travaille à domicile. Quand une cliente l'appelle, elle veut retrouver tout de suite sa fiche : ses coordonnées, ses derniers rendez-vous, les prestations faites et les produits utilisés.
 
 Avant un rendez-vous, elle veut relire l'historique des douze derniers mois, les couleurs et les procédures, pour préparer la visite et savoir quoi proposer.
 
-Aujourd'hui, ses informations vivent à plusieurs endroits : l'agenda du téléphone, les contacts, l'historique dans les SMS, un fichier Excel, et des fiches papier où elle aime prendre ses notes au stylo. Elle me demande une application depuis trois ans.
+Aujourd'hui, ses informations vivent à plusieurs endroits : l'agenda du téléphone, les contacts, l'historique dans les SMS, un fichier Excel, et des fiches papier où elle aime prendre ses notes au stylo.
 
 ## Pour qui
 
