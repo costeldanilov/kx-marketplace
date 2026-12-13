@@ -26,7 +26,7 @@ resume_en: "For three years, my wife, a home hairdresser, has been asking me for
 
 *English summary: for three years, my wife, a home hairdresser, has been asking me for an app. From my phone, I finally started: not with code, but with the ticket. This is the story of a ticket skill built in fourteen rounds of critique, split into five skills after a fifteenth, and then tried by an agent that knew nothing of our discussions.*
 
-**En une phrase** : ma femme me demande une application depuis trois ans. Je m'y suis enfin mis. Et j'ai commencé par le ticket.
+**En une phrase** : ma femme me demande une application depuis trois ans, je m'y suis enfin mis, et j'ai commencé par le ticket.
 
 ## Une application qu'on me demande depuis trois ans
 
@@ -44,15 +44,15 @@ Pour moi, c'est un vrai changement de méthode. Avant, préparer un projet voula
 
 [![Une skill ticket en quatorze tours : la session en 48 secondes](2026-12-13-une-skill-en-quatorze-tours.jpg)](2026-12-13-une-skill-en-quatorze-tours.mp4)
 
-*La session des quatorze premiers tours, en 48 secondes. Cliquez sur l'image pour voir l'animation.*
+*Les quatorze premiers tours, en 48 secondes. C'est une reconstitution, montée le 8 décembre : les phrases sont celles de la session, resserrées. Cliquez sur l'image pour voir l'animation.*
 
 Une conversation oublie vite, pourtant. Ce qui tient tout ça, c'est mon journal des décisions. Je le tiens depuis le premier jour. Chaque décision a un numéro, une date et sa raison. On ne la réécrit jamais : une nouvelle décision vient l'amender. Il a même reçu une décision sur la voix du texte que vous lisez. Mon premier brouillon était trop haché :
 
 > **C46 — La voix de référence, c'est celle de l'épisode 1.** Un récit dans l'ordre des faits, un fil qui revient, des phrases liées, peu de listes, aucune idée répétée. Amende C10, dont les « phrases courtes » avaient poussé vers une suite de maximes.
 
-À chaque nouvelle conversation, l'agent relit ce journal avant de proposer quoi que ce soit. C'est la mémoire du projet.
+À chaque nouvelle conversation, l'agent relit ce journal avant de proposer quoi que ce soit.
 
-Après l'épisode 1, quelqu'un m'a écrit que l'artisanat logiciel était mort. Je crois surtout que la caisse à outils a changé. Je ne suis pas le seul à le voir ainsi. Pour [Kristijan Kralj](https://www.linkedin.com/feed/update/urn:li:activity:7534518100373962752/), le logiciel part chaque fois d'un besoin flou qu'il faut démêler : on monte d'un cran avec l'IA, mais on reste dans un atelier. Pour ce projet, j'ai mis dans ma caisse de quoi préparer, coder, tester et relire, avec quelques garde-fous. L'épisode 3 l'ouvrira en grand. Ici, je ne parle que du premier outil, celui qu'on sort avant les autres.
+Après l'[épisode 1](2026-11-29-la-genese.md), quelqu'un m'a écrit que l'artisanat logiciel était mort. Je crois surtout que la caisse à outils a changé. Je ne suis pas le seul à le voir ainsi. Pour [Kristijan Kralj](https://www.linkedin.com/feed/update/urn:li:activity:7534518100373962752/), le logiciel part chaque fois d'un besoin flou qu'il faut démêler : on monte d'un cran avec l'IA, mais on reste dans un atelier. Pour ce projet, j'ai mis dans ma caisse de quoi préparer, coder, tester et relire, avec quelques garde-fous. Je l'ouvrirai en grand au moment de coder. Ici, je ne parle que du premier outil, celui qu'on sort avant les autres.
 
 ## Mesurer sept fois
 
@@ -113,7 +113,7 @@ Ensuite sont venus le stockage, le RGPD et la sécurité. Avec les mots de ma fe
 
 Mon tour préféré, c'est celui du sous-marin. Un artisan n'attend pas que son client lui apporte tout. Il va voir son métier. J'ai demandé à l'agent de retrouver les couleurs de la marque sur la fiche Google de ma femme. Il les a trouvées sur sa carte des prestations. Et, sans qu'on lui demande rien, il a remarqué que le nom de l'entreprise ne s'écrivait pas comme nous l'écrivions depuis la veille. Je ne l'avais pas vu.
 
-![La fiche cliente, maquette approximative aux couleurs de la marque](../../../danylov-coiffure/docs/produit/artefacts/maquettes/fiche-cliente.png)
+![La fiche cliente, maquette approximative aux couleurs de la marque](2026-12-13-maquette-fiche-cliente.png)
 
 Dernière leçon, de bon sens : on ne passe pas une semaine à tout spécifier. Le ticket finit par ses questions ouvertes, et elles n'empêchent pas de démarrer. Avant de créer quoi que ce soit, la skill mesure aussi le chantier. S'il est trop large, elle propose de le découper en lots.
 
@@ -121,16 +121,16 @@ Dernière leçon, de bon sens : on ne passe pas une semaine à tout spécifier. 
 
 Avec ses dix premiers tours, la skill a produit l'[épic #17](https://github.com/costeldanilov/kx-marketplace/issues/17), « Fiche cliente et historique », en trois lots. Restait à la découper en user stories.
 
-Elle m'en a proposé onze d'un coup. Je l'ai arrêtée. Personne ne valide onze décisions à la fois. Depuis, elle avance un lot à la fois, avec trois ou quatre stories au plus, et elle écrit le découpage dans l'épic. Le premier lot, celui des fiches, a donné quatre stories ([#19](https://github.com/costeldanilov/kx-marketplace/issues/19) à [#22](https://github.com/costeldanilov/kx-marketplace/issues/22)). Voici le début de la première, telle que l'agent qui codera la lira :
+Elle m'en a proposé onze d'un coup. Je l'ai arrêtée. Personne ne valide onze décisions à la fois. Depuis, elle avance un lot à la fois, avec trois ou quatre stories au plus, et elle écrit le découpage dans l'épic. Le premier lot, celui des fiches, a donné quatre stories ([#19](https://github.com/costeldanilov/kx-marketplace/issues/19) à [#22](https://github.com/costeldanilov/kx-marketplace/issues/22)). Voici des extraits de la première, celle que lira l'agent qui codera :
 
 > **Accéder à la liste des fiches et y chercher une cliente**
 >
 > **Pourquoi et pour qui** — Quand une cliente appelle, la coiffeuse doit retrouver sa fiche tout de suite, d'une main, pendant l'appel.
 >
 > **Critères d'acceptation**
-> 1. Dès deux caractères tapés, la liste ne garde que les fiches dont le prénom, le nom ou le numéro contient le texte. *Vérifié par un test : « ca » ne garde que Camille.*
-> 2. La recherche ne tient compte ni des majuscules, ni des accents, ni des espaces. *Vérifié par un test : « ines » trouve Inès.*
-> 3. Quand la recherche ne trouve personne, l'écran affiche « Aucune cliente trouvée » et le bouton « Créer une fiche ». *Vérifié par un test avec un nom absent.*
+> - Dès deux caractères tapés, la liste ne garde que les fiches dont le prénom, le nom ou le numéro contient le texte. *Vérifié par un test : « ca » ne garde que Camille.*
+> - La recherche ne tient compte ni des majuscules, ni des accents, ni des espaces. *Vérifié par un test : « ines » trouve Inès.*
+> - Quand la recherche ne trouve personne, l'écran affiche « Aucune cliente trouvée » et le bouton « Créer une fiche ». *Vérifié par un test avec un nom absent.*
 >
 > **Ce qu'on ne fait pas** — L'accueil, le tri par prochain rendez-vous, la recherche dans les notes, la reconnaissance de l'appel entrant.
 
@@ -170,9 +170,9 @@ Restait à savoir si ces skills marchaient sans moi. J'ai ouvert une session neu
 
 Première surprise : le plugin ne s'est pas chargé dans cette session. L'agent a donc suivi le texte de la skill à la main, et il est allé au bout. Il a trouvé huit contradictions dans mes propres documents. La fiche gardait tout chez ma femme, par Google Drive, alors que mes décisions d'architecture avaient déjà choisi un serveur. Il m'a posé dix questions sur le produit, une à la fois, et j'ai tranché. Le résultat est dans la [PR #33](https://github.com/costeldanilov/kx-marketplace/pull/33).
 
-Il a aussi raté des choses. Une phrase promettait trop après la perte d'un appareil, et c'est la relecture automatique de la PR qui l'a vue. Deux autres maladresses ont été relevées à la relecture. Un agent qui suit bien une skill ne remplace pas celui qui relit.
+Il a aussi raté des choses. Une phrase promettait trop après la perte d'un appareil, et c'est la relecture automatique de la PR qui l'a vue. Deux autres maladresses ont été relevées à la relecture.
 
-Son rapport de fin dit ce qui lui a manqué. La skill sait écrire une fiche et l'amender, mais pas reprendre un produit qui existe déjà. Ce sera le seizième tour.
+Son [rapport de fin](../../fr/rapports/2026-12-13-product-specify-danylov-coiffure.md) dit ce qui lui a manqué. La skill sait écrire une fiche et l'amender, mais pas reprendre un produit qui existe déjà. Ce sera le seizième tour.
 
 ## Pourquoi une skill, et pas une simple discussion
 
