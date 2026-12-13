@@ -38,7 +38,7 @@ Dans l'[épisode 1](2026-11-29-la-genese.md), j'avais promis d'avancer ticket pa
 
 ## Depuis mon téléphone
 
-Il y a vingt ans, j'écrivais mes spécifications devant mon PC. Le premier week-end de décembre, je les ai écrites sur mon téléphone. Tard le soir, tôt le matin, parfois au milieu de la nuit. La fiche produit, la skill, les tickets, les maquettes, et même les pull requests.
+Pendant vingt ans, j'ai écrit mes spécifications devant mon PC. Le premier week-end de décembre, je les ai écrites sur mon téléphone. Tard le soir, tôt le matin, parfois au milieu de la nuit. La fiche produit, la skill, les tickets, les maquettes, et même les pull requests.
 
 Pour moi, c'est un vrai changement de méthode. Avant, préparer un projet voulait dire s'installer devant le poste, ouvrir l'IDE, le tracker et le dépôt. Cette fois, presque tout s'est passé dans une conversation avec Claude, dans claude.ai. Comprendre le besoin et écrire les tickets ne demande pas d'environnement de développement. Le poste, je le garde pour coder.
 
