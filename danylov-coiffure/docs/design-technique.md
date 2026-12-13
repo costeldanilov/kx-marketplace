@@ -4,7 +4,7 @@
 
 ## Pourquoi ce document
 
-L'épic #17 dit quoi et pourquoi ; ce document dit comment. Il sert à planifier le lot 1 (#19 à #22) sans revenir vers l'artisan à chaque choix. Il remplace la section « Choix techniques » de la [fiche produit](fiche-produit.md) là où elle diffère.
+L'épic #17 dit quoi et pourquoi ; ce document dit comment. Il sert à planifier le lot 1 (#19 à #22) sans revenir vers l'artisan à chaque choix. Le quoi vit maintenant dans le [dossier du produit](produit/README.md), où les lots sont devenus des versions (lot 1 = V1, lot 2 = V2, lot 3 = V3).
 
 ## Intention
 
@@ -18,7 +18,7 @@ Une seule utilisatrice, la coiffeuse, retrouve et tient à jour les fiches de se
 
 ## Contraintes
 
-- Front en Angular et TypeScript, back en .NET : la pile connue de l'artisan (fiche produit).
+- Front en Angular et TypeScript, back en .NET : la pile connue de l'artisan.
 - Dépôt public : aucun nom de tenant, identifiant, secret ni donnée réelle. Les paramètres d'Azure vivent hors du dépôt.
 - RGPD : la coiffeuse est responsable du traitement ; l'entreprise de l'artisan, qui héberge, est sous-traitante (contrat de l'article 28 à signer entre eux). Hébergement en région UE.
 - Un humain livre : aucun déploiement automatique sans son geste.
@@ -137,7 +137,7 @@ danylov-coiffure/
   app/      PWA Angular
   api/      API ASP.NET Core et ses tests
   infra/    infrastructure Azure (Bicep), paramétrée, sans valeur propre à un tenant
-  docs/     fiche produit, maquettes, ce document
+  docs/     le dossier du produit (produit/), ce document
 ```
 
 Un `CLAUDE.md` propre à l'application arrive avec le plan du lot 1 (story #24).
@@ -162,4 +162,3 @@ Un `CLAUDE.md` propre à l'application arrive avec le plan du lot 1 (story #24).
 - **Un contact a plusieurs numéros** (#20) : lequel garder.
 - **Le reverrouillage** : [ADR 0013](../../docs/adr/0013-verrou-application.md), proposé, à trancher avant le lot 3.
 - **Le contrat de sous-traitance** entre la coiffeuse et l'entreprise de l'artisan : hors du code, mais avant l'usage réel.
-- **L'épic #17 et la fiche produit** contredisent ce document (pas de serveur, échange par Google Drive) : à mettre à jour.

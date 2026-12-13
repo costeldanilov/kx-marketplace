@@ -12,7 +12,7 @@ Ce dépôt est un lab public : il porte les essais du carnet de l'artisan ([docs
 ## Où trouver le contexte
 
 - **Les décisions d'architecture** : [docs/adr/](docs/adr/README.md), une par fichier, pour le lab et pour D'AnyLovCoiffure.
-- **Le produit D'AnyLovCoiffure** : la [fiche produit](danylov-coiffure/docs/fiche-produit.md), les [maquettes](danylov-coiffure/docs/maquettes/) et le [design technique](danylov-coiffure/docs/design-technique.md).
+- **Le produit D'AnyLovCoiffure** : le [dossier du produit](danylov-coiffure/docs/produit/README.md) (la fiche vue du ciel, son journal des décisions, les modules et les [maquettes](danylov-coiffure/docs/produit/artefacts/maquettes/)) et le [design technique](danylov-coiffure/docs/design-technique.md).
 - **Le travail en cours** : les issues du dépôt (stories, bugs et idées), rangées par version (milestones). Les skills `product-specify` et `issue-*` du plugin `kx-lab` les tiennent.
 
 ## Les décisions d'architecture
