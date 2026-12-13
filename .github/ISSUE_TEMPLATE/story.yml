@@ -1,5 +1,5 @@
 name: Story
-description: Une user story, avec les sections de la skill ticket-specify.
+description: Une user story, avec les sections de la skill issue-refine.
 labels: ["story"]
 body:
   - type: markdown
@@ -9,11 +9,11 @@ body:
         Données du lab inventées : aucune vraie cliente, aucun vrai numéro.
 
   - type: input
-    id: epic
+    id: version
     attributes:
-      label: Épic parente
-      description: Le numéro de l'épic et le lot, s'il y en a un.
-      placeholder: "Épic : #17, lot 1"
+      label: Version
+      description: La version de la fiche produit (un milestone), ou « hors version » pour un petit geste isolé.
+      placeholder: "V1 : retrouver et tenir les fiches de ses clientes"
     validations:
       required: false
 
@@ -42,7 +42,7 @@ body:
     id: hors-perimetre
     attributes:
       label: Ce qu'on ne fait pas
-      description: Jamais vide. Chaque point dit ce qui est exclu et, s'il y a lieu, quand il viendra.
+      description: Jamais vide. Nomme au moins la tentation la plus proche, celle qu'un agent zélé ajouterait de lui-même.
     validations:
       required: true
 
@@ -50,7 +50,7 @@ body:
     id: maquette
     attributes:
       label: Maquette
-      description: Si la story touche un écran, le lien vers l'écran de l'épic, ou un croquis en texte.
+      description: Si la story touche un écran, le chemin de la maquette dans le dépôt, ou un croquis en texte.
     validations:
       required: false
 
@@ -65,8 +65,10 @@ body:
   - type: textarea
     id: adr
     attributes:
-      label: Décisions d'architecture
-      description: Les ADR qui s'appliquent (docs/adr/), et ce que chacun impose à cette story, en une ligne.
+      label: Décisions
+      description: |
+        Les décisions produit (journal à côté de la fiche) et les ADR (docs/adr/) qui s'appliquent, et ce que chacun
+        impose à cette story, en une ligne. Un écart avec un ADR s'écrit « ADR-000x à revoir au design », avec la raison.
       placeholder: "- [0009](docs/adr/0009-hors-ligne-complet.md) : la fiche s'écrit d'abord dans la base locale."
     validations:
       required: false
@@ -75,6 +77,6 @@ body:
     id: questions
     attributes:
       label: Questions ouvertes
-      description: Ce qui n'est pas tranché. Rien de cela n'empêche de démarrer.
+      description: Ce qui n'est pas tranché, chaque question marquée par l'artisan « bloquante » ou « peut attendre ».
     validations:
       required: false
