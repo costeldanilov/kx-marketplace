@@ -192,7 +192,7 @@ Ensuite viendra la première version de l'application. L'épisode 3 racontera le
 
 La boucle a déjà tourné une fois. Quatorze tours avant le code, puis un quinzième qui a scindé la skill en cinq. Les skills vont maintenant apprendre du code lui-même. Un agent qui bute sur une issue, un critère impossible à vérifier, une question oubliée qui ressurgit en pleine implémentation : chaque remarque reviendra les nourrir. L'issue suivante sera un peu meilleure. C'est une boucle d'apprentissage, pour l'apprentie comme pour moi.
 
-Ma femme attend toujours son application. Mais pour la première fois en trois ans, elle a une fiche produit, des maquettes à ses couleurs et des tickets prêts à coder.
+Ma femme attend toujours son application. Mais pour la première fois en trois ans, elle a une fiche produit, des maquettes à ses couleurs et quatre stories qui attendent leur « ready ».
 
 ## Le chef décide du menu
 
