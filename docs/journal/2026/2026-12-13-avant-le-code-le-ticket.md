@@ -11,7 +11,7 @@ preuves:
   - "La story #23, qui spécifie la skill avec la skill ; la story #24, la caisse à outils"
   - "PR #32 du lab : le quinzième tour, ticket-specify scindée en product-specify et les skills issue-*, après l'analyse en avocat du diable de vingt-deux cas d'usage (docs/fr/cas-d-usage-product-et-issues.md)"
   - "Les quatorze premiers tours ont été joués dans une session claude.ai menée depuis le téléphone, en suivant le texte de la skill ; l'animation de 48 secondes en reprend les moments (2026-12-13-une-skill-en-quatorze-tours.mp4)"
-  - "L'essai réel, le 2026-12-13 : une session cloud neuve de Claude Code suit product-specify sur D'AnyLovCoiffure ; PR #33 (le dossier produit) et PR #34 (deux retouches) ; rapport de session : quinze questions, huit contradictions trouvées, le plugin non chargé en session cloud, trois manques de la skill"
+  - "L'essai réel, le 2026-12-13 : une session cloud neuve de Claude Code suit product-specify sur D'AnyLovCoiffure ; PR #33 (le dossier produit) et PR #34 (deux retouches) ; rapport de session : quinze questions dont dix sur le produit, huit contradictions trouvées, le plugin non chargé en session cloud, trois manques de la skill"
   - "La phrase prêtée à Einstein : aucune preuve qu'il l'ait dite ; première trace d'une phrase proche en 1966 : https://quoteinvestigator.com/2014/05/22/solve/ (lu le 2026-12-03)"
   - "Le stage de son fils en cuisine : récit de l'auteur"
   - "Le grill-me de Matt Pocock, source de l'avocat du diable : https://www.aihero.dev/skills-grill-me (lu le 2026-12-11)"
@@ -38,7 +38,7 @@ Dans l'[épisode 1](2026-11-29-la-genese.md), j'avais promis d'avancer ticket pa
 
 ## Depuis mon téléphone
 
-Il y a vingt ans, j'écrivais mes spécifications devant mon PC. Ce week-end, je les ai écrites sur mon téléphone. Tard le soir, tôt le matin, parfois au milieu de la nuit. La fiche produit, la skill, les tickets, les maquettes, et même les pull requests.
+Il y a vingt ans, j'écrivais mes spécifications devant mon PC. Le premier week-end de décembre, je les ai écrites sur mon téléphone. Tard le soir, tôt le matin, parfois au milieu de la nuit. La fiche produit, la skill, les tickets, les maquettes, et même les pull requests.
 
 Pour moi, c'est un vrai changement de méthode. Avant, préparer un projet voulait dire s'installer devant le poste, ouvrir l'IDE, le tracker et le dépôt. Cette fois, presque tout s'est passé dans une conversation avec Claude, dans claude.ai. Comprendre le besoin et écrire les tickets ne demande pas d'environnement de développement. Le poste, je le garde pour coder.
 
@@ -46,7 +46,7 @@ Pour moi, c'est un vrai changement de méthode. Avant, préparer un projet voula
 
 *La session des quatorze premiers tours, en 48 secondes. Cliquez sur l'image pour voir l'animation.*
 
-Une conversation oublie vite, pourtant. Ce qui tient tout ça, c'est mon journal des décisions. Je le tiens depuis le premier jour. Chaque décision a un numéro, une date et sa raison. On ne la réécrit jamais : une nouvelle décision vient l'amender. Ce week-end, il a même reçu une décision sur la voix du texte que vous lisez. Mon premier brouillon était trop haché :
+Une conversation oublie vite, pourtant. Ce qui tient tout ça, c'est mon journal des décisions. Je le tiens depuis le premier jour. Chaque décision a un numéro, une date et sa raison. On ne la réécrit jamais : une nouvelle décision vient l'amender. Il a même reçu une décision sur la voix du texte que vous lisez. Mon premier brouillon était trop haché :
 
 > **C46 — La voix de référence, c'est celle de l'épisode 1.** Un récit dans l'ordre des faits, un fil qui revient, des phrases liées, peu de listes, aucune idée répétée. Amende C10, dont les « phrases courtes » avaient poussé vers une suite de maximes.
 
@@ -146,7 +146,7 @@ Le week-end suivant, en pleine nuit, une idée m'est venue. Ma skill faisait tro
 
 Alors j'ai mis l'agent en avocat du diable contre ma propre méthode. On a écrit vingt-deux situations de mon travail de tous les jours, et on les a reprises une par une. Trois idées en sont sorties.
 
-La première : la fiche produit voit le produit d'en haut, et la story porte tout ce qu'il faut pour un geste. L'agent qui code et celui qui relit doivent tout trouver dans la story, sans aller lire ailleurs. Pour ne pas écrire deux fois la même chose, la story ne recopie pas la fiche. Elle écrit ce que la règle impose à son geste. La fiche dit « les données restent sur le téléphone ». La story dit « la recherche marche en mode avion », avec un test.
+La première : la fiche produit voit le produit d'en haut, et la story porte tout ce qu'il faut pour un geste. L'agent qui code et celui qui relit doivent tout trouver dans la story, sans aller lire ailleurs. Pour ne pas écrire deux fois la même chose, la story ne recopie pas la fiche. Elle écrit ce que la règle impose à son geste. La fiche dit « l'application marche sans réseau ». La story dit « la recherche marche en mode avion », avec un test.
 
 La deuxième : plus d'épic. « C'est l'ancien monde », me suis-je dit. Pour un projet comme celui-là, avec un artisan et une seule utilisatrice, je garde la version. C'est la prochaine chose que ma femme pourra utiliser, et le moment où elle me fait son retour.
 
@@ -168,7 +168,7 @@ Les vingt-deux cas sont dans le lab, avec ce qu'on vérifie pour chacun : [la ma
 
 Restait à savoir si ces skills marchaient sans moi. J'ai ouvert une session neuve de Claude Code sur le dépôt, sans rien lui dire de nos discussions. Je lui ai demandé de ranger le produit de ma femme avec `product-specify`.
 
-Première surprise : le plugin ne s'est pas chargé dans cette session. L'agent a donc suivi le texte de la skill à la main, et il est allé au bout. Il a trouvé huit contradictions dans mes propres documents. La fiche gardait tout chez ma femme, par Google Drive, alors que mes décisions d'architecture avaient déjà choisi un serveur. Il m'a posé quinze questions, une par une, et j'ai tranché. Le résultat est dans la [PR #33](https://github.com/costeldanilov/kx-marketplace/pull/33).
+Première surprise : le plugin ne s'est pas chargé dans cette session. L'agent a donc suivi le texte de la skill à la main, et il est allé au bout. Il a trouvé huit contradictions dans mes propres documents. La fiche gardait tout chez ma femme, par Google Drive, alors que mes décisions d'architecture avaient déjà choisi un serveur. Il m'a posé dix questions sur le produit, une à la fois, et j'ai tranché. Le résultat est dans la [PR #33](https://github.com/costeldanilov/kx-marketplace/pull/33).
 
 Il a aussi raté des choses. Une phrase promettait trop après la perte d'un appareil, et c'est la relecture automatique de la PR qui l'a vue. Deux autres maladresses ont été relevées à la relecture. Un agent qui suit bien une skill ne remplace pas celui qui relit.
 
@@ -178,7 +178,7 @@ Son rapport de fin dit ce qui lui a manqué. La skill sait écrire une fiche et 
 
 Je me suis fait l'avocat du diable à moi-même. Si je peux réfléchir avec l'agent depuis mon téléphone et pousser directement dans mon dépôt, à quoi bon une skill ?
 
-Pour un ticket unique, la discussion suffit. Mais ce week-end, l'agent avait tout mon contexte. Un agent neuf, dans un autre dépôt, n'en a aucun. Le premier tour montre ce qu'il produit sans méthode. La skill, elle, garde mes quatorze critiques. Elle donne aux tickets les mêmes sections, et elle vit avec le code.
+Pour un ticket unique, la discussion suffit. Mais ce week-end-là, l'agent avait tout mon contexte. Un agent neuf, dans un autre dépôt, n'en a aucun. Le premier tour montre ce qu'il produit sans méthode. La skill, elle, garde mes quatorze critiques. Elle donne aux tickets les mêmes sections, et elle vit avec le code.
 
 Il y a aussi une scène qu'on connaît tous, d'un côté ou de l'autre de la table. Deux phrases dans un ticket, et plus tard : « c'était évident, tu aurais pu réfléchir un peu ». C'est une blague, bien sûr. Mais je l'ai entendue bien plus souvent que je ne l'aurais voulu. La skill pose les questions avant. Personne n'a à deviner après. Et en bonus, l'agent qui va coder aura l'air beaucoup moins bête.
 
@@ -186,7 +186,7 @@ La discussion, c'est l'atelier où on a fabriqué l'outil. La skill, c'est l'out
 
 ## La suite
 
-Avant de coder, j'ai préparé la caisse à outils du lab ([#24](https://github.com/costeldanilov/kx-marketplace/issues/24)). Un lecteur qui clone le dépôt retrouve les mêmes outils que moi. Le dépôt a aussi un CLAUDE.md court, que l'agent lit en l'ouvrant. Encore un morceau de la carte.
+Avant de coder, j'ai préparé la caisse à outils du lab ([#24](https://github.com/costeldanilov/kx-marketplace/issues/24)). Un lecteur qui clone le dépôt sur son poste retrouve les mêmes outils que moi. Le dépôt a aussi un CLAUDE.md court, que l'agent lit en l'ouvrant. Encore un morceau de la carte.
 
 Ensuite viendra la première version de l'application. L'épisode 3 racontera le passage de l'issue au code : le brainstorming, le design technique, le plan des tâches, et des commits faciles à relire.
 
