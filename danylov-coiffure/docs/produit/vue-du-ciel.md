@@ -62,7 +62,7 @@ Plus tard, sans numéro de version :
 
 - Ses fiches vivent sur ses deux appareils et sur un serveur tenu par l'artisan, en France ([ADR 0006](../../../docs/adr/0006-back-dotnet-azure.md), [ADR 0007](../../../docs/adr/0007-base-azure-sql-serverless.md)).
 - L'application marche sans réseau ; les deux appareils se remettent d'accord dès qu'ils se parlent ([ADR 0009](../../../docs/adr/0009-hors-ligne-complet.md)).
-- Si un appareil est perdu, elle se reconnecte sur un autre et retrouve tout.
+- Si un appareil est perdu, elle se reconnecte sur un autre et retrouve tout ce que les appareils avaient déjà échangé avec le serveur. Ce qu'elle avait saisi sans réseau, juste avant, est perdu.
 
 ### RGPD
 
