@@ -48,7 +48,7 @@ Manques :
 - La durée de conservation, jamais fixée.
 - Le hors-ligne, décidé mais absent de la fiche et de #17.
 - Aucune marque sur les questions ouvertes ; aucun milestone.
-- Le design system, présent seulement dans le CSS.
+- Le design system : #17 nomme ses couleurs en une ligne ; les valeurs précises ne vivent que dans le CSS des maquettes.
 
 ## Ce que l'agent n'a pas trouvé, et qu'un autre a trouvé
 
