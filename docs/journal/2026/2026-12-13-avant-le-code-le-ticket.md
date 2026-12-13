@@ -10,7 +10,7 @@ preuves:
   - "L'épic #17 et les stories #19 à #22 du lot 1, écrites avec la skill"
   - "La story #23, qui spécifie la skill avec la skill ; la story #24, la caisse à outils"
   - "PR #32 du lab : le quinzième tour, ticket-specify scindée en product-specify et les skills issue-*, après l'analyse en avocat du diable de vingt-deux cas d'usage (docs/fr/cas-d-usage-product-et-issues.md)"
-  - "Les quatorze premiers tours ont été joués dans une session claude.ai menée depuis le téléphone, en suivant le texte de la skill ; l'animation de 48 secondes en reprend les moments (2026-12-13-une-skill-en-quatorze-tours.mp4)"
+  - "Les quatorze premiers tours ont été joués dans une session claude.ai menée depuis le téléphone, en suivant le texte de la skill ; l'animation de 46 secondes en reprend les moments (2026-12-13-une-skill-en-quatorze-tours.mp4)"
   - "L'essai réel, le 2026-12-13 : une session cloud neuve de Claude Code suit product-specify sur D'AnyLovCoiffure ; PR #33 (le dossier produit) et PR #34 (deux retouches) ; rapport de session : quinze questions dont dix sur le produit, huit contradictions trouvées, le plugin non chargé en session cloud, trois manques de la skill"
   - "La phrase prêtée à Einstein : aucune preuve qu'il l'ait dite ; première trace d'une phrase proche en 1966 : https://quoteinvestigator.com/2014/05/22/solve/ (lu le 2026-12-03)"
   - "Le stage de son fils en cuisine : récit de l'auteur"
@@ -42,9 +42,9 @@ Il y a vingt ans, j'écrivais mes spécifications devant mon PC. Le premier week
 
 Pour moi, c'est un vrai changement de méthode. Avant, préparer un projet voulait dire s'installer devant le poste, ouvrir l'IDE, le tracker et le dépôt. Cette fois, presque tout s'est passé dans une conversation avec Claude, dans claude.ai. Comprendre le besoin et écrire les tickets ne demande pas d'environnement de développement. Le poste, je le garde pour coder.
 
-[![Une skill ticket en quatorze tours : la session en 48 secondes](2026-12-13-une-skill-en-quatorze-tours.jpg)](2026-12-13-une-skill-en-quatorze-tours.mp4)
+[![Une skill ticket en quatorze tours : la session en 46 secondes](2026-12-13-une-skill-en-quatorze-tours.jpg)](2026-12-13-une-skill-en-quatorze-tours.mp4)
 
-*Les quatorze premiers tours, en 48 secondes. C'est une reconstitution, montée le 8 décembre : les phrases sont celles de la session, resserrées. Cliquez sur l'image pour voir l'animation.*
+*Les quatorze premiers tours, en 46 secondes. C'est une reconstitution, montée le 8 décembre : les phrases sont celles de la session, resserrées. Cliquez sur l'image pour voir l'animation.*
 
 Une conversation oublie vite, pourtant. Ce qui tient tout ça, c'est mon journal des décisions. Je le tiens depuis le premier jour. Chaque décision a un numéro, une date et sa raison. On ne la réécrit jamais : une nouvelle décision vient l'amender. Il a même reçu une décision sur la voix du texte que vous lisez. Mon premier brouillon était trop haché :
 
