@@ -44,3 +44,4 @@ Le fil conducteur ne change pas : **le développeur est le pilote ; l'IA est son
 | Date | Titre | Format | Thèmes | Statut |
 | --- | --- | --- | --- | --- |
 | 2026-11-29 | [Épisode 1. La genèse : retour au jeu, avec l'IA en copilote](2026/2026-11-29-la-genese.md) | Récit | `parcours` | Publié |
+| 2026-12-13 | [Épisode 2. Avant le code, le ticket](2026/2026-12-13-avant-le-code-le-ticket.md) | Récit | `agents` · `harnais` · `claude-code` · `retours-d-experience` | Publié |

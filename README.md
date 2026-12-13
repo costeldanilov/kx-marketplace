@@ -37,7 +37,7 @@ Lisez [CONTRIBUTING.md](CONTRIBUTING.md). Chaque commit porte une ligne `Signed-
 
 Le [journal de bord](docs/journal/README.md) du lab : agents, contexte, harnais, sécurité, ce qui a marché et ce qui n'a pas marché, avec une preuve dans ce dépôt pour chaque affirmation.
 
-Dernier épisode : [Épisode 1. La genèse : retour au jeu, avec l'IA en copilote](docs/journal/2026/2026-11-29-la-genese.md).
+Dernier épisode : [Épisode 2. Avant le code, le ticket](docs/journal/2026/2026-12-13-avant-le-code-le-ticket.md).
 
 ## Dans la communauté
 
