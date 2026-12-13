@@ -25,6 +25,6 @@ Deux familles, comme dans la vraie vie : les fichiers du produit d'un côté, le
 
 Ces skills viennent de `ticket-specify` (essai 01, issue #23), découpée selon les responsabilités. On les enchaîne : `product-specify`, `issue-split`, `issue-refine` et `issue-ready` pour un besoin nouveau ; `issue-create`, `issue-refine` et `issue-ready` pour un petit geste ou un incident. La fiche dit ce qui vaut pour tout le produit ; l'issue dit tout ce qu'il faut pour un geste, sans recopier la fiche. Le lab suit un flux kanban : pas d'épic, et une version (un milestone GitHub) est la prochaine chose que l'utilisatrice pourra utiliser.
 
-Leurs règles communes (le dialogue, les journaux, les ADR, les données, les versions, les gabarits, l'aperçu) vivent une seule fois, dans `skills/product-specify/references/`.
+Leurs règles communes (le dossier du produit, le dialogue, les journaux, les ADR, les données, les versions, les gabarits, l'aperçu) vivent une seule fois, dans `skills/product-specify/references/`.
 
 Les situations pour les essayer, dans quel ordre et comment y revenir : [cas d'usage de product-specify et des skills issue](../../docs/fr/cas-d-usage-product-et-issues.md).

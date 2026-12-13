@@ -13,7 +13,7 @@ Chaque information vit à un seul endroit.
 ## Les règles
 
 1. **Choisir** : si l'utilisatrice peut comprendre une décision et y tenir, elle va au journal produit ; si seul un développeur peut en discuter, c'est un ADR ; si elle ne vaut que pour un geste, elle va dans l'issue.
-2. **Le journal produit** vit à côté de la fiche (`journal-des-decisions.md`). Une ligne par décision, numérotée et datée : ce qui change, pourquoi, et l'issue qui l'a déclenchée. Une décision ne se réécrit pas : une nouvelle l'amende.
+2. **Le journal produit** vit dans le dossier du produit (`docs/produit/journal-des-decisions.md`). Une ligne par décision, numérotée et datée : ce qui change, pourquoi, et l'issue qui l'a déclenchée. Une décision ne se réécrit pas : une nouvelle l'amende.
 3. **L'issue ne recopie rien** : elle renvoie à la fiche, au journal produit, aux ADR et aux maquettes par leur chemin, et n'écrit que ce qu'ils imposent à son geste, souvent comme critère. La fiche dit « les données restent sur l'appareil » ; la story dit « la recherche marche en mode avion », avec un test.
 4. **Un écart avec la fiche ou le journal produit** (le geste n'y est pas, ou contredit « Ce qu'on ne fait pas ») est une question produit : `product-specify` d'abord, puis l'issue. La fiche ne change jamais en silence.
 5. **Un écart avec un ADR accepté** ne se règle pas dans l'issue : voir [adr.md](adr.md).

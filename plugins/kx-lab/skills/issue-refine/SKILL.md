@@ -13,6 +13,7 @@ Tu aides l'artisan à travailler une issue jusqu'à ce qu'un agent puisse la cod
 
 Elles sont tenues dans les références de la skill `product-specify`, du même plugin ; tu les suis à l'identique. Lis-les avant de commencer :
 
+- `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/dossier-produit.md` : le dossier du produit ; lis son index d'abord, puis le module concerné ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/dialogue.md` : le dialogue en avocat du diable, et les questions marquées ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/journaux.md` : la fiche, le journal produit, les ADR et l'issue ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/adr.md` : les décisions d'architecture ;
@@ -23,7 +24,7 @@ Elles sont tenues dans les références de la skill `product-specify`, du même 
 
 ## Lire d'abord
 
-Lis l'issue par son numéro (titre, texte, étiquettes, milestone, commentaires, issues liées), puis la fiche, le journal produit, les ADR et la maquette qu'elle cite. Dis en une ligne dans quel chemin tu es, selon l'état de l'issue :
+Lis l'issue par son numéro (titre, texte, étiquettes, milestone, commentaires, issues liées), puis l'index du dossier produit, le module et la version qu'elle cite, le journal produit, les ADR et la maquette. Dis en une ligne dans quel chemin tu es, selon l'état de l'issue :
 
 - **pas encore commencée** (pas de dossier `docs/issues/<n>/` ni de branche) : le chemin complet ;
 - **en cours de code** : l'amendement léger ;

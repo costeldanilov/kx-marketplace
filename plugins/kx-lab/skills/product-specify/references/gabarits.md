@@ -9,7 +9,7 @@ Le lab n'a pas d'épic : le produit est décrit par la fiche, et une version est
 - **Les critères d'acceptation** : chacun dit une seule chose vérifiable, et comment on la vérifie (un test, une commande ou une observation). L'artisan valide chaque critère un par un. Un critère retiré est barré, jamais effacé ni renuméroté.
 - **« Ce qu'on ne fait pas »** n'est jamais vide. Il nomme au moins la tentation la plus proche, celle qu'un agent zélé ajouterait de lui-même (pour un bouton d'appel : pas d'historique des appels, pas de SMS). Seule exception : l'artisan dit lui-même qu'il n'y en a aucune, et la section le note avec ses mots.
 - **Les questions ouvertes** portent chacune la marque posée par l'artisan : bloquante ou peut attendre.
-- **Les liens** vers la fiche, le journal produit, les ADR et les maquettes se font par leur chemin dans le dépôt.
+- **Les liens** vers le module, le journal produit, les ADR et les maquettes se font par leur chemin dans le dépôt (voir [dossier-produit.md](dossier-produit.md)).
 
 ## Une capture (à la création)
 

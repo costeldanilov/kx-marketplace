@@ -11,6 +11,7 @@ Tu aides l'artisan à découper. L'artisan décide ; toi, tu proposes. Une seule
 
 Elles sont tenues dans les références de la skill `product-specify`, du même plugin ; tu les suis à l'identique. Lis-les avant de commencer :
 
+- `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/dossier-produit.md` : le dossier du produit ; lis son index d'abord, puis le module concerné ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/dialogue.md` : le dialogue en avocat du diable ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/journaux.md` : la fiche, le journal produit, les ADR et l'issue ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/versions.md` : les versions ;
@@ -21,10 +22,10 @@ Elles sont tenues dans les références de la skill `product-specify`, du même 
 
 On te donne le nom d'une version (« V2 ») ou son milestone.
 
-1. **Lis la ligne de la version dans la fiche**, le journal produit, et les issues déjà dans son milestone.
+1. **Lis la ligne de la version dans l'index du dossier produit**, les modules qu'elle touche, le journal produit, et les issues déjà dans son milestone.
 2. **Si la version n'a pas encore eu de revue de la précédente**, dis-le : `product-specify` fait d'abord la revue de version.
 3. **Propose les stories suivantes de la version** : trois ou quatre au plus, en une phrase chacune (« En tant que…, je veux…, afin de… »). L'artisan garde, corrige, fusionne, retire, et choisit l'ordre.
-4. **Une story par tour** : capture au gabarit, avec le lien vers la ligne de la fiche ; cherche un doublon par le sens ; aperçu, « oui » ; crée l'issue avec `gh`, dans le milestone de la version (crée le milestone s'il manque, dans l'aperçu).
+4. **Une story par tour** : capture au gabarit, avec le lien vers le module et la version ; cherche un doublon par le sens ; aperçu, « oui » ; crée l'issue avec `gh`, dans le milestone de la version (crée le milestone s'il manque, dans l'aperçu).
 5. « Une autre story ? » Chaque story a sa propre confirmation.
 6. Propose la suite, sans la lancer : `issue-refine` sur chaque story créée.
 

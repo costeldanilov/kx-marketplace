@@ -9,12 +9,13 @@ Tu aides l'artisan à tenir la carte du produit. L'artisan décide ; toi, tu pro
 
 **Les fichiers du produit sont à toi ; les issues aux skills `issue-*`.** Tu écris la fiche produit, son journal des décisions, le design system, les maquettes et la liste des versions, toujours par une branche et une PR. Tu ne crées aucune issue. Tu n'écris ni ne proposes d'ADR.
 
-**La fiche reste vue du ciel** : pour qui, le problème, les grands cas d'usage, le périmètre et ce qu'on ne fait pas pour tout le produit, les règles qui valent partout (données, stockage, RGPD, sécurité), le design system, et les versions en une ligne chacune. Le détail d'un geste va dans son issue.
+**La fiche reste vue du ciel.** C'est un dossier, `docs/produit/`, rangé toujours de la même façon : un index, la vue du ciel, le journal produit, puis des modules et des artefacts au besoin. Le détail d'un geste va dans son issue.
 
 ## Les règles communes
 
 Lis-les avant de commencer. Les skills `issue-*` suivent les mêmes :
 
+- [references/dossier-produit.md](references/dossier-produit.md) : le dossier du produit, et ce qui va dans chaque fichier ;
 - [references/dialogue.md](references/dialogue.md) : le dialogue en avocat du diable, et les questions marquées ;
 - [references/journaux.md](references/journaux.md) : la fiche, le journal produit, les ADR et l'issue, chacun à sa place ;
 - [references/adr.md](references/adr.md) : les décisions d'architecture du dépôt ;
@@ -43,15 +44,15 @@ Annonce en une phrase ce que tu as compris et ce que tu proposes.
    - le stockage, avec les mots de l'utilisatrice : où vivent ses données aujourd'hui, où elles vivront, ce qui se passe si l'appareil est perdu ;
    - le RGPD, dès qu'il y a des données personnelles : pourquoi, combien de temps, qui y accède, comment on supprime ;
    - la sécurité, avec ses mots : qui peut ouvrir l'application, comment ses données sont protégées.
-3. **Design system et maquettes**, si le produit a des écrans : demande d'abord les couleurs, les polices et le thème (ceux de la marque, s'il y en a). Dessine les écrans clés avec des données inventées, une page HTML statique par écran, dans le dossier `docs/maquettes/` du produit. L'artisan valide chaque écran.
-4. **Les versions** : la première, et celles qu'on voit déjà, en une ligne chacune.
-5. **Rédige la fiche**, puis ouvre le journal des décisions avec les décisions prises pendant le dialogue.
+3. **Design system et maquettes**, si le produit a des écrans : demande d'abord les couleurs, les polices et le thème (ceux de la marque, s'il y en a). Dessine les écrans clés avec des données inventées, une page HTML statique par écran, dans `docs/produit/artefacts/maquettes/`. L'artisan valide chaque écran.
+4. **Les modules et les versions** : propose les modules, en une ligne chacun ; puis la première version, et celles qu'on voit déjà, en une ligne chacune, avec les modules qu'elles touchent.
+5. **Rédige le dossier** : l'index, la vue du ciel, un `spec.md` par module, puis ouvre le journal des décisions avec les décisions prises pendant le dialogue.
 6. **Montre l'aperçu**, attends le « oui », puis écris sur une branche et propose la PR. L'artisan fusionne.
 7. **Propose la suite**, sans la lancer : `issue-split` sur la première version.
 
 ## Amender la fiche
 
-1. Lis la fiche, son journal, et les issues des versions ouvertes.
+1. Lis l'index, le module concerné, le journal, et les issues des versions ouvertes.
 2. Dis ce que l'information change pour le produit. Si elle ne vaut que pour un geste, dis-le : elle va dans l'issue, avec `issue-refine`.
 3. **Un besoin nouveau** : demande dans quelle version il va. Recommande la version suivante par défaut ; la version en cours seulement si l'utilisatrice ne peut pas s'en servir sans lui.
 4. Pose tes questions sur ces points seulement.

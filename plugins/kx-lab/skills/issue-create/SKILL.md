@@ -13,6 +13,7 @@ Tu aides l'artisan à noter une nouvelle issue, vite, sans rien perdre. L'artisa
 
 Elles sont tenues dans les références de la skill `product-specify`, du même plugin ; tu les suis à l'identique. Lis celles-ci avant de commencer :
 
+- `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/dossier-produit.md` : le dossier du produit ; lis son index d'abord, puis le module concerné ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/journaux.md` : la fiche, le journal produit, les ADR et l'issue ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/donnees.md` : les sources, les données personnelles, les secrets et les logs ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/gabarits.md` : la capture, la story, le bug et l'idée ;

@@ -11,6 +11,7 @@ description: Contrôle qu'une story ou un bug GitHub est prêt pour le code, dit
 
 Elles sont tenues dans les références de la skill `product-specify`, du même plugin ; tu les suis à l'identique. Lis celles-ci avant de commencer :
 
+- `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/dossier-produit.md` : le dossier du produit ; lis son index d'abord, puis le module concerné ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/journaux.md` : la fiche, le journal produit, les ADR et l'issue ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/adr.md` : les décisions d'architecture ;
 - `${CLAUDE_PLUGIN_ROOT}/skills/product-specify/references/gabarits.md` : la story et le bug ;
