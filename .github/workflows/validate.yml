@@ -12,7 +12,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # Les actions sont épinglées par l'empreinte de leur commit : une
+      # étiquette se déplace, une empreinte non. La version est en
+      # commentaire. Pour monter de version, changer les deux ensemble.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -39,7 +42,17 @@ jobs:
       # La liste des termes réservés à l'atelier privé est un secret : la
       # versionner divulguerait ce qu'elle protège (#25). Le message d'échec
       # donne le fichier et la ligne, jamais le terme.
+      # Une PR de Dependabot ne reçoit pas cette liste (ADR 0016) : elle fait
+      # tourner une nouvelle version d'action, et une action compromise peut
+      # lire les secrets du job. L'étape suivante prend alors le relais.
+      # L'auteur est celui de la PR, pas github.actor : celui-ci change dès
+      # que quelqu'un d'autre pousse sur la branche.
+      # Les deux conditions sont l'exacte négation l'une de l'autre : une
+      # des deux étapes tourne toujours. Pour en changer une, changer l'autre.
+      # Dans le doute sur l'auteur, c'est cette étape qui tourne, et elle
+      # échoue sans le secret.
       - name: Aucun terme réservé à l'atelier privé
+        if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]') }}
         env:
           RESERVED_TERMS: ${{ secrets.RESERVED_TERMS }}
           BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
@@ -87,6 +100,46 @@ jobs:
           rm -f "$terms" "$hits" "$changed" "$blob"
           exit $fail
 
+      # Sans la liste, le contenu d'une PR de Dependabot ne peut pas être lu.
+      # On borne donc ce qu'elle a le droit de toucher : les workflows, là où
+      # sont les actions qu'elle monte. Tout autre chemin fait échouer le
+      # contrôle, comme une liste de fichiers vide : une PR qui ne change
+      # rien n'est pas une PR de Dependabot.
+      # --no-renames : un fichier déplacé compte pour son ancien chemin et
+      # pour le nouveau. Pas de --diff-filter : une suppression compte aussi.
+      - name: Une PR de Dependabot ne touche que les workflows
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' }}
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          # L'auteur et la base sont relus ici : si l'un manque, l'étape
+          # échoue au lieu de comparer n'importe quoi.
+          if [ "$PR_AUTHOR" != 'dependabot[bot]' ] || [ -z "$BASE" ]; then
+            echo "::error::L'auteur ou la base de la PR est illisible : le contrôle ne peut pas tourner."
+            exit 1
+          fi
+          # Comme plus haut : si git diff échoue, `bash -e` arrête le contrôle.
+          changed="$RUNNER_TEMP/dependabot-files"
+          git diff -z --name-only --no-renames "$BASE" HEAD > "$changed"
+          if [ ! -s "$changed" ]; then
+            echo "::error::La liste des fichiers modifiés est vide : le contrôle ne peut pas tourner."
+            exit 1
+          fi
+          fail=0
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              .github/workflows/*) ;;
+              *)
+                echo "::error file=$path::Une PR de Dependabot ne modifie que .github/workflows/."
+                fail=1
+                ;;
+            esac
+          done < "$changed"
+          rm -f "$changed"
+          exit $fail
+
       - name: Le lab ne contient que le plugin kx-lab
         run: |
           # Lit chaque chemin suivi par git, séparé par NUL : dossiers
@@ -108,14 +161,16 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
 
       # La validation fonctionne sans authentification ni réseau
       # (vérifié localement le 2026-11-27).
+      # Version fixe : la CI valide avec le même outil d'une exécution à
+      # l'autre, et une version publiée entre-temps n'y entre pas seule.
       - name: Installer Claude Code
-        run: npm install -g @anthropic-ai/claude-code
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
 
       - name: Valider la marketplace et les plugins
         run: |

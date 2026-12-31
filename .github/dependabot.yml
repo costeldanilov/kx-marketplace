@@ -1,0 +1,21 @@
+# Dependabot propose une PR quand une action épinglée dans
+# .github/workflows a une version plus récente : il change l'empreinte
+# et le commentaire de version ensemble. Il propose ; un humain relit,
+# approuve et fusionne, comme pour toute PR du lab.
+#
+# Ce qu'il ne suit pas, et qui se monte à la main : la version de
+# Claude Code dans validate.yml.
+#
+# Ses PR ne reçoivent pas le secret RESERVED_TERMS. Le workflow validate
+# vérifie à la place qu'elles ne touchent que .github/workflows/
+# (ADR 0016) : ne pas ajouter ici un autre écosystème sans revoir ce
+# contrôle.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci(lab)

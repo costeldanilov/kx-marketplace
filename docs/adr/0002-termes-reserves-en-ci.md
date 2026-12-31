@@ -1,7 +1,7 @@
 # 0002. Les termes réservés à l'atelier privé sont bloqués en CI
 
 - **Date** : 2026-12-06
-- **Statut** : accepté
+- **Statut** : remplacé par [0016](0016-termes-reserves-et-dependabot.md)
 - **Portée** : lab
 - **Proposé par** : Claude (claude-opus-5-5), consigné après coup le 2026-12-08, d'après l'issue #25 et les commits `516da41` et `89fb656`
 - **Décidé par** : l'artisan, le 2026-12-06 (issue #25) ; confirmé le 2026-12-08
