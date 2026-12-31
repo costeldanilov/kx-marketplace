@@ -117,8 +117,10 @@ jobs:
 
       # La validation fonctionne sans authentification ni réseau
       # (vérifié localement le 2026-11-27).
+      # Version fixe : la CI valide avec le même outil d'une exécution à
+      # l'autre, et une version publiée entre-temps n'y entre pas seule.
       - name: Installer Claude Code
-        run: npm install -g @anthropic-ai/claude-code
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
 
       - name: Valider la marketplace et les plugins
         run: |
