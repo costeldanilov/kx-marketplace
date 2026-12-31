@@ -10,7 +10,7 @@ Installez les outils suivants. Les commandes sont données pour Windows (`winget
 
 1. **Git**, version 2.36 ou plus récente.
    *Vérification* : `git --version`.
-2. **Node.js** LTS (22 ou plus récent) : il fait tourner Claude Code, le serveur MCP de l'Angular CLI et Playwright.
+2. **Node.js** LTS (22 ou plus récent) : il fait tourner Claude Code et Playwright.
    *Vérification* : `node --version`.
 3. **GitHub CLI** : `winget install -e --id GitHub.cli` ou `brew install gh`.
    *Vérification* : `gh --version`.
@@ -67,11 +67,10 @@ Gardez-les courts : une règle que l'agent ne peut pas vérifier ou qui se contr
    *Vérification* : `git config core.hooksPath` affiche `.githooks`. La CI refait le contrôle sur tout l'historique, car le hook se contourne par `--no-verify`.
 4. Lancez `claude` à la racine du clone et faites confiance au dossier. Claude Code propose alors :
    - le marketplace officiel et les plugins déclarés dans `.claude/settings.json` : `superpowers`, `frontend-design`, `playwright`, `typescript-lsp`, `code-review` et `security-guidance` ;
-   - le marketplace `kx-marketplace`, qui est le clone lui-même, et son plugin `kx-lab` ;
-   - le serveur MCP `angular-cli`, déclaré dans `.mcp.json`.
+   - le marketplace `kx-marketplace`, qui est le clone lui-même, et son plugin `kx-lab`.
 
    Acceptez-les.
-   *Vérification* : `/plugin` liste les sept plugins du lab ; `/mcp` liste `angular-cli`.
+   *Vérification* : `/plugin` liste les sept plugins du lab.
 5. Le plugin `kx-lab` vient du clone lui-même : rien à installer depuis GitHub.
    *Vérification* : `/kx-lab:product-specify`, `/kx-lab:issue-create`, `/kx-lab:issue-refine`, `/kx-lab:issue-split` et `/kx-lab:issue-ready` sont proposés dans la session.
    Après une modification d'une skill, `/reload-plugins` recharge les plugins sans quitter la session. `claude --plugin-dir plugins/kx-lab` lit aussi la copie de travail telle quelle.

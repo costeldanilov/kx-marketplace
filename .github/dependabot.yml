@@ -4,7 +4,7 @@
 # approuve et fusionne, comme pour toute PR du lab.
 #
 # Ce qu'il ne suit pas, et qui se monte à la main : la version de
-# Claude Code dans validate.yml et celle de l'Angular CLI dans .mcp.json.
+# Claude Code dans validate.yml.
 version: 2
 updates:
   - package-ecosystem: github-actions
