@@ -1,0 +1,16 @@
+# Dependabot propose une PR quand une action épinglée dans
+# .github/workflows a une version plus récente : il change l'empreinte
+# et le commentaire de version ensemble. Il propose ; un humain relit,
+# approuve et fusionne, comme pour toute PR du lab.
+#
+# Ce qu'il ne suit pas, et qui se monte à la main : la version de
+# Claude Code dans validate.yml et celle de l'Angular CLI dans .mcp.json.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci(lab)
