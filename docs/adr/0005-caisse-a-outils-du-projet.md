@@ -1,7 +1,7 @@
 # 0005. La caisse à outils est déclarée par le projet
 
 - **Date** : 2026-12-07
-- **Statut** : accepté
+- **Statut** : remplacé par [0015](0015-caisse-a-outils-sans-serveur-mcp.md)
 - **Portée** : lab
 - **Proposé par** : Claude (claude-opus-5-5) pendant la story #24 ; consigné le 2026-12-08, d'après les commits `3201fa4`, `8fe5d81` et `7441354`
 - **Décidé par** : l'artisan, le 2026-12-07 ; confirmé le 2026-12-08

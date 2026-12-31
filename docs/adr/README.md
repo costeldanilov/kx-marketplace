@@ -28,7 +28,8 @@ Un ADR « proposé » ajoute une section « Questions à trancher avant d'accept
 | [0002](0002-termes-reserves-en-ci.md) | accepté | Les termes réservés à l'atelier privé sont bloqués en CI. |
 | [0003](0003-gitleaks-poste-et-ci.md) | accepté | Gitleaks arrête les secrets, sur le poste et en CI. |
 | [0004](0004-marketplace-kx-marketplace.md) | accepté | Le marketplace s'appelle kx-marketplace, et kx-lab se charge depuis le clone. |
-| [0005](0005-caisse-a-outils-du-projet.md) | accepté | Le projet déclare ses plugins et son serveur MCP. |
+| [0005](0005-caisse-a-outils-du-projet.md) | remplacé par 0015 | Le projet déclare ses plugins et son serveur MCP. |
+| [0015](0015-caisse-a-outils-sans-serveur-mcp.md) | accepté | Le projet déclare ses plugins, et aucun serveur MCP tant qu'il ne sert pas. |
 
 ## D'AnyLovCoiffure
 
